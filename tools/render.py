@@ -50,15 +50,6 @@ def pbt(m):
     c=t.nodes.new("ShaderNodeTexCoord"); b=t.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value=.10; b.inputs["Distance"].default_value=.05
     t.links.new(c.outputs["Object"],n.inputs["Vector"]); t.links.new(n.outputs["Fac"],b.inputs["Height"]); t.links.new(b.outputs["Normal"],t.nodes["Principled BSDF"].inputs["Normal"])
 for k in ("cap","thumb","accent"): pbt(M[k])
-KH,KR=9.3,48.0
-LEG=["Tab Q W E R T Ctrl A S D F G Shift Z X C V B Del Win Space Play Esc".split(),"[ P O I U Y ' ; L K J H Shift / . , M N Alt Back Enter".split()]
-def legend(t,par,m):
-    """legenda assentada na concavidade da tecla"""
-    c=bpy.data.curves.new("l",'FONT'); c.body=t; c.size=(9.5 if t in ",.;'" else 6.0) if len(t)==1 else 5.0 if len(t)<4 else 4.5; c.align_x='CENTER'; c.align_y='CENTER'; c.font=FONT
-    o=bpy.data.objects.new("l",c); C.objects.link(o); bpy.context.view_layer.update()
-    me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o)
-    for v in me.vertices: v.co.z=KH-.95+KR-math.sqrt(KR*KR-v.co.x**2-v.co.y**2)+.045
-    me.materials.clear(); obj("leg",me,m,par)
 FONT=bpy.data.fonts.load("C:/Windows/Fonts/seguisb.ttf") if pathlib.Path("C:/Windows/Fonts/seguisb.ttf").exists() else None
 CAP=capmesh()
 def tube(n,pts,r,m,par=None):
@@ -109,7 +100,6 @@ def half(left,ex=0,press=None,turn=0):
         k.location=(X(x),-y,ZP+1.6+8.4-down+ex*78); k.rotation_euler.z=ang
         if not k.data.materials: k.data.materials.append(M["cap"])
         k.material_slots[0].link='OBJECT'; k.material_slots[0].material=M["accent"] if i==20 else M["thumb"] if c in (6,7) else M["cap"]
-        legend(LEG[0 if left else 1][i],k,M["black"] if i==20 else M["ink"])
         for nm,me in SW.items():
             w=bpy.data.objects.new("sw_"+nm,me); C.objects.link(w); w.parent=root; w.rotation_euler.z=ang
             w.location=(X(x),-y,ZP+1.6+ex*58-(down if nm=="haste" else 0))
