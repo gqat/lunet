@@ -6,7 +6,7 @@
     "usb": {
         "vid": "0xFEED",
         "pid": "0x4C55",
-        "device_version": "3.1.0"
+        "device_version": "3.2.0"
     },
     "processor": "RP2040",
     "bootloader": "rp2040",

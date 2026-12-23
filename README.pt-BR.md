@@ -92,7 +92,7 @@ Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da 
 | Enter | NUM | números na direita, símbolos na esquerda |
 | Win | FUN | F1 a F12, display, autodiagnóstico, modo de gravação e o LED do módulo |
 
-Cada compilação do [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml) publica os arquivos `.uf2`. Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
+Baixe o arquivo `.uf2` na [versão mais recente](https://github.com/gqat/lunet/releases/latest). Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
 
 | Variante | Para quem |
 |---|---|
@@ -191,7 +191,7 @@ Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para 
 ## Verificação
 
 - ERC, DRC e paridade entre esquemático e placa sem violações e sem conexões pendentes.
-- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.626 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma e sem interferência entre a varredura e o display.
+- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.630 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma e sem interferência entre a varredura e o display.
 - O autodiagnóstico é conferido contra 32 defeitos de montagem simulados: cada um precisa apontar a peça certa.
 - `tools/check_fit.py` procura, em cada metade, pads nus sob corpos metálicos, solda sob os switches e postes do case encostando em solda, o que o DRC não enxerga numa placa compartilhada.
 - O firmware é compilado a cada mudança.

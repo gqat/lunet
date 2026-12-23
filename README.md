@@ -92,7 +92,7 @@ Hold for 200 ms, or hold and tap a key on the other hand. For a key on the same 
 | Enter | NUM | numbers on the right, symbols on the left |
 | Win | FUN | F1 to F12, display, self-test, bootloader, and the module LED |
 
-Each [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml) build publishes the `.uf2` files. To flash, hold **BOOT** while plugging in USB and copy the file onto the `RPI-RP2` drive.
+Download the `.uf2` file from the [latest release](https://github.com/gqat/lunet/releases/latest). To flash, hold **BOOT** while plugging in USB and copy the file onto the `RPI-RP2` drive.
 
 | Variant | For |
 |---|---|
@@ -191,7 +191,7 @@ A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare.
 ## Verification
 
 - ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
-- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,626 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
+- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,630 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
 - The self-test is checked against 32 simulated build faults: each one must name the right part.
 - `tools/check_fit.py` checks each half for bare pads under metal bodies, solder under the switches, and case standoffs touching solder, which DRC cannot see on a shared PCB.
 - The firmware is compiled on every change.
