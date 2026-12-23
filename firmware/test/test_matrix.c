@@ -28,7 +28,8 @@ int main(void){
     matrix_init_custom(); assert(!matrix_scan_custom(m));
     for(int a=0;a<39;a++)for(int b=a;b<39;b++)for(int c=b;c<39;c++)for(int d=c;d<39;d++){
         *sw(a)=*sw(b)=*sw(c)=*sw(d)=1;check();*sw(a)=*sw(b)=*sw(c)=*sw(d)=0;}
-    for(int i=0;i<39;i++)*sw(i)=1; check(); assert(!cw&&!ccw);
+    for(int i=0;i<39;i++) { *sw(i)=1; }
+    check(); assert(!cw&&!ccw);
     // encoder com todas as teclas pressionadas e depois soltas
     for(int t=0;t<2;t++){
         for(int i=0;i<10;i++){phase(1,0);phase(1,1);phase(0,1);phase(0,0);}
