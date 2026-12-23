@@ -6,10 +6,10 @@ As duas metades usam a **mesma placa**. Na esquerda, a face de cima é a `F` (ju
 
 | Peça | Esquerda | Direita |
 |---|:---:|:---:|
-| D1 a D18, SW1 a SW18, J1 | sim | sim |
-| D19 e D20 | sim | sim |
-| D21 | não | sim |
-| SW19 e SW20 (duas teclas internas) | sim | **não** |
+| D1 a D21, SW1 a SW21, J1 | sim | sim |
+| D22 e D23 | sim | sim |
+| D24 | não | sim |
+| SW22 e SW23 (duas teclas internas) | sim | **não** |
 | U1 (RP2040-Zero), R1 a R3 (10k) | sim | **não** |
 | ENC1 (encoder EC11) | **não** | sim |
 | U2 (74HC138D), C1 (100 nF) | **não** | sim |
@@ -17,7 +17,7 @@ As duas metades usam a **mesma placa**. Na esquerda, a face de cima é a `F` (ju
 
 ## Antes de pedir as peças
 
-- **Teste o tamanho no papel:** imprima [`layout-1-1.pdf`](layout-1-1.pdf) em 100% e confira a régua de 50 mm.
+- **Teste o tamanho no papel:** imprima [`layout-1-1.pdf`](layout-1-1.pdf) em 100% e confira a régua de 100 mm.
 - **RJ45:** 8P8C, 90°, THT, padrão Amphenol 54602 / Ninigi GE: duas fileiras de 4 pinos a 2,54 mm e dois pinos-guia de 3,2 mm de diâmetro, com 11,43 mm entre centros. Modelos com LED não servem.
 - **Switches:** 5 pinos.
 - **RP2040-Zero:** versão sem pinos soldados.
@@ -25,24 +25,24 @@ As duas metades usam a **mesma placa**. Na esquerda, a face de cima é a `F` (ju
 
 ## Passo a passo
 
-1. **SMD.** D19 e D20 nas duas metades (face `F`); R1 a R3 na esquerda (face `B`); na direita, D21 (face `F`), U2 e C1 (face `B`). O U2 tem o pino 1 marcado na placa.
+1. **SMD.** D22 e D23 nas duas metades (face `F`); R1 a R3 na esquerda (face `B`); na direita, D24 (face `F`), U2 e C1 (face `B`). O U2 tem o pino 1 marcado na placa.
 2. **Direita:** feche JP1, JP2 e JP3 com uma gota de solda.
-3. **Soquetes hotswap** na face de baixo, dentro do contorno branco. SW19 e SW20 só aceitam soquete; nas outras teclas ele é opcional e o switch pode ser soldado direto.
-4. **Diodos D1 a D18** em cima. A faixa preta do diodo (catodo) fica junto à barra branca, no pad **quadrado**.
-5. **Esquerda, RP2040-Zero:** fica **embaixo** da placa, sob SW19 e SW20, com o USB na borda de cima.
-   1. Solde e teste antes os soquetes de SW19 e SW20: depois o módulo cobre os dois.
-   2. Solde duas barras de pinos 1x9 no módulo e depois na placa; o plástico da barra serve de espaçador. **Nunca monte o módulo rente à placa:** com o espaçador, sobra cerca de 0,7 mm entre ele e os soquetes.
+3. **Soquetes hotswap** na face de baixo, dentro do contorno branco. SW22 e SW23 só aceitam soquete; nas outras teclas ele é opcional e o switch pode ser soldado direto.
+4. **Diodos D1 a D21** em cima. A faixa preta do diodo (catodo) fica junto à barra branca, no pad **quadrado**.
+5. **Esquerda, RP2040-Zero:** fica **embaixo** da placa, sob SW22 e SW23, com o USB na borda de cima.
+   1. Solde e teste antes os soquetes de SW22 e SW23: depois o módulo cobre os dois.
+   2. Solde no módulo duas barras de pinos 1x9 (laterais) e uma 1x2 (GP9 e GP10, na borda oposta ao USB), e depois tudo na placa; o plástico da barra serve de espaçador. **Nunca monte o módulo rente à placa:** com o espaçador, sobra cerca de 0,7 mm entre ele e os soquetes.
    3. Corte rente os pinos que passarem para a face de cima, onde ficam as teclas.
 6. **RJ45** em cima, nas duas metades, com a abertura para fora.
 7. **Direita, encoder:** em cima, com as duas abas laterais soldadas.
-8. **Case:** parafuse a placa na base com seis M2 x 8 por metade. Depois encaixe os switches pela placa superior.
-9. **Keycaps e knob.** Na esquerda, SW1 a SW18 entram girados 180° em relação à direita. Isso é normal.
+8. **Case:** parafuse a placa na base com sete M2 x 8 por metade. Depois encaixe os switches pela placa superior.
+9. **Keycaps e knob.** Na esquerda, SW1 a SW21 entram girados 180° em relação à direita. Isso é normal.
 
 ## Case impresso em 3D
 
 | Arquivo | O que é | Quantidade |
 |---|---|:---:|
-| `lunet_base_esquerda.stl`, `lunet_base_direita.stl` | base com seis postes para M2 | 1 de cada |
+| `lunet_base_esquerda.stl`, `lunet_base_direita.stl` | base com sete postes para M2 | 1 de cada |
 | `lunet_placa_esquerda.stl`, `lunet_placa_direita.stl` | placa superior dos switches, 1,5 mm | 1 de cada |
 | `lunet_cunha10_esquerda.stl`, `lunet_cunha10_direita.stl` | cunha de 10°, opcional | 1 de cada |
 
@@ -66,4 +66,4 @@ Use cabo **direto** (as duas pontas com a mesma ordem de cores). Cabo crossover 
 | Metade direita morta | Cabo crossover, 74HC138 invertido ou sem alimentação |
 | Metade direita com a ordem das colunas trocada | Solda fria nos pinos 1 a 3 do 74HC138 |
 | O encoder gira ao contrário | Troque `LUNET_ENCODER_CW` para `0` em `config.h` |
-| O encoder não gira, mas o botão funciona | D19 ou D20 invertido na direita |
+| O encoder não gira, mas o botão funciona | D22 ou D23 invertido na direita |

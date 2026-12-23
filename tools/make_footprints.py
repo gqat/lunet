@@ -78,14 +78,14 @@ mx_single(1)
 for u in (1,1.25,1.5,2): mx(u); cap("MX_XDA",u,19.05,19.05,2.4)
 for u in (1,1.5): choc(u); cap("Choc_MBK",u,18,17,1.6)
 
-# RP2040-Zero em barra de pinos (USB para cima); so as laterais sao usadas
-f=FP("RP2040_Zero_THT","Waveshare RP2040-Zero em soquete/barra 2.54 mm, laterais apenas","RP2040 Zero")
+# RP2040-Zero em barra de pinos (USB para cima); laterais mais GP9 e GP10
+f=FP("RP2040_Zero_THT","Waveshare RP2040-Zero em soquete/barra 2.54 mm, laterais mais GP9 e GP10","RP2040 Zero")
 for i,n in enumerate(["5V","GND","3V3","29","28","27","26","15","14"]):
     f.pth(n,-7.62,-10.16+2.54*i,1.6,1,"rect" if i==0 else "circle")
     f.text(n,-5.4,-10.16+2.54*i,"F.Fab",.8)
 for i in range(9):
     f.pth(str(i),7.62,-10.16+2.54*i,1.6,1); f.text(str(i),5.6,-10.16+2.54*i,"F.Fab",.8)
-f.pth("9",5.08,10.16,1.6,1); f.rect(-9,-12.1,9,11.4,"F.Fab",.1); f.rect(-4.5,-13.2,4.5,-6,"F.Fab",.1)
+f.pth("9",5.08,10.16,1.6,1); f.pth("10",2.54,10.16,1.6,1); f.rect(-9,-12.1,9,11.4,"F.Fab",.1); f.rect(-4.5,-13.2,4.5,-6,"F.Fab",.1)
 f.line(-8.9,-11,-8.9,11.5,"F.SilkS"); f.line(8.9,-11,8.9,11.5,"F.SilkS")
 
 for s in (-1,1): f.rect(6.6*s,-11.3,9.25*s,11.3,"F.CrtYd",.05)
@@ -96,7 +96,7 @@ for n,x in (("S1",-2.5),("S2",2.5)): f.pth(n,x,7,1.7,1)
 for x in (-5.6,5.6): f.pad("MP","thru_hole","oval",x,0,1.9,3.2,'"*.Cu" "*.Mask"',"oval 1.4 2.7",' (remove_unused_layers no)')
 f.rect(-5.85,-6.6,5.85,6,"F.Fab",.1); 
 f.circle(0,0,3,"F.Fab",.1); 
-# sem courtyard: divide a area com SW20 e U1, que so existem na outra metade
+# sem courtyard: divide a area com SW23 e U1, que so existem na outra metade
 f.save(-9.3,9)
 f=FP("D_DO-35_P7.62mm_Reversible","1N4148 DO-35 passo 7.62 mm, polaridade nas duas faces","diode reversible")
 f.pth("1",0,0,1.6,.8,"rect"); f.pth("2",7.62,0,1.6,.8)

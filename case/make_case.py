@@ -25,9 +25,9 @@ def tray(left):
     if left:
         t=t.cut(blk(MCU[0]-6,MCU[0]+6,MCU[1]-20,MCU[1]-9,ZP-7.4,ZP-1.2))                 # USB-C sob a placa
         t=t.cut(cq.Workplane("XY").center(MCU[0],-(MCU[1]+4)).slot2D(12,5,0).extrude(FLOOR)) # acesso a BOOT/RESET
-    t=t.cut(cq.Workplane("XY").center(44,-26).circle(28.2).circle(23).extrude(1.0))   # anel MagSafe 56 x 46 mm, para tenting
+    t=t.cut(cq.Workplane("XY").center(38,-26).circle(28.2).circle(23).extrude(1.0))   # anel MagSafe 56 x 46 mm, para tenting
     t=t.cut(blk(100,115,*RJY,ZP-.2,H+1))
-    for x,y in ((1,12),(2,58),(100,3),(99,81)):                                          # rebaixo para pes de 8 mm
+    for x,y in ((1-U,12),(2-U,58),(100,3),(99,81)):                                          # rebaixo para pes de 8 mm
         t=t.cut(cq.Workplane("XY").center(x,-y).circle(4.2).extrude(.8))
     return t
 def plate(left):

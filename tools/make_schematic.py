@@ -24,7 +24,7 @@ pins=[]
 for i,n in enumerate(L):
     ty={"5V":"power_out","GND":"power_in","3V3":"power_out"}.get(n,"bidirectional")
     pins.append((n,n if n in("5V","GND","3V3") else "GP"+n,-12.7,10.16-2.54*i,0,ty))
-for i in range(10): pins.append((str(i),f"GP{i}",12.7,10.16-2.54*i,180,"bidirectional"))
+for i in range(11): pins.append((str(i),f"GP{i}",12.7,10.16-2.54*i,180,"bidirectional"))
 CUS={"RP2040_Zero":box("RP2040_Zero","U",pins,10.16,f"{LIB}:RP2040_Zero_THT","Waveshare RP2040-Zero, pinos laterais"),
  "RJ45_Reversible":box("RJ45_Reversible","J",[(str(k),f"E{k}"+(f"/D{10-k}" if k>1 else "") if k<9 else "D1",-12.7,10.16-2.54*(k-1),0,"passive") for k in range(1,10)]+[("SH","SH",-12.7,-12.7,0,"passive")],10.16,f"{LIB}:RJ45_8P8C_Reversible","RJ45 reversivel: E=pino com conector na esquerda, D=na direita")}
 CUS["Encoder_EC11"]=box("Encoder_EC11","ENC",[("A","A",-10.16,5.08,0,"passive"),("C","C",-10.16,0,0,"passive"),("B","B",-10.16,-5.08,0,"passive"),("S1","S1",10.16,5.08,180,"passive"),("S2","S2",10.16,-5.08,180,"passive"),("MP","MP",10.16,0,180,"passive")],7.62,f"{LIB}:Encoder_EC11_Switch","Encoder rotativo com botao")
@@ -71,38 +71,38 @@ def pwr(n,x,y,rotd=0):
 DFP=f"{LIB}:D_DO-35_P7.62mm_Reversible"
 # --- matriz
 X0,Y0=30.48,40.64; DX,DY=25.4,22.86
-text("MATRIZ 3x6 POR METADE (coluna 5 = polegares) - coluna ativa em nivel baixo, linha com pull-up",X0-10.16,Y0-12.7)
+text("MATRIZ 3x7 POR METADE (coluna 6 = polegares) - coluna ativa em nivel baixo, linha com pull-up",X0-10.16,Y0-12.7)
 for r in range(3):
     y=Y0+r*DY; pts=[(X0-7.62,y)]
-    for c in range(6): pts.append((X0+c*DX,y))
+    for c in range(7): pts.append((X0+c*DX,y))
     wire(*pts); label(f"ROW{r}",X0-7.62,y)
-    for c in range(6):
+    for c in range(7):
         i=next(i for i,k in enumerate(KEYS) if k[1]==r and k[2]==c); n=i+1; x=X0+c*DX
-        if c<5: junc(x,y)
+        if c<6: junc(x,y)
         sym("Device:D",f"D{n}","1N4148",x,y+3.81,90,DFP,rp=(-3.2,0),vp=(3.2,0),hideval=True)
         sym("Switch:SW_Push",f"SW{n}","MX",x+5.08,y+7.62,0,f"{LIB}:SW_MX_Hotswap_Reversible_1.00u",rp=(-2.5,-3.2),vp=(-2,3),hideval=True)
-for c in range(6):
+for c in range(7):
     x=X0+c*DX+10.16
     ys=[Y0+r*DY+7.62 for r in range(3)]+[Y0+2*DY+15.24]
     wire(*[(x,y) for y in ys]); [junc(x,y) for y in ys[1:3]]
     label(f"COL{c}",x,ys[-1],0)
 def stub(p,n,d,L=5.08):
     q=(p[0]+d*L,p[1]); wire(p,q); label(n,q[0],q[1],0 if d>0 else 180)
-# --- zona interna: SW19/SW20 na esquerda, encoder na direita, mesmos diodos
-x=X0+6*DX+7.62; text("ZONA INTERNA",x-2.54,Y0-12.7)
+# --- zona interna: SW22/SW23 na esquerda, encoder na direita, mesmos diodos
+x=X0+7*DX+7.62; text("ZONA INTERNA",x-2.54,Y0-12.7)
 SOD="Diode_SMD:D_SOD-123"
-e=sym(f"{LIB}:Encoder_EC11","ENC1","EC11 (so direita)",x+33.02,Y0+DY+7.62,0,f"{LIB}:Encoder_EC11_Switch",rp=(-7,-11),vp=(-7,11.5))
+e=sym(f"{LIB}:Encoder_EC11","ENC1","EC11 (so direita)",x+43.18,Y0+DY+7.62,0,f"{LIB}:Encoder_EC11_Switch",rp=(-7,-11),vp=(-7,11.5))
 nets=("ENC_A","ENC_B","ENC_S")
 for r_ in range(3):
     y=Y0+r_*DY
-    sym("Device:D",f"D{19+r_}","1N4148W",x,y+3.81,90,SOD,rp=(-3.2,0),vp=(3.2,0),hideval=True)
+    sym("Device:D",f"D{22+r_}","1N4148W",x,y+3.81,90,SOD,rp=(-3.2,0),vp=(3.2,0),hideval=True)
     wire((x-5.08,y),(x,y)); label(f"ROW{r_}",x-5.08,y,180)
     if r_<2:
-        sym("Switch:SW_Push",f"SW{19+r_}","MX (so esquerda)",x+5.08,y+7.62,0,f"{LIB}:SW_MX_Hotswap_1.00u",rp=(-2.5,-3.2),vp=(-2,3),hideval=True)
-        wire((x+10.16,y+7.62),(x+12.7,y+7.62)); label("COL6",x+12.7,y+7.62)
+        sym("Switch:SW_Push",f"SW{22+r_}","MX (so esquerda)",x+5.08,y+7.62,0,f"{LIB}:SW_MX_Hotswap_1.00u",rp=(-2.5,-3.2),vp=(-2,3),hideval=True)
+        wire((x+10.16,y+7.62),(x+12.7,y+7.62)); label("COL7",x+12.7,y+7.62)
         junc(x,y+7.62)
     wire((x,y+7.62),(x,y+11.43)); label(nets[r_],x,y+11.43)
-for pin,n in (("A","ENC_A"),("B","ENC_B"),("C","COL6"),("S1","ENC_S"),("S2","COL6")): stub(e[pin],n,-1 if e[pin][0]<x+33.02 else 1,3.81)
+for pin,n in (("A","ENC_A"),("B","ENC_B"),("C","COL7"),("S1","ENC_S"),("S2","COL7")): stub(e[pin],n,-1 if e[pin][0]<x+43.18 else 1,3.81)
 nc(*e["MP"])
 # --- MCU
 bx,by=50.8,139.7
@@ -128,8 +128,8 @@ ux,uy=218.44,139.7
 text("DECODIFICADOR - montar SO na metade DIREITA",ux-27.94,uy-25.4)
 p=sym("74xx:74HC138","U2","74HC138D",ux,uy,0,"Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",rp=(3,-14),vp=(3,12.5))
 for pin,n in (("1","L8"),("2","L7"),("3","L6")): stub(p[pin],n,-1)
-for i,pin in enumerate(["15","14","13","12","11","10"]): stub(p[pin],f"COL{i}",1)
-stub(p["9"],"COL6",1); nc(*p["7"])
+for i,pin in enumerate(["15","14","13","12","11","10","9","7"]): stub(p[pin],f"COL{i}",1)
+
 ex=p["4"][0]-5.08
 wire(p["4"],(ex,p["4"][1]),(ex,p["5"][1]),(ex,p["8"][1]+2.54)); wire(p["5"],(ex,p["5"][1])); junc(ex,p["5"][1]); pwr("GND",ex,p["8"][1]+2.54)
 wire(p["6"],(ex-7.62,p["6"][1])); pwr("+3V3",ex-7.62,p["6"][1])
@@ -154,10 +154,10 @@ for i,(a,b) in enumerate((("ROW0","L2"),("ROW1","L3"),("ROW2","L4"))):
 # --- furos
 for i in range(len(HOLES)):
     sym("Mechanical:MountingHole",f"H{i+1}","M2",30.48+i*15.24,180.34,0,"MountingHole:MountingHole_2.2mm_M2",rp=(2.6,-1),vp=(2.6,1),bom=False)
-note("Metade direita = mesma placa virada. O pino n do cabo chega na rede L(10-n):\\nS0 L2>L8, S1 L3>L7, S2 L4>L6 | R0 L2>L8, R1 L3>L7, R2 L4>L6 | 3V3 no pino 5, GND no pino 1.\\nS=7 deixa todas as colunas da direita em repouso.",38.1,187.96)
+note("Metade direita = mesma placa virada. O pino n do cabo chega na rede L(10-n):\\nS0 L2>L8, S1 L3>L7, S2 L4>L6 | R0 L2>L8, R1 L3>L7, R2 L4>L6 | 3V3 no pino 5, GND no pino 1.",38.1,187.96)
 import datetime
 hdr=f'''(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "{ROOTU}") (paper "A3")
-(title_block (title "{TITLE} - teclado split 38 teclas + encoder") (date "{datetime.date.today()}") (rev "{REV}") (comment 1 "Uma placa reversivel para as duas metades"))
+(title_block (title "{TITLE} - teclado split 44 teclas + encoder") (date "{datetime.date.today()}") (rev "{REV}") (comment 1 "Uma placa reversivel para as duas metades"))
 (lib_symbols
 '''
 (HW/f"{NAME}.kicad_sch").write_text(hdr+"\n".join(LIBS.values())+"\n)\n"+"\n".join(O)+'\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no)\n)\n',encoding="utf8")

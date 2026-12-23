@@ -6,13 +6,13 @@ def text(t,x,y,s,c=False):
     if c: x-=len(t)*s*.5*.3528/2
     o.append(f"BT /F1 {s} Tf {x*K:.2f} {y*K:.2f} Td ({t}) Tj ET")
 def circle(x,y,r): poly([(x+r*math.cos(i*math.pi/24),y+r*math.sin(i*math.pi/24)) for i in range(48)])
-L="QWERTASDFGZXCVB"; R="POIUY;LKJH/.,MN"
-for side,ox in ((0,22),(1,W-22)):
+L=["Tab",*"QWERT","Ctrl",*"ASDFG","Shift",*"ZXCVB"]; R=["[",*"POIUY","'",*";LKJH","Shift",*"/.,MN"]
+for side,ox in ((0,40.5),(1,W-40.5)):
     sg=1 if side==0 else -1; oy=H-42
-    ks=[(k,(L if side==0 else R)[i] if i<15 else ("Del","Tab","Space")[i-15] if side==0 else ("AltGr","Bksp","Enter")[i-15]) for i,k in enumerate(KEYS)]
+    ks=[(k,(L if side==0 else R)[i] if i<NG else ("Del","Win","Space")[i-NG] if side==0 else ("AltGr","Bksp","Enter")[i-NG]) for i,k in enumerate(KEYS)]
     if side==0: ks+=[(EXTRA[0],"Play"),(EXTRA[1],"Esc")]
     for (ref,r,c,x,y,a),t in ks:
-        X,Y=ox+sg*x,oy-y; a=0 if c==6 else a*sg; q=[]
+        X,Y=ox+sg*x,oy-y; a=0 if c==7 else a*sg; q=[]
         for px,py in ((-9.1,-9.1),(9.1,-9.1),(9.1,9.1),(-9.1,9.1)):
             k=math.radians(a); q.append((X+px*math.cos(k)-py*math.sin(k),Y+px*math.sin(k)+py*math.cos(k)))
         poly(q); text(t,X,Y-1.4,11,True)

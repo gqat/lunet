@@ -1,4 +1,4 @@
-"""Contorno da placa: mesma linguagem da Corne 3x5. Saida: build/outline.json"""
+"""Contorno da placa: mesma linguagem da Corne. Saida: build/outline.json"""
 import json, math
 from shapely.geometry import box, Polygon
 from shapely import affinity
@@ -6,7 +6,7 @@ from design import *
 R=1.0            # raio minimo dos cantos (fresa da fabrica); visualmente e canto vivo
 S,B=9.9,11.6     # meia celula da tecla; B inclui o diodo da ultima linha
 def cell(ref,r,c,x,y,a):
-    b=box(-S,-S,S,B if r==2 or c==5 else S)
+    b=box(-S,-S,S,B if r==2 or c==6 else S)
     return affinity.translate(affinity.rotate(b,-a,origin=(0,0)),x,y)
 def corner(k,dx,dy):
     _,_,_,x,y,a=KEYS[k]; ox,oy=rot(dx,dy,a); return x+ox,y+oy
@@ -18,16 +18,17 @@ def raw():
     """linguagem da Corne: degraus de 90 graus, lateral interna reta e diagonal na borda da ultima
     tecla do polegar. Embaixo a borda segue cada coluna e cada tecla do leque: sem area vazia."""
     T=lambda c:STAGGER[c]-S
+    X=cx
     F=lambda c:STAGGER[c]+2*U+B
     right=ZX+S; usb=MCU[1]-12.3
-    t2i=corner(17,S,-S); L=T0[0]-S
+    t2i=corner(20,S,-S); L=T0[0]-S
     assert abs(t2i[0]-right)<.05                         # a diagonal nasce na lateral, sem ressalto
-    e=[(corner(k,-S,B),corner(k,S,B)) for k in (15,16,17)]
-    p=Polygon([(-S,T(0)),(U-S,T(0)),(U-S,T(1)),(2*U-S,T(1)),(2*U-S,T(2)),(2*U+S,T(2)),(2*U+S,T(3)),(3*U+S,T(3)),(3*U+S,usb),
+    e=[(corner(k,-S,B),corner(k,S,B)) for k in (18,19,20)]
+    p=Polygon([(X(0)-S,T(0)),(U-S,T(1)),(U-S,T(2)),(2*U-S,T(2)),(2*U-S,T(3)),(2*U+S,T(3)),(2*U+S,T(4)),(3*U+S,T(4)),(3*U+S,usb),
         (right,usb),(right,t2i[1]),e[2][1],meet(*e[1],*e[2]),meet(*e[0],*e[1]),e[0][0],
-        (L,F(2)),(2*U-S,F(2)),(2*U-S,F(1)),(U-S,F(1)),(U-S,F(0)),(-S,F(0))])
+        (L,F(3)),(2*U-S,F(3)),(2*U-S,F(2)),(U-S,F(2)),(U-S,F(1)),(X(0)-S,F(0))])
     # nas divisas entre colunas a borda acompanha sempre a tecla mais saliente
-    q=p.union(box(2*U-S,T(2),2*U+S,20)).union(box(-S,20,S,F(0))).union(box(9,20,2*U-S+.7,F(1))).union(box(U-S,T(1),30,20))
+    q=p.union(box(2*U-S,T(3),2*U+S,20)).union(box(X(0)-S,20,S,F(1))).union(box(9,20,2*U-S+.7,F(2))).union(box(U-S,T(2),30,20))
     return Polygon(q.simplify(.8).exterior)
 def shape(ext=0,r=R):
     p=raw().buffer(ext,join_style="mitre") if ext else raw()

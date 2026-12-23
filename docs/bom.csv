@@ -1,19 +1,19 @@
 Item,Qtd,Onde,Obrigatorio,Preco_R$,Base
-PCB Lunet (lote de 5; usa 2),1 lote,,sim,156-249,estimado: US$ 10 placas + US$ 12 frete a 5.66 + impostos
+PCB Lunet (lote de 5; usa 2),1 lote,,sim,177-283,estimado: US$ 12 placas + US$ 13 frete a 5.66 + impostos
 RP2040-Zero,1,U1 so esquerda,sim,34.44,Usinainfo (Pix)
-Switch MX 5 pinos,38,SW1-SW18 x2 + SW19-SW20 so esquerda,sim,149.86,Amazon: kit 35 Gateron G Pro 3.0 (104.96) + kit 10 Outemu (44.90)
-Keycaps XDA PBT 1u,38,,sim,61.76,Mercado Livre: conjunto de ~61 pecas
-Soquete hotswap Kailh MX,38,obrigatorio em SW19 e SW20; opcional nos demais,sim,35.00,estimado
+Switch MX 5 pinos,44,SW1-SW21 x2 + SW22-SW23 so esquerda,sim,149.86,Amazon: kit 35 Gateron G Pro 3.0 (104.96) + kit 10 Outemu (44.90)
+Keycaps XDA PBT 1u,44,,sim,61.76,Mercado Livre: conjunto de ~61 pecas
+Soquete hotswap Kailh MX,44,obrigatorio em SW22 e SW23; opcional nos demais,sim,41.00,estimado
 Encoder EC11 com botao (eixo 15 mm) + knob,1,ENC1 so direita,sim,20.00,estimado
 74HC138D SOIC-16,1,U2 so direita,sim,4.00,estimado
 RJ45 8P8C 90 graus THT,2,J1,sim,10.00,Multcomercial (5.00 cada)
-1N4148 DO-35,36,D1-D18 x2,sim,5.00,estimado
-1N4148W SOD-123,5,D19-D20 so esquerda; D19-D21 so direita,sim,2.00,estimado
+1N4148 DO-35,42,D1-D21 x2,sim,5.00,estimado
+1N4148W SOD-123,5,D22-D23 so esquerda; D22-D24 so direita,sim,2.00,estimado
 Resistor 10k 0805,3,R1-R3 so esquerda,sim,1.00,estimado
 Capacitor 100 nF 0805,1,C1 so direita,sim,1.00,estimado
-Barra de pinos 1x9 2.54 mm,2,U1,sim,6.00,estimado
+Barra de pinos 2.54 mm: 2x 1x9 + 1x 1x2,1 conjunto,U1,sim,6.00,estimado
 Cabo de rede direto 0.5 a 1 m,1,,sim,12.00,estimado
-Parafuso M2 x 8 autoatarraxante,12,H1-H6 x2,sim,8.00,estimado
+Parafuso M2 x 8 autoatarraxante,14,H1-H7 x2,sim,9.00,estimado
 Pes de borracha 8 mm,8,,sim,4.00,estimado
 Fretes nacionais,1,,sim,40.00,estimado
-Case impresso em PLA (~110 g o par),1,case/stl,nao,12.00,estimado: so filamento a R$ 110/kg
+Case impresso em PLA (~122 g o par),1,case/stl,nao,13.00,estimado: so filamento a R$ 110/kg

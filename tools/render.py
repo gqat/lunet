@@ -51,10 +51,10 @@ def pbt(m):
     t.links.new(c.outputs["Object"],n.inputs["Vector"]); t.links.new(n.outputs["Fac"],b.inputs["Height"]); t.links.new(b.outputs["Normal"],t.nodes["Principled BSDF"].inputs["Normal"])
 for k in ("cap","thumb","accent"): pbt(M[k])
 KH,KR=9.3,48.0
-LEG=["Q W E R T A S D F G Z X C V B Del Tab Space Play Esc".split(),"P O I U Y ; L K J H / . , M N Alt Back Enter".split()]
+LEG=["Tab Q W E R T Ctrl A S D F G Shift Z X C V B Del Win Space Play Esc".split(),"[ P O I U Y ' ; L K J H Shift / . , M N Alt Back Enter".split()]
 def legend(t,par,m):
     """legenda assentada na concavidade da tecla"""
-    c=bpy.data.curves.new("l",'FONT'); c.body=t; c.size=(9.5 if t in ",.;" else 6.0) if len(t)==1 else 5.0 if len(t)<4 else 4.5; c.align_x='CENTER'; c.align_y='CENTER'; c.font=FONT
+    c=bpy.data.curves.new("l",'FONT'); c.body=t; c.size=(9.5 if t in ",.;'" else 6.0) if len(t)==1 else 5.0 if len(t)<4 else 4.5; c.align_x='CENTER'; c.align_y='CENTER'; c.font=FONT
     o=bpy.data.objects.new("l",c); C.objects.link(o); bpy.context.view_layer.update()
     me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o)
     for v in me.vertices: v.co.z=KH-.95+KR-math.sqrt(KR*KR-v.co.x**2-v.co.y**2)+.045
@@ -104,11 +104,11 @@ def half(left,ex=0,press=None,turn=0):
         down=3.4*(press.get(ref,0) if press else 0)
         k=bpy.data.objects.new("cap",CAP); C.objects.link(k); k.parent=root
         k.data=CAP if CAP.materials else CAP
-        ang=math.radians(a if left else -a) if c!=6 else 0
+        ang=math.radians(a if left else -a) if c!=7 else 0
         k.location=(X(x),-y,ZP+1.6+8.4-down+ex*78); k.rotation_euler.z=ang
         if not k.data.materials: k.data.materials.append(M["cap"])
-        k.material_slots[0].link='OBJECT'; k.material_slots[0].material=M["accent"] if i==17 else M["thumb"] if c in (5,6) else M["cap"]
-        legend(LEG[0 if left else 1][i],k,M["black"] if i==17 else M["ink"])
+        k.material_slots[0].link='OBJECT'; k.material_slots[0].material=M["accent"] if i==20 else M["thumb"] if c in (6,7) else M["cap"]
+        legend(LEG[0 if left else 1][i],k,M["black"] if i==20 else M["ink"])
         for nm,me in SW.items():
             w=bpy.data.objects.new("sw_"+nm,me); C.objects.link(w); w.parent=root; w.rotation_euler.z=ang
             w.location=(X(x),-y,ZP+1.6+ex*58-(down if nm=="haste" else 0))
@@ -127,7 +127,7 @@ def half(left,ex=0,press=None,turn=0):
     fc=bb.faces.new([bb.verts.new((ox+px*math.cos(th)+py*math.sin(th)*1,-by+px*math.sin(th)*1-py*math.cos(th),0)) for px,py in P]); fc.normal_update()
     if fc.normal.z<0: fc.normal_flip()
     me=bpy.data.meshes.new("moon"); bb.to_mesh(me); mo=obj("moon",me,M["ink"],root); mo.location.z=PLATE+1.5+.03+ex*42
-    for t,dx,dy,sz in (("LUNET R2.0",2.6,.25,1.7),("MADE BY GABRIEL PEREIRA",2.6,-1.3,1.15)):
+    for t,dx,dy,sz in ((f"LUNET R{REV}",2.6,.25,1.7),("MADE BY GABRIEL PEREIRA",2.6,-1.3,1.15)):
         tc=bpy.data.curves.new("t",'FONT'); tc.body=t; tc.size=sz; tc.materials.append(M["ink"]); tc.space_character=1.12
         if FONT: tc.font=FONT
         to=bpy.data.objects.new("t",tc); C.objects.link(to); to.parent=root; to.location=(X(bx)+dx if left else X(bx)+dx-20,-by+dy,PLATE+1.5+.04+ex*42)
@@ -144,10 +144,10 @@ def stage(cam,tgt,lens=60,fs=0):
     if fs: c.dof.use_dof=True; c.dof.focus_distance=(Vector(tgt)-Vector(cam)).length; c.dof.aperture_fstop=fs
 def pair(gap=74,ang=-8,**k):
     L=half(True,**{**k,"turn":0}); R=half(False,**k)
-    a=math.radians(ang); cx,cy=60,38
+    a=math.radians(ang); cx,cy=50.5,38
     for o,s in ((L,1),(R,-1)):
         # centro da metade em (∓(gap+62), 0), girada para fora
-        m=Matrix.Translation((-s*(gap/2+64),0,0))@Matrix.Rotation(s*a,4,'Z')@Matrix.Translation((-s*cx,cy,0)); o.matrix_world=m
+        m=Matrix.Translation((-s*(gap/2+73.5),0,0))@Matrix.Rotation(s*a,4,'Z')@Matrix.Translation((-s*cx,cy,0)); o.matrix_world=m
     return L,R
 def cable(L,R):
     bpy.context.view_layer.update(); z=ZP+1.6+5
@@ -159,7 +159,7 @@ def cable(L,R):
     mid=(a+b)/2; mid.z=2.6; mid.y+=26
     tube("cable",[(a,a-da*10,a+da*16),(mid,mid+Vector((-16,0,0)),mid+Vector((16,0,0))),(b,b+db*16,b-db*10)],2.5,M["cable"])
 if SCENE=="hero":
-    L,R=pair(); cable(L,R); stage((0,-420,440),(0,-3,6),58)
+    L,R=pair(); cable(L,R); stage((0,-420,440),(0,-3,6),51)
 elif SCENE=="top":
     L,R=pair(); cable(L,R); stage((0,-2,760),(0,-1.9,0),62)
 elif SCENE=="knob":
@@ -167,12 +167,12 @@ elif SCENE=="knob":
 elif SCENE=="caps":
     L,R=pair(); cable(L,R); q=L.matrix_world@Vector((57,-44,20)); stage((q.x-20,q.y-190,165),(q.x+8,q.y+2,14),62)
 elif SCENE=="switch":
-    o=half(True,ex=1); o.matrix_world=Matrix.Rotation(math.radians(16),4,'Z')@Matrix.Translation((-58,40,0)); q=o.matrix_world@Vector((57,-50,74)); stage((q.x-40,q.y-190,q.z+75),(q.x,q.y+4,q.z+4),62)
+    o=half(True,ex=1); o.matrix_world=Matrix.Rotation(math.radians(16),4,'Z')@Matrix.Translation((-48.5,40,0)); q=o.matrix_world@Vector((57,-50,74)); stage((q.x-40,q.y-190,q.z+75),(q.x,q.y+4,q.z+4),62)
 elif SCENE=="explode":
     t=FR; e=.5-.5*math.cos(2*math.pi*t); e=e*e*(3-2*e)
-    o=half(True,ex=e); o.matrix_world=Matrix.Rotation(math.radians(18+10*math.sin(2*math.pi*t)),4,'Z')@Matrix.Translation((-58,40,0)); stage((-5,-400,235),(-5,0,50),71)
+    o=half(True,ex=e); o.matrix_world=Matrix.Rotation(math.radians(18+10*math.sin(2*math.pi*t)),4,'Z')@Matrix.Translation((-48.5,40,0)); stage((-5,-400,235),(-5,0,50),64)
 elif SCENE=="use":
-    t=FR; seq=["SW10","SW8","SW4","SW14","SW17"]; pr={}
+    t=FR; seq=["SW12","SW10","SW5","SW17","SW20"]; pr={}
     for i,k in enumerate(seq):
         d=abs(((t*len(seq)-i-.5)+len(seq)/2)%len(seq)-len(seq)/2); pr[k]=max(0,1-d/.55)**.6 if d<.55 else 0
     L,R=pair(press=pr,turn=2*math.pi*t); cable(L,R); q=R.matrix_world@Vector((-ENC[0],-ENC[1],22)); stage((q.x-70,q.y-215,190),(q.x+34,q.y-14,14),66)

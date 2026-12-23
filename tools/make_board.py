@@ -20,7 +20,7 @@ for ref,r,c,x,y,a in EXTRA: pos[ref]=(x,y,a,"F")
 pos["ENC1"]=(*ENC,180,"B"); pos["U1"]=(*MCU,180,"B"); pos["J1"]=(*RJ,90,"F")
 pos["U2"]=(96.2,SVC,90,"B"); pos["C1"]=(102.9,SVC,90,"B")
 for i in range(3): pos[f"R{i+1}"]=(RJ[0]+5.4+2.3*i,RJ[1]-5.08,90,"B")
-for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{19+i}"]=(91.9+4.75*i,SVC-2,0,"F")
+for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(91.9+4.75*i,SVC-2,0,"F")
 for i,h in enumerate(HOLES): pos[f"H{i+1}"]=(*h,0,"F")
 for c in all_(get(net,"components"),"comp"):
     ref=get(c,"ref")[1]; lib,fpn=get(c,"footprint")[1].split(":")
@@ -34,9 +34,9 @@ for c in all_(get(net,"components"),"comp"):
     if ref[0]=="D":
         f.Reference().SetVisible(False)
     if ref.startswith("SW"):
-        px,py=(7.9,9.5) if ref=="SW16" else rot(0,-7.65,a); f.Reference().SetPosition(V(x+px,y+py)); f.Reference().SetTextSize(pn.VECTOR2I(mm(.8),mm(.8))); f.Reference().SetTextThickness(mm(.12))
-        if ref not in ("SW19","SW20"): LATE.append((ref,x+px,y+py,a))
-    if ref in ("U1","SW19","SW20"): f.Reference().SetVisible(False)
+        px,py=(7.9,9.5) if ref=="SW19" else rot(0,-7.65,a); f.Reference().SetPosition(V(x+px,y+py)); f.Reference().SetTextSize(pn.VECTOR2I(mm(.8),mm(.8))); f.Reference().SetTextThickness(mm(.12))
+        if ref not in ("SW22","SW23"): LATE.append((ref,x+px,y+py,a))
+    if ref in ("U1","SW22","SW23"): f.Reference().SetVisible(False)
     if ref[0]=="R" or ref in("C1","U2","ENC1"): f.Reference().SetVisible(False)
     f.Value().SetVisible(False)
     if ref[:2]in("JP",): f.SetExcludedFromBOM(True); f.SetExcludedFromPosFiles(True)
@@ -88,7 +88,7 @@ for l in (pn.F_Cu,pn.B_Cu):
     xs=[p[0] for p in pts]; ys=[p[1] for p in pts]
     for q in ((min(xs),min(ys)),(max(xs),min(ys)),(max(xs),max(ys)),(min(xs),max(ys))): o.Append(V(*q))
     b.Add(z)
-b.GetTitleBlock().SetTitle(f"{TITLE} - teclado split 38 teclas + encoder"); b.GetTitleBlock().SetRevision(REV)
+b.GetTitleBlock().SetTitle(f"{TITLE} - teclado split 44 teclas + encoder"); b.GetTitleBlock().SetRevision(REV)
 b.BuildListOfNets()
 pn.SaveBoard(str(HW/f"{NAME}.kicad_pcb"),b,True)
 # copia so para o roteador: borda recuada e slots do RJ45 maiores garantem 0.4 mm ate o recorte

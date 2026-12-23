@@ -13,6 +13,16 @@ for t in tracks():
     if m>2000 and abs(abs(dx)-abs(dy))>2000:
         sx,sy=(1 if dx>0 else -1),(1 if dy>0 else -1); k=(a.x+sx*m,a.y+sy*m)
         seg(t,(a.x,a.y),k); seg(t,k,(c.x,c.y)); b.Remove(t)
+VIAS=[t for t in b.GetTracks() if t.GetClass()=="PCB_VIA"]
+# trilha que parou na beirada do pad da mesma rede: entra 0.4 mm no pad
+for t in tracks():
+    for e in (t.GetStart(),t.GetEnd()):
+        for q in b.GetPads():
+            if q.GetNetCode()!=t.GetNetCode() or not q.IsOnLayer(t.GetLayer()): continue
+            r=q.GetBoundingBox(); dx=max(r.GetLeft()-e.x,0,e.x-r.GetRight()); dy=max(r.GetTop()-e.y,0,e.y-r.GetBottom())
+            if 0<dx+dy<150000 and min(dx,dy)==0 and not any(o.HitTest(e) for o in tracks() if o.m_Uuid!=t.m_Uuid and o.GetLayer()==t.GetLayer()):
+                c=q.GetPosition(); k=(e.x+(0 if dx==0 else (400000 if c.x>e.x else -400000)),e.y+(0 if dy==0 else (400000 if c.y>e.y else -400000)))
+                seg(t,(e.x,e.y),k); print("trilha estendida ate",q.GetParentFootprint().GetReference(),q.GetNumber())
 # canto de 90 -> chanfro de 45
 for _ in range(12):
     at=collections.defaultdict(list)
@@ -35,6 +45,10 @@ for _ in range(12):
             (t1.SetEnd if e1 else t1.SetStart)(pn.VECTOR2I(*q1)); (t2.SetEnd if e2 else t2.SetStart)(pn.VECTOR2I(*q2)); seg(t1,q1,q2); n+=1; continue
         if abs(k)>.05: continue
         d=min(.8e6,min(L)*.45); P=[]
+        for w in VIAS:               # o chanfro nao pode encostar em via de outra rede
+            if w.GetNetCode()==v[0][0].GetNetCode(): continue
+            ox,oy=w.GetPosition().x-x,w.GetPosition().y-y; pr=[(ox*q[0]+oy*q[1])/ln for q,ln in zip(vec,L)]
+            if min(pr)>0 and max(pr)<2.5e6: d=min(d,max(.2e6,sum(pr)-(w.GetWidth(pn.F_Cu)/2+.33e6)*math.sqrt(2)))
         for (t,e),q,ln in zip(v,vec,L):
             p1=(round(x+q[0]/ln*d),round(y+q[1]/ln*d)); P.append(p1); used.add(id(t))
             (t.SetEnd if e else t.SetStart)(pn.VECTOR2I(*p1))
@@ -58,7 +72,7 @@ for gx in range(bb.GetLeft(),bb.GetRight(),G):
         c=[(abs(dx)+abs(dy),gx+G//2+dx,gy+G//2+dy) for dx in range(-W,W+1,500000) for dy in range(-W,W+1,500000)]
         for _,x,y in sorted(c):
             if marca[0]<x<marca[1] and marca[2]<y<marca[3]: continue
-            if ok(x,y):
+            if ok(x,y) and all(math.hypot(w.GetPosition().x-x,w.GetPosition().y-y)>900000 for w in VIAS):
                 v=pn.PCB_VIA(b); v.SetPosition(pn.VECTOR2I(x,y)); v.SetWidth(600000); v.SetDrill(300000); v.SetNet(gnd); b.Add(v); nv+=1; break
 print("vias de costura",nv)
 for z in Z: z.SetIslandRemovalMode(pn.ISLAND_REMOVAL_MODE_ALWAYS)
