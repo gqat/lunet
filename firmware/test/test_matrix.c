@@ -11,19 +11,23 @@ bool lunet_encoder_30(void){return half_clicks;} bool lunet_selftest_scan(const 
 void matrix_init_custom(void); bool matrix_scan_custom(matrix_row_t m[]);
 static bool out[32],lvl[32],pull[32]; static bool lk[23],rk[24]; static int cw,ccw;
 // I2C display listening on the same wires: counts START/STOP and stores the received bytes
-static int starts,stops,bits,present=1; static bool psda=1,pscl=1,hold,sel_ok; static uint8_t sh,rx[600]; static int nrx;
+// A released SDA rises through the pull-up and the cable capacitance: it reads low for `rise` us after the MCU let go of a 0.
+// The display must never pull SDA low while the MCU drives it high.
+static int starts,stops,bits,present=1,rise; static bool psda=1,pscl=1,hold,sel_ok,rel_low; static uint8_t sh,rx[600]; static int nrx; static long t_us,t_rel;
+static bool sda_line(void){ if(out[SDA])return lvl[SDA]; return !hold&&!(rel_low&&t_us-t_rel<rise); }
 static void bus(void){
-    bool c=out[SCL]?lvl[SCL]:1, d=out[SDA]?lvl[SDA]:!hold;
+    assert(!(hold&&out[SDA]&&lvl[SDA]));
+    bool c=out[SCL]?lvl[SCL]:1, d=sda_line();
     if(c&&pscl&&d!=psda){ if(!d){starts++;bits=0;nrx=0;sel_ok=1;} else {stops++;sel_ok=0;} }
     if(c&&!pscl&&sel_ok){ if(bits<8)sh=sh<<1|d; bits++; }
     if(!c&&pscl&&sel_ok){
         if(bits==8){ if(!nrx&&sh!=OLED_DISPLAY_ADDRESS<<1)sel_ok=0; else {rx[nrx++]=sh; hold=present;} }
         else if(bits==9){hold=0;bits=0;} }
-    psda=out[SDA]?lvl[SDA]:!hold; pscl=c;}
+    psda=sda_line(); pscl=c;}
 void gpio_write_pin(pin_t p,bool v){lvl[p]=v;bus();} void gpio_set_pin_output(pin_t p){out[p]=1;bus();}
-void gpio_set_pin_input_high(pin_t p){pull[p]=1;out[p]=0;bus();} void wait_us(int us){(void)us;}
+void gpio_set_pin_input_high(pin_t p){if(p==SDA&&out[SDA]){rel_low=!lvl[SDA];t_rel=t_us;} pull[p]=1;out[p]=0;bus();} void wait_us(int us){t_us+=us;bus();}
 bool encoder_queue_event(uint8_t i,bool c){assert(i==0); if(c)cw++;else ccw++; return true;}
-bool gpio_read_pin(pin_t p){ if(p==SDA){assert(!out[SDA]);return !hold;} // a row goes low when a closed key ties it to a low column
+bool gpio_read_pin(pin_t p){ if(p==SDA){assert(!out[SDA]);return sda_line();} // a row goes low when a closed key ties it to a low column
     assert(pull[p]&&!out[p]);
     int y=0; for(int i=0;i<3;i++){assert(out[SEL[i]]); y|=lvl[SEL[i]]<<i;}
     for(int k=0;k<23;k++)if(lk[k]&&LEFT[k][0]==p){assert(out[LEFT[k][1]]); if(!lvl[LEFT[k][1]])return 0;}
@@ -66,4 +70,8 @@ int main(void){
         assert(oled_send_cmd(cmd,4)&&nrx==5&&rx[0]==0x78&&!memcmp(rx+1,cmd,4)); check();
         assert(oled_send_data(px,32)&&nrx==34&&rx[1]==0x40&&!memcmp(rx+2,px,32)); check(); *sw(i%45)=0;}
     assert(lunet_display_present()); check(); present=0; assert(!lunet_display_present()); check(); assert(!oled_send_cmd(cmd,4)); check();   // no display: clean failure, the keyboard keeps working
-    printf("OK: %d scans; every combination of 1 to 4 out of 45 contacts, no ghosting; encoder exact; no display interference\n",n);return 0;}
+    // Without the right half only the internal pull-up (80k max) and up to 3 m of cable (320 pF) are left: 24 us to reach 2 V
+    rise=24; assert(!lunet_display_present()); check(); present=1; assert(lunet_display_present()); check();
+    long t0=t_us; assert(oled_send_data(px,32)); long frame=t_us-t0; assert(frame<34*30); check();  // frames stay fast
+    t0=t_us; lunet_display_present(); long probe=t_us-t0; assert(probe<200); check();                        // and so does the check
+    printf("frame of 32 bytes: %ld us; presence check: %ld us\n",frame,probe); printf("OK: %d scans; every combination of 1 to 4 out of 45 contacts, no ghosting; encoder exact; no display interference\n",n);return 0;}

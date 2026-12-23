@@ -25,10 +25,12 @@ bool lunet_encoder_30(void);
 
 // oled_link.c: true when the display answers, which also proves that the cable is connected
 bool lunet_display_present(void);
+// true when the display missed a message since its last setup (oled_init), or was never set up
+bool lunet_display_lost(void);
 
 // selftest.c
 #define SELFTEST_COLUMNS 10
-void        lunet_selftest_start(void);
+void        lunet_selftest_start(bool display); // display: it answered, so the cable and F1 work
 bool        lunet_selftest_active(void);
 bool        lunet_selftest_scan(const matrix_row_t contacts[MATRIX_ROWS]); // true: keep these keys from the computer
 bool        lunet_selftest_seen(uint8_t row, uint8_t col);

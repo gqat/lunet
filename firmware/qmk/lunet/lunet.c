@@ -29,6 +29,10 @@ static uint32_t boot_time = 0;
 
 static bool testing = false, type_report = false;
 
+#define FIRST_TEST_MS 2000 // on the first power-on, a display that answers this late still gets the self-test
+static bool     test_pending = false;
+static uint32_t first_on     = 0;
+
 static void config_save(void) {
     eeconfig_update_kb(config.raw);
 }
@@ -44,18 +48,21 @@ static void selftest_begin(void) {
     type_report = true;
 #endif
     if (type_report) send_string("LUNET TEST - PRESS EVERY KEY AND TURN THE KNOB, THEN HOLD ONE KEY FOR 2 SECONDS. ");
-    lunet_selftest_start();
+    lunet_selftest_start(!type_report);
     testing = true;
 }
 
 void keyboard_post_init_kb(void) {
     const lunet_config_t saved = {.raw = eeconfig_read_kb()};
+    test_pending               = false;
     if (saved.magic == CONFIG_MAGIC && saved.screen < SCREEN_COUNT && saved.encoder_30 < 2) {
         config = saved;
     } else {
 #ifdef OLED_ENABLE
-        // first time on: test the build, if there is a display to show it
-        if (lunet_display_present()) selftest_begin();
+        // first time on: test the build, if there is a display to show it (it may answer a little later)
+        first_on     = timer_read32();
+        test_pending = !lunet_display_present();
+        if (!test_pending) selftest_begin();
 #endif
     }
     keyboard_post_init_user();
@@ -82,14 +89,20 @@ void housekeeping_task_kb(void) {
     }
 
 #ifdef OLED_ENABLE
-    // a display that was unplugged comes back without its setup
+    // Set the display up again when it answers after missing its setup: plugged back, or slower than the keyboard at
+    // power on (QMK tries oled_init() only once). A display that took its setup is left alone.
     static bool     present = true;
     static uint32_t checked = 0;
     if (timer_elapsed32(checked) >= 250) {
         checked         = timer_read32();
         const bool here = lunet_display_present();
-        if (here && !present) oled_init(OLED_ROTATION_0);
+        if (here && (!present || lunet_display_lost())) oled_init(OLED_ROTATION_0);
         present = here;
+        if (timer_elapsed32(first_on) >= FIRST_TEST_MS) test_pending = false;
+        if (here && test_pending) {
+            test_pending = false;
+            selftest_begin();
+        }
     }
 #endif
     housekeeping_task_user();

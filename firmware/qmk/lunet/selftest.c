@@ -17,6 +17,7 @@ static enum { OFF, RUNNING, LEAVING } state = OFF;
 static matrix_row_t seen[MATRIX_ROWS], opened[MATRIX_ROWS], prev[MATRIX_ROWS];
 static uint8_t      pair[2], pair_count, aliases[3]; // contacts that close together
 static uint32_t     last_new, last_press;
+static bool         powered; // the right half has power: the display answered
 static char         line[2][SELFTEST_COLUMNS + 1];
 
 static bool bit(const matrix_row_t *m, uint8_t row, uint8_t col) {
@@ -29,7 +30,8 @@ static uint8_t count(matrix_row_t v) {
     return n;
 }
 
-void lunet_selftest_start(void) {
+void lunet_selftest_start(bool display) {
+    powered = display;
     memset(seen, 0, sizeof(seen));
     memset(opened, 0, sizeof(opened));
     memset(prev, 0xFF, sizeof(prev)); // keys already down are not new
@@ -197,17 +199,18 @@ static bool describe(uint8_t index) {
         return true;
     }
 
-    if (row_missing(3) && row_missing(4) && row_missing(5)) {
-        if (!NEXT) return false;
+    // nothing from the right half: without a display the cable and its fuse come first
+    const bool right_dead = row_missing(3) && row_missing(4) && row_missing(5);
+    if (right_dead && NEXT) {
         say(0, "RIGHT HALF");
-        say(1, "U2 OR JP");
+        say(1, powered ? "U2 OR JP" : "CABLE F1");
         return true;
     }
     for (uint8_t r = 0; r < MATRIX_ROWS; r++) {
-        if (!row_missing(r) || !NEXT) continue;
+        if (!row_missing(r) || (right_dead && r >= LEFT_ROWS) || !NEXT) continue;
         say(0, r < LEFT_ROWS ? "LEFT ROW" : "RIGHT ROW");
         say_number(0, r % LEFT_ROWS + 1);
-        say(1, r < LEFT_ROWS ? "U1 PIN " : "JP");
+        say(1, r < LEFT_ROWS ? "U1 GP" : "JP");
         say_number(1, r < LEFT_ROWS ? r : r % LEFT_ROWS + 1);
         return true;
     }
@@ -216,7 +219,7 @@ static bool describe(uint8_t index) {
             if (!col_missing(half, c) || (row_missing(half) && row_missing(half + 1)) || !NEXT) continue;
             say(0, half ? "RIGHT COL" : "LEFT COL");
             say_number(0, c + 1);
-            say(1, half ? "U2 PIN " : "U1 PIN ");
+            say(1, half ? "U2 PIN " : "U1 GP");
             say_number(1, half ? right_pins[c] : left_pins[c]);
             return true;
         }
