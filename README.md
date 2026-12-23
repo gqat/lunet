@@ -70,6 +70,8 @@ Resumo; o passo a passo está em [`docs/montagem.md`](docs/montagem.md).
 
 QMK, com home row mods e suporte a VIA. O GitHub Actions compila os `.uf2` a cada mudança: baixe o artefato mais recente em [Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml). Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
 
+Para usar o [VIA](https://usevia.app), grave a variante `via` e carregue [`firmware/lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
+
 Compilar localmente:
 
 ```bash
