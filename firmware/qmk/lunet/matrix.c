@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Lunet: 3x6 local no RP2040 + 3x6 remota por um 74HC138 (3 linhas de selecao, 3 de retorno).
+// Lunet: 3x8 local no RP2040 + 3x8 remota por um 74HC138 (3 linhas de selecao, 3 de retorno).
 // Coluna ativa em nivel baixo; linhas com pull-up. Sem duplex: uma tecla = um caminho de diodo.
-// Coluna 6: na esquerda, as duas teclas internas; na direita, fases A e B do encoder e o botao.
+// Coluna 7: na esquerda, as duas teclas internas; na direita, fases A e B do encoder e o botao.
 #include "quantum.h"
 #include "encoder.h"
 
 #define HALF_ROWS 3
-#define ENC_COL 6
+#define ENC_COL 7
 #define ENC_STEPS 4 // transicoes por clique do EC11
-#define SETTLE_US 10
-#define SELECT_NONE 7 // Y7 do 74HC138 nao e ligada: todas as colunas remotas em repouso
+// O 74HC138 sempre mantem uma coluna ativa; a espera cobre a subida das linhas (10k) entre colunas
+#define SETTLE_US 20
 
-static const pin_t col_pins[MATRIX_COLS] = {GP29, GP28, GP27, GP26, GP15, GP14, GP9};
+static const pin_t col_pins[MATRIX_COLS] = {GP29, GP28, GP27, GP26, GP15, GP14, GP9, GP10};
 static const pin_t row_pins[HALF_ROWS]   = {GP0, GP1, GP2};
 static const pin_t sel_pins[3]           = {GP3, GP4, GP5};
 static const pin_t link_pins[HALF_ROWS]  = {GP8, GP7, GP6};
@@ -30,7 +30,7 @@ void matrix_init_custom(void) {
     for (uint8_t i = 0; i < 3; i++) {
         gpio_set_pin_output(sel_pins[i]);
     }
-    select_remote(SELECT_NONE);
+    select_remote(0);
     for (uint8_t r = 0; r < HALF_ROWS; r++) {
         gpio_set_pin_input_high(row_pins[r]);
         gpio_set_pin_input_high(link_pins[r]);
@@ -72,8 +72,6 @@ bool matrix_scan_custom(matrix_row_t current_matrix[]) {
         }
 
         gpio_write_pin_high(col_pins[c]);
-        select_remote(SELECT_NONE);
-        wait_us(SETTLE_US);
     }
 
     const matrix_row_t enc = (matrix_row_t)1 << ENC_COL;
