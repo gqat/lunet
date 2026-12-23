@@ -26,7 +26,7 @@
   (fp_line (start -1.93 -3.9) (end 13.37 -3.9) (stroke (width 0.12) (type solid)) (layer "B.SilkS") (uuid "5e843ff6-3b52-5d23-a96d-6de56b136ce1"))
   (fp_line (start -1.93 -3.9) (end -1.93 4.3) (stroke (width 0.12) (type solid)) (layer "B.SilkS") (uuid "fecea2a2-a2f9-5723-87f8-550d9f298348"))
   (fp_line (start 13.37 -3.9) (end 13.37 4.3) (stroke (width 0.12) (type solid)) (layer "B.SilkS") (uuid "df80cc1c-474b-5489-8869-7ca4ac6a7f37"))
-  (fp_rect (start -4.95 -4.27) (end 15.1 14.47) (stroke (width 0.05) (type solid)) (fill no) (layer "B.CrtYd") (uuid "81033bf4-be32-55fa-a7c2-7f726d4dde1a"))
+  (fp_rect (start -4.95 -4.27) (end 15.1 1.4) (stroke (width 0.05) (type solid)) (fill no) (layer "B.CrtYd") (uuid "81033bf4-be32-55fa-a7c2-7f726d4dde1a"))
   (fp_text user "1" (at 0 1.6 0) (layer "F.SilkS") (uuid "51ee8599-e868-553b-94ec-4c22035d5d45") (effects (font (size 0.8 0.8) (thickness 0.12))))
   (fp_text user "1" (at 10.16 1.6 0) (layer "B.SilkS") (uuid "f4d3efa3-f2cf-549a-a8f5-312539b46570") (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror)))
 )

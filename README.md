@@ -1,104 +1,145 @@
-<p align="center"><img src="docs/img/banner.svg" alt="Lunet, teclado split de 36 teclas" width="100%"></p>
+<p align="center"><img src="docs/img/hero.jpg" alt="Lunet, teclado mecânico split de 38 teclas com encoder" width="100%"></p>
+
+<h1 align="center">Lunet</h1>
+
+<p align="center">Teclado mecânico split de 38 teclas com encoder. Um microcontrolador, um cabo de rede e a mesma placa para as duas mãos.</p>
+
+<p align="center"><b>Português</b> · <a href="README.en.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
 <p align="center">
-  <a href="https://github.com/gqat/lunet/actions/workflows/firmware.yml"><img src="https://github.com/gqat/lunet/actions/workflows/firmware.yml/badge.svg" alt="firmware"></a>
-  <img src="https://img.shields.io/badge/KiCad-10-314cb0" alt="KiCad 10">
-  <img src="https://img.shields.io/badge/QMK-VIA-e9c46a" alt="QMK e VIA">
-  <img src="https://img.shields.io/badge/hardware-CERN--OHL--P-2a9d8f" alt="CERN-OHL-P">
+  <a href="https://github.com/gqat/lunet/actions/workflows/firmware.yml"><img src="https://github.com/gqat/lunet/actions/workflows/firmware.yml/badge.svg" alt="Firmware"></a>
+  <img src="https://img.shields.io/badge/KiCad-10-1b1d24" alt="KiCad 10">
+  <img src="https://img.shields.io/badge/QMK-VIA-1b1d24" alt="QMK e VIA">
+  <img src="https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-1b1d24" alt="CERN-OHL-P 2.0">
 </p>
 
-**Lunet** é um teclado mecânico split 3x5+3 barato de montar em casa. Ele junta a ergonomia e o hotswap do [Corne v4](https://github.com/foostan/crkbd) com a economia do [Cheapino](https://github.com/tompi/cheapino): um único microcontrolador, um cabo de rede comum e **a mesma placa para as duas mãos**.
+> [!IMPORTANT]
+> **A rev 2.0 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
 
-> [!WARNING]
-> **Rev 1.0 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. Se for o primeiro a montar, confira os componentes contra a placa antes de pedir em quantidade.
+## Visão geral
 
-| Metade esquerda | Metade direita (a mesma placa, virada) |
+| | |
 |---|---|
-| ![PCB esquerda](docs/img/pcb-esquerda.png) | ![PCB direita](docs/img/pcb-direita.png) |
+| **Teclas** | 38: 3×5 mais 3 de polegar por mão, e 2 teclas internas na esquerda |
+| **Encoder** | EC11 com botão na direita: volume e mudo de fábrica, configurável por camada |
+| **Switches** | MX, passo de 19,05 mm, hotswap |
+| **Controlador** | 1 RP2040-Zero, só na metade esquerda |
+| **Ligação** | cabo de rede direto de 8 fios (RJ45) |
+| **Placa** | reversível, 2 camadas, 115,1 × 100,2 mm |
+| **Firmware** | QMK, com suporte a VIA |
+| **Case** | impresso em 3D, preso com 6 parafusos M2 por metade |
 
-## O que veio de cada um
+<p align="center"><img src="docs/img/use.gif" alt="Teclas sendo pressionadas e encoder girando" width="80%"></p>
 
-| | Corne v4 | Cheapino v2 | **Lunet** |
+## Projeto
+
+O Lunet nasceu da comparação de 14 teclados split, com medidas tiradas dos arquivos publicados de cada um ou, quando não havia, do [Split Keyboard Compare](https://github.com/jhelvy/splitKbCompare). Cada decisão tem origem:
+
+| Decisão | Referência |
+|---|---|
+| Contorno em degraus, cantos vivos e teclas internas extras | [Corne](https://github.com/foostan/crkbd) |
+| Um controlador, RJ45 e placa reversível | [Cheapino](https://github.com/tompi/cheapino) |
+| Stagger acentuado e placa justa às teclas | [Temper](https://github.com/raeedcho/temper), Cheapino |
+| Encoder com botão | [Sofle](https://github.com/josefadamcik/SofleKeyboard) |
+| Gabarito em papel para testar antes de montar | [Kyria](https://github.com/splitkb/kyria) |
+
+| | Corne v4.1 | Cheapino v2 | **Lunet** |
 |---|---|---|---|
-| Teclas | 42 a 46 | 36 | **36** |
-| Passo | 19,05 mm | 19 mm | **19,05 mm** |
-| Microcontroladores | 2 (RP2040 na placa) | 1 (RP2040-Zero) | **1 (RP2040-Zero)** |
+| Teclas | 42 a 46 | 36 | **38 + encoder** |
+| Stagger, do mindinho à coluna interna (mm) | 7,2 / 2,4 / 0 / 2,4 / 4,8 | 16,4 / 6,4 / 0 / 6,4 / 8,9 | **15 / 6 / 0 / 6 / 9** |
+| Controladores | 2, soldados na placa | 1 | **1** |
 | Ligação | TRRS | RJ45 | **RJ45** |
 | Placa | uma por lado | reversível | **reversível** |
-| Hotswap | sim | opcional | **opcional** |
-| Matriz remota | não precisa | duplex | **74HC138, um diodo por tecla** |
-| Solda | montagem SMD | manual | **manual, tudo THT** (só o hotswap é SMD) |
+| Leitura da metade direita | controlador próprio | matriz duplex | **decodificador 74HC138, um diodo por tecla** |
 
-**Por que um 74HC138?** Um cabo de rede tem 8 fios, e uma matriz comum de 18 teclas pede 9. O Cheapino resolve com matriz duplex, que depende da soma das quedas nos diodos para não criar teclas fantasma. No Lunet, 3 fios escolhem a coluna, 3 trazem as linhas e 2 alimentam o decodificador. São 8 fios, leitura convencional e um CI de poucos reais.
+**Por que um 74HC138?** Um cabo de rede tem 8 fios, e a metade direita precisa de 6 colunas de teclas, 3 linhas e o encoder. No Lunet, 3 fios escolhem a coluna, 3 trazem as linhas e 2 alimentam o decodificador. O encoder ocupa a sétima coluna, sem fio adicional.
 
-**Ergonomia:** stagger de 12 / 4,75 / 0 / 4,75 / 7 mm (do mindinho à coluna interna) e três teclas de polegar em arco de 12°.
+<p align="center"><img src="docs/img/explode.gif" alt="Vista explodida: teclas, switches, placa superior, PCB e base" width="80%"></p>
 
-## Quanto custa
+## Placa
 
-Para **um teclado**, comprando tudo no varejo (dezembro de 2026, dólar PTAX a R$ 5,66):
+| Face superior da metade esquerda | Face superior da metade direita |
+|---|---|
+| ![PCB, face F](docs/img/pcb-esquerda.png) | ![PCB, face B](docs/img/pcb-direita.png) |
 
-| Item | R$ | |
-|---|---:|---|
-| 36 switches 5 pinos (kit 35 + kit 10) | 149,86 | pesquisado |
-| Keycaps XDA PBT | 61,76 | pesquisado |
-| RP2040-Zero | 34,44 | pesquisado |
-| 2x RJ45 | 10,00 | pesquisado |
-| 74HC138 | 3,60 | pesquisado |
-| Diodos, resistores, capacitor, soquetes, cabo, parafusos | 37,00 | estimado |
-| Fretes nacionais | 40,00 | estimado |
-| **Subtotal no Brasil** | **336,66** | |
-| 5 placas importadas, com frete e impostos | 156 a 249 | estimado |
-| **Total** | **R$ 493 a R$ 586** | |
-
-Opcionais: soquetes hotswap (~R$ 35) e case em PLA (~R$ 10 de filamento). O lote de 5 placas dá **dois teclados**, então montar com um amigo corta cerca de R$ 80 a R$ 125 de cada um. O maior peso é dos switches. Detalhes e fontes em [`docs/bom.csv`](docs/bom.csv).
+- [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2 camadas, 1,6 mm, máscara preta fosca
+- [Esquemático em PDF](docs/esquematico.pdf)
+- [Gabarito 1:1 para imprimir](docs/layout-1-1.pdf)
+- [Arquivos do case (STL)](case/stl)
 
 ## Montagem
 
-Resumo; o passo a passo está em [`docs/montagem.md`](docs/montagem.md).
-
-1. Peça as placas com [`hardware/fabrication/lunet-gerbers.zip`](hardware/fabrication): 2 camadas, 1,6 mm, 125,6 x 97,4 mm.
-2. Solde diodos, soquetes e conectores.
-3. **Esquerda:** RP2040-Zero e R1 a R3. **Direita:** 74HC138, C1 e os jumpers JP1 a JP3 fechados.
-4. Grave o firmware, ligue as metades com um cabo de rede **direto** e digite.
+1. Imprima o gabarito em tamanho real e teste a posição das mãos.
+2. Peça as placas e reúna os componentes da [lista de materiais](docs/bom.csv).
+3. Siga o [guia de montagem](docs/montagem.md). A ordem importa: o RP2040-Zero fica embaixo das teclas internas.
+4. Grave o firmware e ligue as metades com um cabo **direto**.
 
 > [!CAUTION]
 > O RJ45 do Lunet **não é Ethernet**. Nunca o ligue em roteador, switch ou tomada de rede.
+
+<details>
+<summary><b>Custo estimado</b></summary>
+
+Um teclado, no varejo brasileiro, em dezembro de 2026 (dólar a R$ 5,66):
+
+| Item | R$ |
+|---|---:|
+| Switches, 2 kits | 149,86 |
+| Keycaps XDA PBT | 61,76 |
+| Soquetes hotswap | 35,00 |
+| RP2040-Zero | 34,44 |
+| Encoder e knob | 20,00 |
+| Conectores, semicondutores, cabo e parafusos | 53,00 |
+| Fretes nacionais | 40,00 |
+| 5 placas, com frete e impostos | 156 a 249 |
+| **Total** | **550 a 643** |
+
+Cada teclado usa 2 placas: o lote de 5 atende a dois e sobra uma. A [lista de materiais](docs/bom.csv) separa o que foi pesquisado do que é estimativa.
+
+</details>
 
 ## Firmware
 
 ![Mapa de teclas](docs/img/keymap.svg)
 
-QMK, com home row mods e suporte a VIA. O GitHub Actions compila os `.uf2` a cada mudança: baixe o artefato mais recente em [Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml). Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
+Cada compilação do [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml) publica os arquivos `.uf2`. Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
 
-Para usar o [VIA](https://usevia.app), grave a variante `via` e carregue [`firmware/lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
+**Encoder por camada**
 
-Compilar localmente:
+| Camada | Girar | Pressionar |
+|---|---|---|
+| Base | volume | mudo |
+| NAV | rolagem da página | botão do meio do mouse |
+| NUM | troca de aba | mudo |
+| FUN | brilho da tela | mudo |
+
+Para mudar qualquer tecla ou o encoder sem recompilar, grave a variante `via`, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
 
 ```bash
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
 qmk compile -kb lunet -km default
 ```
 
-## Estrutura
+## Verificação
+
+- ERC, DRC e paridade entre esquemático e placa sem violações e sem conexões pendentes.
+- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 112.191 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma.
+- O firmware é compilado a cada mudança.
+
+## Estrutura do repositório
 
 | Pasta | Conteúdo |
 |---|---|
-| `hardware/` | Projeto KiCad 10, Gerbers e a biblioteca de footprints |
-| `firmware/` | Teclado QMK e teste da matriz |
-| `case/` | STLs da bandeja e da placa de switches |
-| `docs/` | Montagem, lista de materiais e [esquemático](docs/esquematico.pdf) |
-| `tools/` | Scripts que geram tudo a partir de [`design.py`](tools/design.py) |
+| [`hardware/`](hardware) | projeto KiCad 10, Gerbers e biblioteca de footprints |
+| [`firmware/`](firmware) | teclado QMK, definição VIA e teste da matriz |
+| [`case/`](case) | modelo paramétrico e STLs |
+| [`docs/`](docs) | montagem, lista de materiais, esquemático e gabarito |
+| [`tools/`](tools) | scripts que geram tudo a partir de [`design.py`](tools/design.py) |
 
-A biblioteca [`lunet.pretty`](hardware/lib/lunet.pretty) serve para outros teclados: switches MX reversíveis com hotswap (1u a 2u), Choc V1, gabaritos de keycap, RP2040-Zero e RJ45 reversível.
-
-## Verificação
-
-- ERC e DRC sem violações, com paridade entre esquemático e placa e nenhuma conexão pendente.
-- Trilhas só a 0°, 45° ou 90°, com cantos chanfrados.
-- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador, e roda o `matrix.c` real em 82.252 combinações (todas as de 1 a 4 teclas), sem fantasma.
+A biblioteca [`lunet.pretty`](hardware/lib/lunet.pretty) pode ser usada em outros teclados: switches MX reversíveis com hotswap, Choc V1, gabaritos de keycap, encoder, RP2040-Zero e RJ45 reversível.
 
 ## Créditos e licença
 
-Inspirado no [Corne](https://github.com/foostan/crkbd), de foostan, e no [Cheapino](https://github.com/tompi/cheapino), de tompi, de onde vem a ideia dos furos de RJ45 compartilhados entre as faces. Modelo 3D do switch: [kiswitch](https://github.com/kiswitch/kiswitch), CC BY-SA 4.0.
+Projeto de Gabriel Pereira. Inspirado no [Corne](https://github.com/foostan/crkbd), de foostan, e no [Cheapino](https://github.com/tompi/cheapino), de tompi, de onde vem a ideia dos furos de RJ45 compartilhados entre as faces. Modelo 3D do switch: [kiswitch](https://github.com/kiswitch/kiswitch), CC BY-SA 4.0.
 
 Hardware sob [CERN-OHL-P v2](LICENSE). Firmware sob [GPL-2.0-or-later](firmware/LICENSE).

@@ -65,22 +65,39 @@ def cap(kind,u,px,py,top):
     f.rect(-w/2+.45,-py/2+.45,w/2-.45,py/2-.45,"F.SilkS",.15)
     f.rect(-w/2+top,-py/2+top,w/2-top,py/2-top,"F.Fab",.1)
     f.line(-1.5,0,1.5,0,"Dwgs.User",.1); f.line(0,-1.5,0,1.5,"Dwgs.User",.1); f.save()
+def mx_single(u):
+    s=f"{u:.2f}u"
+    f=FP(f"SW_MX_Hotswap_{s}",f"Cherry MX {s} com soquete Kailh CPG151101S11 no verso","keyboard switch MX hotswap")
+    f.npth(0,0,3.9878); f.npth(-5.08,0,1.7018); f.npth(5.08,0,1.7018); f.npth(-3.81,-2.54,3); f.npth(2.54,-5.08,3)
+    for n,x,y in (("1",-7.085,-2.54),("2",5.842,-5.08)): f.pad(n,"smd","roundrect",x,y,2.55,2.5,'"B.Cu" "B.Mask" "B.Paste"',None," (roundrect_rratio 0.1)")
+    f.line(-4.9,-6.2,-4.9,-4.3,"B.SilkS"); f.rect(-5.1,-6.9,4.6,-1,"B.Fab",.1)
+    f.rect(-7,-7,7,7,"F.Fab",.1); keycap(f,u)   # sem courtyard: na outra metade a area e do encoder
+    f.text("${REFERENCE}",0,0,"F.Fab")
+    f.model(M3+"SW_Cherry_MX_PCB.stp"); f.save()
+mx_single(1)
 for u in (1,1.25,1.5,2): mx(u); cap("MX_XDA",u,19.05,19.05,2.4)
 for u in (1,1.5): choc(u); cap("Choc_MBK",u,18,17,1.6)
 
 # RP2040-Zero em barra de pinos (USB para cima); so as laterais sao usadas
 f=FP("RP2040_Zero_THT","Waveshare RP2040-Zero em soquete/barra 2.54 mm, laterais apenas","RP2040 Zero")
 for i,n in enumerate(["5V","GND","3V3","29","28","27","26","15","14"]):
-    f.pth(n,-7.62,-10.16+2.54*i,1.7,1,"rect" if i==0 else "circle")
-    f.text(n,-5.4,-10.16+2.54*i,"F.SilkS",.8)
+    f.pth(n,-7.62,-10.16+2.54*i,1.6,1,"rect" if i==0 else "circle")
+    f.text(n,-5.4,-10.16+2.54*i,"F.Fab",.8)
 for i in range(9):
-    f.pth(str(i),7.62,-10.16+2.54*i,1.7,1); f.text(str(i),5.6,-10.16+2.54*i,"F.SilkS",.8)
-f.rect(-9,-12.1,9,11.4,"F.Fab",.1); f.rect(-4.5,-13.2,4.5,-6,"F.Fab",.1)
-f.line(-9,-11.7,-9,11.5,"F.SilkS"); f.line(9,-11.2,9,11.5,"F.SilkS"); f.line(-9,11.5,9,11.5,"F.SilkS")
-f.text("USB",0,-9.6,"F.SilkS",1)
+    f.pth(str(i),7.62,-10.16+2.54*i,1.6,1); f.text(str(i),5.6,-10.16+2.54*i,"F.Fab",.8)
+f.pth("9",5.08,10.16,1.6,1); f.rect(-9,-12.1,9,11.4,"F.Fab",.1); f.rect(-4.5,-13.2,4.5,-6,"F.Fab",.1)
+f.line(-8.9,-11,-8.9,11.5,"F.SilkS"); f.line(8.9,-11,8.9,11.5,"F.SilkS")
 
-for s in (-1,1): f.rect(6.6*s,-11.3,9.25*s,11.3,"F.CrtYd",.05)   # modulo fica elevado no soquete: DIP-16 cabe por baixo na outra face
+for s in (-1,1): f.rect(6.6*s,-11.3,9.25*s,11.3,"F.CrtYd",.05)
 f.save(13,14.5)
+f=FP("Encoder_EC11_Switch","Encoder EC11 com botao, abas compactas para compartilhar a area com switches MX","rotary encoder EC11")
+for n,x in (("B",-2.5),("C",0),("A",2.5)): f.pth(n,x,-7.5,1.7,1)
+for n,x in (("S1",-2.5),("S2",2.5)): f.pth(n,x,7,1.7,1)
+for x in (-5.6,5.6): f.pad("MP","thru_hole","oval",x,0,1.9,3.2,'"*.Cu" "*.Mask"',"oval 1.4 2.7",' (remove_unused_layers no)')
+f.rect(-5.85,-6.6,5.85,6,"F.Fab",.1); 
+f.circle(0,0,3,"F.Fab",.1); 
+# sem courtyard: divide a area com SW20 e U1, que so existem na outra metade
+f.save(-9.3,9)
 f=FP("D_DO-35_P7.62mm_Reversible","1N4148 DO-35 passo 7.62 mm, polaridade nas duas faces","diode reversible")
 f.pth("1",0,0,1.6,.8,"rect"); f.pth("2",7.62,0,1.6,.8)
 for L in "FB":
@@ -97,7 +114,7 @@ for L,d in (("F",0),("B",1.27)):
     a,b=-3.2+d,12.1+d
     f.rect(a,-3.77,b,13.97,f"{L}.Fab",.1)
     f.line(a,-3.9,b,-3.9,f"{L}.SilkS"); f.line(a,-3.9,a,4.3,f"{L}.SilkS"); f.line(b,-3.9,b,4.3,f"{L}.SilkS")
-    f.rect(-4.95 if L=="F" else -4.95,-4.27,15.1,14.47,f"{L}.CrtYd",.05)
+    f.rect(-4.95,-4.27,15.1,14.47 if L=="F" else 1.4,f"{L}.CrtYd",.05)   # no verso, R1-R3 ficam sob o corpo (metades opostas)
 f.text("1",0,1.6,"F.SilkS",.8); f.text("1",10.16,1.6,"B.SilkS",.8)
 f.save(-5,16)
 print(len(list(P.glob("*.kicad_mod"))),"footprints em",P)

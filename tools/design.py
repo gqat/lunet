@@ -3,29 +3,38 @@ import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "lunet"            # nome dos arquivos e da serigrafia
 TITLE = "LUNET"
-REV = "1.0"
+REV = "2.0"
+AUTHOR = "GABRIEL PEREIRA"
 HW = ROOT / "hardware"
 LIB = NAME                  # biblioteca de footprints/simbolos do projeto
 U = 19.05
 OX, OY = 60.0, 50.0         # origem na folha do KiCad
 
 # colunas: x, y da linha de cima (mindinho, anelar, medio, indicador, interna)
-STAGGER = [12.0, 4.75, 0.0, 4.75, 7.0]
+STAGGER = [15.0, 6.0, 0.0, 6.0, 9.0]
 KEYS = []                   # (ref, linha, coluna, x, y, angulo KiCad)
 for r in range(3):
     for c in range(5):
         KEYS.append((f"SW{r*5+c+1}", r, c, c*U, STAGGER[c]+r*U, 0.0))
 # polegar: arco em que os cantos internos das teclas se tocam
-R_ARC = U/2/math.tan(math.radians(6)) + U/2
-T0 = (62.5, 64.9)
+ARC = 14.0
+R_ARC = U/2/math.tan(math.radians(ARC/2)) + U/2
+T0 = (3*U-6.3, STAGGER[3]+2*U+21.5)
 for i in range(3):
-    a = math.radians(12*i)
-    KEYS.append((f"SW{16+i}", i, 5, T0[0]+R_ARC*math.sin(a), T0[1]+R_ARC*(1-math.cos(a)), -12.0*i))
+    a = math.radians(ARC*i)
+    KEYS.append((f"SW{16+i}", i, 5, T0[0]+R_ARC*math.sin(a), T0[1]+R_ARC*(1-math.cos(a)), -ARC*i))
 
 DIODE_DY = 9.5
-MCU = (95.4, 9.2)
-RJ = (90.6, 39.4)           # pino k=0; abertura para +x
-HOLES = [(9.525, 21.5), (9.525, 40.5), (47.625, 9.5), (47.625, 28.6), (73.0, 66.6), (102.2, 47.2)]
+# zona interna: esquerda = 2 teclas em cima e MCU embaixo; direita = encoder
+ZX = 5*U                    # centro da zona, um passo depois da coluna interna
+ZY = STAGGER[4]             # alinhada com a coluna interna
+EXTRA = [("SW19", 0, 6, ZX, ZY, -90.0), ("SW20", 1, 6, ZX, ZY+U, -90.0)]
+ENC = (ZX, ZY+16.6)         # unica faixa sem colisao de furos perto da linha de repouso
+MCU = (ZX, ZY+2.2)          # face B, USB na borda de cima
+RJ = (90.4, ZY+U+22.9)      # pino k=0; abertura para +x
+SVC = ZY+U+31.8             # faixa dos componentes SMD
+BADGE = (44.4, 56.25)        # marca: vao entre a coluna do indicador e o polegar
+HOLES = [(9.525, 24.5), (9.525, 43.5), (47.625, 9.5), (47.625, 28.6), (61.3, 66.6), (87.0, 58.8)]
 
 def rot(x, y, deg):
     """rotacao KiCad: anti-horaria na tela, y para baixo"""
@@ -36,5 +45,6 @@ GPIO = {}
 for i, g in enumerate([29, 28, 27, 26, 15, 14]): GPIO[g] = f"COL{i}"
 for i, g in enumerate([0, 1, 2]): GPIO[g] = f"ROW{i}"
 for g, n in zip([3, 4, 5, 6, 7, 8], ["L2", "L3", "L4", "L6", "L7", "L8"]): GPIO[g] = n
+GPIO[9] = "COL6"
 # esquerda: A0=L2 A1=L3 A2=L4, linhas remotas R0=L8 R1=L7 R2=L6
 # direita (placa virada) o pino n do cabo cai na rede L(10-n)

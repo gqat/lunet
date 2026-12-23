@@ -24,9 +24,10 @@ pins=[]
 for i,n in enumerate(L):
     ty={"5V":"power_out","GND":"power_in","3V3":"power_out"}.get(n,"bidirectional")
     pins.append((n,n if n in("5V","GND","3V3") else "GP"+n,-12.7,10.16-2.54*i,0,ty))
-for i in range(9): pins.append((str(i),f"GP{i}",12.7,10.16-2.54*i,180,"bidirectional"))
+for i in range(10): pins.append((str(i),f"GP{i}",12.7,10.16-2.54*i,180,"bidirectional"))
 CUS={"RP2040_Zero":box("RP2040_Zero","U",pins,10.16,f"{LIB}:RP2040_Zero_THT","Waveshare RP2040-Zero, pinos laterais"),
  "RJ45_Reversible":box("RJ45_Reversible","J",[(str(k),f"E{k}"+(f"/D{10-k}" if k>1 else "") if k<9 else "D1",-12.7,10.16-2.54*(k-1),0,"passive") for k in range(1,10)]+[("SH","SH",-12.7,-12.7,0,"passive")],10.16,f"{LIB}:RJ45_8P8C_Reversible","RJ45 reversivel: E=pino com conector na esquerda, D=na direita")}
+CUS["Encoder_EC11"]=box("Encoder_EC11","ENC",[("A","A",-10.16,5.08,0,"passive"),("C","C",-10.16,0,0,"passive"),("B","B",-10.16,-5.08,0,"passive"),("S1","S1",10.16,5.08,180,"passive"),("S2","S2",10.16,-5.08,180,"passive"),("MP","MP",10.16,0,180,"passive")],7.62,f"{LIB}:Encoder_EC11_Switch","Encoder rotativo com botao")
 (HW/"lib"/f"{LIB}.kicad_sym").write_text('(kicad_symbol_lib (version 20241209) (generator "design_py")\n'+"\n".join(CUS.values())+"\n)\n",encoding="utf8")
 LIBS={}
 def reg(lid):
@@ -87,6 +88,22 @@ for c in range(6):
     label(f"COL{c}",x,ys[-1],0)
 def stub(p,n,d,L=5.08):
     q=(p[0]+d*L,p[1]); wire(p,q); label(n,q[0],q[1],0 if d>0 else 180)
+# --- zona interna: SW19/SW20 na esquerda, encoder na direita, mesmos diodos
+x=X0+6*DX+7.62; text("ZONA INTERNA",x-2.54,Y0-12.7)
+SOD="Diode_SMD:D_SOD-123"
+e=sym(f"{LIB}:Encoder_EC11","ENC1","EC11 (so direita)",x+33.02,Y0+DY+7.62,0,f"{LIB}:Encoder_EC11_Switch",rp=(-7,-11),vp=(-7,11.5))
+nets=("ENC_A","ENC_B","ENC_S")
+for r_ in range(3):
+    y=Y0+r_*DY
+    sym("Device:D",f"D{19+r_}","1N4148W",x,y+3.81,90,SOD,rp=(-3.2,0),vp=(3.2,0),hideval=True)
+    wire((x-5.08,y),(x,y)); label(f"ROW{r_}",x-5.08,y,180)
+    if r_<2:
+        sym("Switch:SW_Push",f"SW{19+r_}","MX (so esquerda)",x+5.08,y+7.62,0,f"{LIB}:SW_MX_Hotswap_1.00u",rp=(-2.5,-3.2),vp=(-2,3),hideval=True)
+        wire((x+10.16,y+7.62),(x+12.7,y+7.62)); label("COL6",x+12.7,y+7.62)
+        junc(x,y+7.62)
+    wire((x,y+7.62),(x,y+11.43)); label(nets[r_],x,y+11.43)
+for pin,n in (("A","ENC_A"),("B","ENC_B"),("C","COL6"),("S1","ENC_S"),("S2","COL6")): stub(e[pin],n,-1 if e[pin][0]<x+33.02 else 1,3.81)
+nc(*e["MP"])
 # --- MCU
 bx,by=50.8,139.7
 text("MCU - montar SO na metade ESQUERDA",bx-22.86,by-20.32)
@@ -109,23 +126,24 @@ wire(p["9"],(gx,p["9"][1])); wire(p["SH"],(gx,p["SH"][1])); junc(gx,p["9"][1]); 
 # --- decodificador
 ux,uy=218.44,139.7
 text("DECODIFICADOR - montar SO na metade DIREITA",ux-27.94,uy-25.4)
-p=sym("74xx:74HC138","U2","74HC138",ux,uy,0,"Package_DIP:DIP-16_W7.62mm",rp=(3,-14),vp=(3,12.5))
+p=sym("74xx:74HC138","U2","74HC138D",ux,uy,0,"Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",rp=(3,-14),vp=(3,12.5))
 for pin,n in (("1","L8"),("2","L7"),("3","L6")): stub(p[pin],n,-1)
 for i,pin in enumerate(["15","14","13","12","11","10"]): stub(p[pin],f"COL{i}",1)
-nc(*p["9"]); nc(*p["7"])
+stub(p["9"],"COL6",1); nc(*p["7"])
 ex=p["4"][0]-5.08
 wire(p["4"],(ex,p["4"][1]),(ex,p["5"][1]),(ex,p["8"][1]+2.54)); wire(p["5"],(ex,p["5"][1])); junc(ex,p["5"][1]); pwr("GND",ex,p["8"][1]+2.54)
 wire(p["6"],(ex-7.62,p["6"][1])); pwr("+3V3",ex-7.62,p["6"][1])
 pwr("+3V3",*p["16"]); pwr("GND",*p["8"])
 cx=ux+38.1
-c=sym("Device:C","C1","100nF",cx,uy,0,"Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",rp=(3,-1.3),vp=(3,1.5))
+c=sym("Device:C","C1","100nF",cx,uy,0,"Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",rp=(3,-1.3),vp=(3,1.5))
 pwr("+3V3",*c["1"]); pwr("GND",*c["2"])
 # --- pull-ups do link
-rx,ry=208.28,50.8
+rx,ry=287.02,50.8
+RX=0
 text("PULL-UPS DO LINK - so ESQUERDA",rx-10.16,ry-17.78)
 for i,n in enumerate(["L8","L7","L6"]):
     x=rx+i*15.24
-    r=sym("Device:R",f"R{i+1}","10k",x,ry,0,"Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",rp=(2,-1),vp=(2,1.5))
+    r=sym("Device:R",f"R{i+1}","10k",x,ry,0,"Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",rp=(2,-1),vp=(2,1.5))
     pwr("+3V3",*r["1"]); e=(x,r["2"][1]+5.08); wire(r["2"],e); label(n,*e,0)
 # --- jumpers
 text("JUMPERS - fechar com solda SO na metade DIREITA",rx-10.16,ry+27.94)
@@ -136,10 +154,10 @@ for i,(a,b) in enumerate((("ROW0","L2"),("ROW1","L3"),("ROW2","L4"))):
 # --- furos
 for i in range(len(HOLES)):
     sym("Mechanical:MountingHole",f"H{i+1}","M2",30.48+i*15.24,180.34,0,"MountingHole:MountingHole_2.2mm_M2",rp=(2.6,-1),vp=(2.6,1),bom=False)
-note("Metade direita = mesma placa virada. O pino n do cabo chega na rede L(10-n):\\nS0 L2>L8, S1 L3>L7, S2 L4>L6 | R0 L2>L8, R1 L3>L7, R2 L4>L6 | 3V3 no pino 5, GND no pino 1.\\nS=6 ou 7 deixa todas as colunas da direita em repouso.",38.1,187.96)
+note("Metade direita = mesma placa virada. O pino n do cabo chega na rede L(10-n):\\nS0 L2>L8, S1 L3>L7, S2 L4>L6 | R0 L2>L8, R1 L3>L7, R2 L4>L6 | 3V3 no pino 5, GND no pino 1.\\nS=7 deixa todas as colunas da direita em repouso.",38.1,187.96)
 import datetime
-hdr=f'''(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "{ROOTU}") (paper "A4")
-(title_block (title "{TITLE} - teclado split 36 teclas") (date "{datetime.date.today()}") (rev "{REV}") (comment 1 "Uma placa reversivel para as duas metades"))
+hdr=f'''(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "{ROOTU}") (paper "A3")
+(title_block (title "{TITLE} - teclado split 38 teclas + encoder") (date "{datetime.date.today()}") (rev "{REV}") (comment 1 "Uma placa reversivel para as duas metades"))
 (lib_symbols
 '''
 (HW/f"{NAME}.kicad_sch").write_text(hdr+"\n".join(LIBS.values())+"\n)\n"+"\n".join(O)+'\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no)\n)\n',encoding="utf8")

@@ -42,6 +42,26 @@ for _ in range(12):
     if not n: break
 for q in b.FindFootprintByReference('J1').Pads():
     if q.GetNumber() =='1': q.SetThermalSpokeAngleDegrees(45)
+for t in tracks():
+    if t.GetWidth()<200000: t.SetWidth(200000)
+# costura de GND: vias em grade onde os dois planos existem, para a face F nao ficar com cobre solto
+Z=list(b.Zones())
+for z in Z: z.SetIslandRemovalMode(pn.ISLAND_REMOVAL_MODE_NEVER)
+pn.ZONE_FILLER(b).Fill(b.Zones())
+F=[z.GetFilledPolysList(z.GetLayer()) for z in Z]; gnd=Z[0].GetNet(); RV=620000
+pts=[(0,0)]+[(round(r*math.cos(i*math.pi/8)),round(r*math.sin(i*math.pi/8))) for r in (RV,RV//2) for i in range(16)]
+ok=lambda x,y: all(f.Contains(pn.VECTOR2I(x+a,y+c)) for f in F for a,c in pts)
+bb=b.GetBoardEdgesBoundingBox(); G=8000000; W=3000000; nv=0; mm=1000000
+marca=(OX*mm+BADGE[0]*mm-3*mm,OX*mm+BADGE[0]*mm+24*mm,OY*mm+BADGE[1]*mm-2.5*mm,OY*mm+BADGE[1]*mm+2.5*mm)
+for gx in range(bb.GetLeft(),bb.GetRight(),G):
+    for gy in range(bb.GetTop(),bb.GetBottom(),G):
+        c=[(abs(dx)+abs(dy),gx+G//2+dx,gy+G//2+dy) for dx in range(-W,W+1,500000) for dy in range(-W,W+1,500000)]
+        for _,x,y in sorted(c):
+            if marca[0]<x<marca[1] and marca[2]<y<marca[3]: continue
+            if ok(x,y):
+                v=pn.PCB_VIA(b); v.SetPosition(pn.VECTOR2I(x,y)); v.SetWidth(600000); v.SetDrill(300000); v.SetNet(gnd); b.Add(v); nv+=1; break
+print("vias de costura",nv)
+for z in Z: z.SetIslandRemovalMode(pn.ISLAND_REMOVAL_MODE_ALWAYS)
 pn.ZONE_FILLER(b).Fill(b.Zones()); pn.SaveBoard(p,b)
 tr=[t for t in b.GetTracks() if t.GetClass()=="PCB_TRACK"]; L=0; bad=[]
 for t in tr:

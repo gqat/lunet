@@ -3,55 +3,90 @@
     "keyboard_name": "Lunet",
     "maintainer": "gqat",
     "url": "https://github.com/gqat/lunet",
-    "usb": {"vid": "0xFEED", "pid": "0x4C55", "device_version": "1.0.0"},
+    "usb": {
+        "vid": "0xFEED",
+        "pid": "0x4C55",
+        "device_version": "2.0.0"
+    },
     "processor": "RP2040",
     "bootloader": "rp2040",
-    "features": {"bootmagic": true, "extrakey": true, "mousekey": true, "nkro": true, "rgblight": true},
-    "bootmagic": {"matrix": [0, 0]},
-    "matrix_pins": {"custom": true, "custom_lite": true},
-    "matrix_size": {"rows": 6, "cols": 6},
-    "ws2812": {"pin": "GP16", "driver": "vendor"},
-    "rgblight": {"led_count": 1, "max_brightness": 60, "default": {"val": 20}},
+    "features": {
+        "bootmagic": true,
+        "extrakey": true,
+        "mousekey": true,
+        "nkro": true,
+        "rgblight": true,
+        "encoder": true
+    },
+    "bootmagic": {
+        "matrix": [0, 0]
+    },
+    "matrix_pins": {
+        "custom": true,
+        "custom_lite": true
+    },
+    "matrix_size": {
+        "rows": 6,
+        "cols": 7
+    },
+    "ws2812": {
+        "pin": "GP16",
+        "driver": "vendor"
+    },
+    "rgblight": {
+        "led_count": 1,
+        "max_brightness": 60,
+        "default": {
+            "val": 20
+        }
+    },
     "layouts": {
-        "LAYOUT_split_3x5_3": {
+        "LAYOUT": {
             "layout": [
-                {"matrix": [0, 0], "x": 0, "y": 0.63},
-                {"matrix": [0, 1], "x": 1, "y": 0.25},
-                {"matrix": [0, 2], "x": 2, "y": 0},
-                {"matrix": [0, 3], "x": 3, "y": 0.25},
-                {"matrix": [0, 4], "x": 4, "y": 0.37},
-                {"matrix": [3, 4], "x": 8, "y": 0.37},
-                {"matrix": [3, 3], "x": 9, "y": 0.25},
-                {"matrix": [3, 2], "x": 10, "y": 0},
-                {"matrix": [3, 1], "x": 11, "y": 0.25},
-                {"matrix": [3, 0], "x": 12, "y": 0.63},
-                {"matrix": [1, 0], "x": 0, "y": 1.63},
-                {"matrix": [1, 1], "x": 1, "y": 1.25},
-                {"matrix": [1, 2], "x": 2, "y": 1},
-                {"matrix": [1, 3], "x": 3, "y": 1.25},
-                {"matrix": [1, 4], "x": 4, "y": 1.37},
-                {"matrix": [4, 4], "x": 8, "y": 1.37},
-                {"matrix": [4, 3], "x": 9, "y": 1.25},
-                {"matrix": [4, 2], "x": 10, "y": 1},
-                {"matrix": [4, 1], "x": 11, "y": 1.25},
-                {"matrix": [4, 0], "x": 12, "y": 1.63},
-                {"matrix": [2, 0], "x": 0, "y": 2.63},
-                {"matrix": [2, 1], "x": 1, "y": 2.25},
-                {"matrix": [2, 2], "x": 2, "y": 2},
-                {"matrix": [2, 3], "x": 3, "y": 2.25},
-                {"matrix": [2, 4], "x": 4, "y": 2.37},
-                {"matrix": [5, 4], "x": 8, "y": 2.37},
-                {"matrix": [5, 3], "x": 9, "y": 2.25},
-                {"matrix": [5, 2], "x": 10, "y": 2},
-                {"matrix": [5, 1], "x": 11, "y": 2.25},
-                {"matrix": [5, 0], "x": 12, "y": 2.63},
-                {"matrix": [0, 5], "x": 3.3, "y": 3.4},
-                {"matrix": [1, 5], "x": 4.35, "y": 3.5},
-                {"matrix": [2, 5], "x": 5.4, "y": 3.8},
-                {"matrix": [5, 5], "x": 6.6, "y": 3.8},
-                {"matrix": [4, 5], "x": 7.65, "y": 3.5},
-                {"matrix": [3, 5], "x": 8.7, "y": 3.4}
+                {"matrix": [0, 0], "x": 0, "y": 0.79},
+                {"matrix": [0, 1], "x": 1, "y": 0.29},
+                {"matrix": [0, 2], "x": 2, "y": 0.0},
+                {"matrix": [0, 3], "x": 3, "y": 0.29},
+                {"matrix": [0, 4], "x": 4, "y": 0.42},
+                {"matrix": [0, 6], "x": 5, "y": 0.42},
+                {"matrix": [3, 4], "x": 12.5, "y": 0.42},
+                {"matrix": [3, 3], "x": 13.5, "y": 0.29},
+                {"matrix": [3, 2], "x": 14.5, "y": 0.0},
+                {"matrix": [3, 1], "x": 15.5, "y": 0.29},
+                {"matrix": [3, 0], "x": 16.5, "y": 0.79},
+                {"matrix": [1, 0], "x": 0, "y": 1.79},
+                {"matrix": [1, 1], "x": 1, "y": 1.29},
+                {"matrix": [1, 2], "x": 2, "y": 1.0},
+                {"matrix": [1, 3], "x": 3, "y": 1.29},
+                {"matrix": [1, 4], "x": 4, "y": 1.42},
+                {"matrix": [1, 6], "x": 5, "y": 1.42},
+                {"matrix": [5, 6], "x": 11.5, "y": 1.29},
+                {"matrix": [4, 4], "x": 12.5, "y": 1.42},
+                {"matrix": [4, 3], "x": 13.5, "y": 1.29},
+                {"matrix": [4, 2], "x": 14.5, "y": 1.0},
+                {"matrix": [4, 1], "x": 15.5, "y": 1.29},
+                {"matrix": [4, 0], "x": 16.5, "y": 1.79},
+                {"matrix": [2, 0], "x": 0, "y": 2.79},
+                {"matrix": [2, 1], "x": 1, "y": 2.29},
+                {"matrix": [2, 2], "x": 2, "y": 2.0},
+                {"matrix": [2, 3], "x": 3, "y": 2.29},
+                {"matrix": [2, 4], "x": 4, "y": 2.42},
+                {"matrix": [5, 4], "x": 12.5, "y": 2.42},
+                {"matrix": [5, 3], "x": 13.5, "y": 2.29},
+                {"matrix": [5, 2], "x": 14.5, "y": 2.0},
+                {"matrix": [5, 1], "x": 15.5, "y": 2.29},
+                {"matrix": [5, 0], "x": 16.5, "y": 2.79},
+                {"matrix": [0, 5], "x": 2.84, "y": 3.42},
+                {"matrix": [1, 5], "x": 3.95, "y": 3.55},
+                {"matrix": [2, 5], "x": 4.99, "y": 3.95},
+                {"matrix": [5, 5], "x": 11.51, "y": 3.95},
+                {"matrix": [4, 5], "x": 12.55, "y": 3.55},
+                {"matrix": [3, 5], "x": 13.66, "y": 3.42}
             ]
         }
+    },
+    "encoder": {
+        "enabled": true,
+        "driver": "custom"
     }
 }

@@ -1,35 +1,58 @@
-"""Case imprimivel: bandeja + placa de switches, esquerda e direita (cadquery)."""
-import sys,pathlib
+"""Case imprimivel: base + placa superior, por metade (cadquery)."""
+import sys,pathlib,math
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"tools"))
 import cadquery as cq
 from shapely.geometry import box
-from make_outline import shape
+from make_outline import shape,raw
 from design import *
 OUT=pathlib.Path(__file__).resolve().parent/"stl"; OUT.mkdir(exist_ok=True)
-GAP,WALL,FLOOR,STAND,PCB,ABOVE=.5,2.4,2.0,4.0,1.6,5.0   # ABOVE: topo do PCB ate o topo da placa (padrao MX)
-def solid(poly,h,z=0):
-    w=cq.Workplane("XY").workplane(offset=z).polyline([(x,-y) for x,y in poly.exterior.coords[:-1]]).close().extrude(h)
-    return w
+[f.unlink() for f in OUT.glob("lunet_*.stl")]
+GAP,WALL,FLOOR,STAND,PCB,ABOVE=.5,2.6,2.2,7.6,1.6,5.0  # STAND: o RP2040-Zero fica sob a placa
+def solid(poly,h,z=0): return cq.Workplane("XY").workplane(offset=z).polyline([(x,-y) for x,y in poly.exterior.coords[:-1]]).close().extrude(h)
+def facet(ext,h,z=0,r=1.2):
+    """prisma facetado com cantos em arco verdadeiro"""
+    p=raw().buffer(ext,join_style="mitre").simplify(.01)
+    return solid(p,h,z).edges("|Z").fillet(r)
 def blk(x0,x1,y0,y1,z0,z1): return cq.Workplane("XY").box(x1-x0,y1-y0,z1-z0,centered=False).translate((x0,-y1,z0))
-s=shape()
-inner=s.buffer(GAP).simplify(.02); outer=s.buffer(GAP+WALL).simplify(.02)
-H=FLOOR+STAND+PCB+ABOVE
-zp=FLOOR+STAND
-tray=solid(outer,H).cut(solid(inner,H,FLOOR))
-for x,y in HOLES:
-    tray=tray.union(cq.Workplane("XY").workplane(offset=FLOOR).center(x,-y).circle(2.3).extrude(STAND))
-    tray=tray.cut(cq.Workplane("XY").workplane(offset=.8).center(x,-y).circle(.85).extrude(H))
-tray=tray.cut(blk(MCU[0]-6.5,MCU[0]+6.5,MCU[1]-20,MCU[1]-8,zp,H+1))          # USB-C
-tray=tray.cut(blk(100,115,RJ[1]-14.8,RJ[1]+4.8,zp-.2,H+1))                    # RJ45
-keys=s.intersection(box(-50,-50,MCU[0]-9.6,54)).union(s.intersection(box(-50,54,200,200))).buffer(-.2).buffer(-1).buffer(1).simplify(.02)
-assert keys.geom_type=="Polygon"
-plate=solid(keys,1.5)
-for _,_,_,x,y,a in KEYS: plate=plate.cut(cq.Workplane("XY").transformed(offset=(x,-y,0),rotate=(0,0,a)).rect(14,14).extrude(1.5))
-for x,y in HOLES[:5]: plate=plate.cut(cq.Workplane("XY").center(x,-y).circle(2.2).extrude(1.5))   # acesso ao parafuso M2
-tot=0
-for n,o in (("bandeja",tray),("placa",plate)):
-    v=o.val(); assert o.solids().size()==1 and v.isValid(),n
-    bb=v.BoundingBox(); tot+=v.Volume(); print(f"{n}: {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm, {v.Volume()/1000:.1f} cm3")
-    cq.exporters.export(o,str(OUT/f"lunet_{n}_esquerda.stl"),tolerance=.05,angularTolerance=.2)
-    cq.exporters.export(o.mirror("YZ"),str(OUT/f"lunet_{n}_direita.stl"),tolerance=.05,angularTolerance=.2)
-print(f"PLA macico para as duas metades: {tot*2/1000*1.24:.0f} g")
+s=shape(); inner=shape(GAP); outer=shape(GAP+WALL,1.2)   # mesmas facetas da placa; tudo imprime sem suporte
+H=FLOOR+STAND+PCB+ABOVE; ZP=FLOOR+STAND
+RJY=(RJ[1]-14.6,RJ[1]+4.6)
+def tray(left):
+    t=facet(GAP+WALL,H).faces("<Z").chamfer(.8).cut(solid(inner,H,FLOOR))
+    for x,y in HOLES:
+        t=t.union(cq.Workplane("XY").workplane(offset=FLOOR).center(x,-y).circle(2.3).extrude(STAND))
+        t=t.cut(cq.Workplane("XY").workplane(offset=.8).center(x,-y).circle(.85).extrude(H))
+    if left:
+        t=t.cut(blk(MCU[0]-6,MCU[0]+6,MCU[1]-20,MCU[1]-9,ZP-7.4,ZP-1.2))                 # USB-C sob a placa
+        t=t.cut(cq.Workplane("XY").center(MCU[0],-(MCU[1]+4)).slot2D(12,5,0).extrude(FLOOR)) # acesso a BOOT/RESET
+    t=t.cut(cq.Workplane("XY").center(44,-26).circle(28.2).circle(23).extrude(1.0))   # anel MagSafe 56 x 46 mm, para tenting
+    t=t.cut(blk(100,115,*RJY,ZP-.2,H+1))
+    for x,y in ((1,12),(2,58),(100,3),(99,81)):                                          # rebaixo para pes de 8 mm
+        t=t.cut(cq.Workplane("XY").center(x,-y).circle(4.2).extrude(.8))
+    return t
+def plate(left):
+    p=solid(shape(GAP-.25),1.5)
+    p=p.cut(blk(RJ[0]-4.6,130,RJY[0]-.6,RJY[1]+.6,0,2))
+    ks=KEYS+(EXTRA if left else [])
+    for _,_,_,x,y,a in ks: p=p.cut(cq.Workplane("XY").transformed(offset=(x,-y,0),rotate=(0,0,a)).rect(14,14).extrude(1.5))
+    if not left: p=p.cut(cq.Workplane("XY").center(ENC[0],-ENC[1]).rect(13.4,14.6).extrude(1.5))
+    for x,y in HOLES: p=p.cut(cq.Workplane("XY").center(x,-y).circle(2.1).extrude(1.5))
+    return p
+def wedge(deg=10):
+    """cunha: aro sob a base, lado do polegar mais alto; a base encaixa no rebaixo de 1.6 mm"""
+    lip=shape(GAP+WALL+.25); out=shape(GAP+WALL+2.2,1.2); ins=shape(-7)
+    x0=out.bounds[0]; k=math.radians(deg); top=5
+    w=solid(out,60).cut(solid(ins,60)).cut(solid(lip,60,top-1.6))
+    # corta por baixo: o plano da mesa sobe na direcao do mindinho
+    w=w.translate((-x0,0,0)); L=200
+    keep=cq.Workplane("XZ").moveTo(-5,1.2).lineTo(L,1.2-L*0-(L+5)*math.tan(k)).lineTo(L,80).lineTo(-5,80).close().extrude(300,both=True)
+    body=solid(out,top).cut(solid(ins,top)).cut(solid(lip,top,top-1.6)).translate((-x0,0,0))
+    skirt=solid(out,60,-60).cut(solid(ins,60,-60)).translate((-x0,0,0)).intersect(keep)
+    return body.union(skirt).translate((x0,0,0))
+def export(o,n,left):
+    v=o.val(); assert o.solids().size()==1 and v.isValid(),(n,o.solids().size())
+    bb=v.BoundingBox(); print(f"{n} {'E' if left else 'D'}: {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm, {v.Volume()/1000*1.24:.0f} g PLA")
+    cq.exporters.export(o if left else o.mirror("YZ"),str(OUT/f"lunet_{n}_{'esquerda' if left else 'direita'}.stl"),tolerance=.05,angularTolerance=.2)
+if __name__=="__main__":
+    for left in (True,False): export(tray(left),"base",left); export(plate(left),"placa",left)
+    for left in (True,False): export(wedge(),"cunha10",left)

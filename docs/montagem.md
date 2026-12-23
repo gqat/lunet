@@ -1,36 +1,56 @@
 # Montagem
 
-As duas metades usam a **mesma placa**. Na esquerda, a face de cima é a que tem o contorno do RP2040-Zero (`F`). Na direita, vire a placa: a face de cima é a que tem o contorno do 74HC138 e os jumpers (`B`).
+As duas metades usam a **mesma placa**. Na esquerda, a face de cima é a `F` (jumpers com o texto *RIGHT ONLY*). Na direita, vire a placa: a face de cima é a `B` (74HC138 e contorno do RP2040-Zero).
 
 ## O que vai em cada metade
 
 | Peça | Esquerda | Direita |
 |---|:---:|:---:|
 | D1 a D18, SW1 a SW18, J1 | sim | sim |
+| D19 e D20 | sim | sim |
+| D21 | não | sim |
+| SW19 e SW20 (duas teclas internas) | sim | **não** |
 | U1 (RP2040-Zero), R1 a R3 (10k) | sim | **não** |
-| U2 (74HC138), C1 (100 nF) | **não** | sim |
+| ENC1 (encoder EC11) | **não** | sim |
+| U2 (74HC138D), C1 (100 nF) | **não** | sim |
 | JP1 a JP3 | **abertos** | **fechados com solda** |
 
 ## Antes de pedir as peças
 
-- **RJ45:** 8P8C, 90°, THT, padrão Amphenol 54602 / Ninigi GE: duas fileiras de 4 pinos a 2,54 mm e dois pinos-guia de 3,2 mm a 11,43 mm um do outro. Modelos com LED não servem.
-- **Switches:** 5 pinos. Os pinos-guia plásticos alinham a tecla sem precisar da placa de switches.
-- **RP2040-Zero:** sem pinos soldados. Monte **em soquete**, nunca encostado na placa: há furos do U2 embaixo dele.
+- **Teste o tamanho no papel:** imprima [`layout-1-1.pdf`](layout-1-1.pdf) em 100% e confira a régua de 50 mm.
+- **RJ45:** 8P8C, 90°, THT, padrão Amphenol 54602 / Ninigi GE: duas fileiras de 4 pinos a 2,54 mm e dois pinos-guia de 3,2 mm de diâmetro, com 11,43 mm entre centros. Modelos com LED não servem.
+- **Switches:** 5 pinos.
+- **RP2040-Zero:** versão sem pinos soldados.
+- **Encoder:** EC11 com botão, 5 pinos, eixo de 15 mm.
 
 ## Passo a passo
 
-1. **Hotswap (opcional):** soquetes na face de baixo de cada metade, dentro do contorno branco. Sem hotswap, os switches são soldados no passo 7.
-2. **Diodos:** em cima. A faixa preta vai do lado da barra branca, no pad **quadrado**.
-3. **Direita:** feche JP1, JP2 e JP3 com uma gota de solda.
-4. **Direita:** solde o 74HC138 com o chanfro igual ao do desenho, e depois o C1.
-5. **Esquerda:** solde R1 a R3 e os dois soquetes 1x9 do RP2040-Zero. O USB aponta para fora da placa.
-6. **RJ45:** em cima, nas duas metades, com a abertura para fora.
-7. **Switches e keycaps.** Com hotswap, na metade esquerda o switch entra girado 180° em relação à direita. Isso é normal.
-8. **Case (opcional):** encaixe a placa de switches antes de soldar os switches; parafusos M2 x 5 na bandeja.
+1. **SMD.** D19 e D20 nas duas metades (face `F`); R1 a R3 na esquerda (face `B`); na direita, D21 (face `F`), U2 e C1 (face `B`). O U2 tem o pino 1 marcado na placa.
+2. **Direita:** feche JP1, JP2 e JP3 com uma gota de solda.
+3. **Soquetes hotswap** na face de baixo, dentro do contorno branco. SW19 e SW20 só aceitam soquete; nas outras teclas ele é opcional e o switch pode ser soldado direto.
+4. **Diodos D1 a D18** em cima. A faixa preta do diodo (catodo) fica junto à barra branca, no pad **quadrado**.
+5. **Esquerda, RP2040-Zero:** fica **embaixo** da placa, sob SW19 e SW20, com o USB na borda de cima.
+   1. Solde e teste antes os soquetes de SW19 e SW20: depois o módulo cobre os dois.
+   2. Solde duas barras de pinos 1x9 no módulo e depois na placa; o plástico da barra serve de espaçador. **Nunca monte o módulo rente à placa:** com o espaçador, sobra cerca de 0,7 mm entre ele e os soquetes.
+   3. Corte rente os pinos que passarem para a face de cima, onde ficam as teclas.
+6. **RJ45** em cima, nas duas metades, com a abertura para fora.
+7. **Direita, encoder:** em cima, com as duas abas laterais soldadas.
+8. **Case:** parafuse a placa na base com seis M2 x 8 por metade. Depois encaixe os switches pela placa superior.
+9. **Keycaps e knob.** Na esquerda, SW1 a SW18 entram girados 180° em relação à direita. Isso é normal.
+
+## Case impresso em 3D
+
+| Arquivo | O que é | Quantidade |
+|---|---|:---:|
+| `lunet_base_esquerda.stl`, `lunet_base_direita.stl` | base com seis postes para M2 | 1 de cada |
+| `lunet_placa_esquerda.stl`, `lunet_placa_direita.stl` | placa superior dos switches, 1,5 mm | 1 de cada |
+| `lunet_cunha10_esquerda.stl`, `lunet_cunha10_direita.stl` | cunha de 10°, opcional | 1 de cada |
+
+Camada de 0,2 mm, 4 perímetros. Os furos dos postes têm 1,7 mm e o parafuso abre a própria rosca. A base tem rebaixo para quatro pés de 8 mm e para um anel MagSafe de 56 mm.
 
 ## Teste antes de ligar no computador
 
-Com o multímetro em continuidade e sem o RP2040-Zero no soquete:
+Com o multímetro em continuidade antes de soldar o RP2040-Zero:
 
 - 3V3 e GND **não** podem apitar entre si, em nenhuma das metades.
 - Com o cabo ligado, GND e 3V3 de uma metade apitam com os da outra.
@@ -45,3 +65,5 @@ Use cabo **direto** (as duas pontas com a mesma ordem de cores). Cabo crossover 
 | Uma linha inteira da direita não responde | JP1, JP2 ou JP3 aberto |
 | Metade direita morta | Cabo crossover, 74HC138 invertido ou sem alimentação |
 | Metade direita com a ordem das colunas trocada | Solda fria nos pinos 1 a 3 do 74HC138 |
+| O encoder gira ao contrário | Troque `LUNET_ENCODER_CW` para `0` em `config.h` |
+| O encoder não gira, mas o botão funciona | D19 ou D20 invertido na direita |

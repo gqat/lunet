@@ -1,22 +1,43 @@
-"""Contorno da placa (shapely). Saida: build/outline.json"""
-import json
+"""Contorno da placa: mesma linguagem da Corne 3x5. Saida: build/outline.json"""
+import json, math
 from shapely.geometry import box, Polygon
-from shapely.ops import unary_union
 from shapely import affinity
 from design import *
-def shape(top=9.9,side=9.9,bot=11.6,ext=0):
-    P=[]
-    for ref,r,c,x,y,a in KEYS:
-        b=box(-side-ext,-top-ext,side+ext,(bot if r==2 or c==5 else 9.9)+ext)
-        P.append(affinity.translate(affinity.rotate(b,-a,origin=(0,0)),x,y))
-    P.append(box(80,MCU[1]-12.3-ext,104.9+ext,60))
-    u=unary_union(P)
-    f=6                       # fecha reentrancias e arredonda cantos
-    u=u.buffer(f,quad_segs=16).buffer(-f-2,quad_segs=16).buffer(2,quad_segs=16)
-    return Polygon(u.exterior).simplify(.02)
+R=1.0            # raio minimo dos cantos (fresa da fabrica); visualmente e canto vivo
+S,B=9.9,11.6     # meia celula da tecla; B inclui o diodo da ultima linha
+def cell(ref,r,c,x,y,a):
+    b=box(-S,-S,S,B if r==2 or c==5 else S)
+    return affinity.translate(affinity.rotate(b,-a,origin=(0,0)),x,y)
+def corner(k,dx,dy):
+    _,_,_,x,y,a=KEYS[k]; ox,oy=rot(dx,dy,a); return x+ox,y+oy
+def meet(p,a,q,b):
+    """cruzamento das retas p->a e q->b"""
+    ux,uy,vx,vy=a[0]-p[0],a[1]-p[1],b[0]-q[0],b[1]-q[1]
+    t=((q[0]-p[0])*vy-(q[1]-p[1])*vx)/(ux*vy-uy*vx); return p[0]+t*ux,p[1]+t*uy
+def raw():
+    """linguagem da Corne: degraus de 90 graus, lateral interna reta e diagonal na borda da ultima
+    tecla do polegar. Embaixo a borda segue cada coluna e cada tecla do leque: sem area vazia."""
+    T=lambda c:STAGGER[c]-S
+    F=lambda c:STAGGER[c]+2*U+B
+    right=ZX+S; usb=MCU[1]-12.3
+    t2i=corner(17,S,-S); L=T0[0]-S
+    assert abs(t2i[0]-right)<.05                         # a diagonal nasce na lateral, sem ressalto
+    e=[(corner(k,-S,B),corner(k,S,B)) for k in (15,16,17)]
+    p=Polygon([(-S,T(0)),(U-S,T(0)),(U-S,T(1)),(2*U-S,T(1)),(2*U-S,T(2)),(2*U+S,T(2)),(2*U+S,T(3)),(3*U+S,T(3)),(3*U+S,usb),
+        (right,usb),(right,t2i[1]),e[2][1],meet(*e[1],*e[2]),meet(*e[0],*e[1]),e[0][0],
+        (L,F(2)),(2*U-S,F(2)),(2*U-S,F(1)),(U-S,F(1)),(U-S,F(0)),(-S,F(0))])
+    # nas divisas entre colunas a borda acompanha sempre a tecla mais saliente
+    q=p.union(box(2*U-S,T(2),2*U+S,20)).union(box(-S,20,S,F(0))).union(box(9,20,2*U-S+.7,F(1))).union(box(U-S,T(1),30,20))
+    return Polygon(q.simplify(.8).exterior)
+def shape(ext=0,r=R):
+    p=raw().buffer(ext,join_style="mitre") if ext else raw()
+    return Polygon(p.buffer(-r,join_style="mitre").buffer(2*r,quad_segs=12).buffer(-r,quad_segs=12).exterior).simplify(.01)
 if __name__=="__main__":
     (ROOT/"build").mkdir(exist_ok=True)
     s=shape(); b=s.bounds
+    for k in KEYS+EXTRA:                                 # corpo e capa (18 mm, canto R2) dentro do contorno
+        c=affinity.translate(affinity.rotate(box(-7,-7,7,7).buffer(2),-k[5],origin=(0,0)),k[3],k[4])
+        assert s.contains(c),k[0]
     json.dump([[round(x,3),round(y,3)] for x,y in s.exterior.coords[:-1]],open(ROOT/"build/outline.json","w"))
     i=s.buffer(-.4,quad_segs=8).simplify(.02)
     json.dump([[round(x,3),round(y,3)] for x,y in i.exterior.coords[:-1]],open(ROOT/"build/outline_route.json","w"))
