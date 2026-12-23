@@ -21,13 +21,16 @@ CLAMP=[HOLES[i] for i in (0,1,5,6)]       # furos com espaco para a aba da bucha
 USB=(14.0,ZP-8.8,ZP-.8)                   # largura e altura da janela: cabe a capa de um cabo USB-C comum
 def tray(left):
     t=facet(GAP+WALL,H).faces("<Z").chamfer(.8).cut(solid(inner,H,FLOOR))
+    base_h=STAND-POST_NECK-(POST_BASE_R-POST_TOP_R)   # cone de 45 graus: base larga para a rosca M2, topo fino para livrar solda
+    post=(cq.Workplane("XZ").moveTo(0,0).lineTo(POST_BASE_R,0).lineTo(POST_BASE_R,base_h)
+          .lineTo(POST_TOP_R,STAND-POST_NECK).lineTo(POST_TOP_R,STAND).lineTo(0,STAND).close().revolve(360,(0,0,0),(0,1,0)))
     for x,y in HOLES:
-        t=t.union(cq.Workplane("XY").workplane(offset=FLOOR).center(x,-y).circle(2.3).extrude(STAND))
+        t=t.union(post.translate((x,-y,FLOOR)))
         t=t.cut(cq.Workplane("XY").workplane(offset=.8).center(x,-y).circle(.85).extrude(H))
     if left:
         t=t.cut(blk(MCU[0]-9.4,MCU[0]+9.4,MCU[1]-12.5,MCU[1]-9,FLOOR,H))                  # ponta do modulo, que passa 0,6 mm da placa
         t=t.cut(blk(MCU[0]-USB[0]/2,MCU[0]+USB[0]/2,MCU[1]-20,MCU[1]-9,*USB[1:]))                 # USB-C sob a placa
-        t=t.cut(cq.Workplane("XY").center(MCU[0],-(MCU[1]+4)).slot2D(12,5,0).extrude(FLOOR)) # acesso a BOOT/RESET
+        t=t.cut(cq.Workplane("XY").center(MCU[0],-(MCU[1]+4.25)).slot2D(14,5,0).extrude(FLOOR)) # acesso a BOOT/RESET (STEP Waveshare: +-4.5, +4.25)
     t=t.cut(cq.Workplane("XY").center(38,-26).circle(28.2).circle(23).extrude(1.0))   # anel MagSafe 56 x 46 mm, para tenting
     t=t.cut(blk(100,115,*RJY,ZP-.2,H+1))
     # aviso gravado na parede, ao lado do RJ45 (na direita o texto nasce espelhado, porque a peca e espelhada na exportacao)
@@ -49,15 +52,20 @@ def plate(left):
         # moldura de tres lados em volta do display elevado; o lado do knob fica aberto
         xi=OLED_BOX[0]/2+.3; y0=OLED[1]-1.75; y1=OLED[1]-1.5+OLED_BOX[1]; top=OLED_UP+2.6-3.5
         for sx in (-1,1): p=p.union(blk(*sorted((OLED[0]+sx*xi,OLED[0]+sx*(xi+1))),y0,y1,0,top))
-        p=p.union(blk(OLED[0]-xi-1,OLED[0]+xi+1,y0-1.2,y0,1.6,top))
-    for x,y in HOLES: p=p.cut(cq.Workplane("XY").center(x,-y).circle(2.1).extrude(1.5))
+        # parede de tras nasce na mesa (z=0) dentro do contorno da placa (livra a parede da base e o soquete 1x4) e abre a 45 graus acima da base
+        yo=MCU[1]-11.5-(GAP-.25); yi=OLED[1]-1.45; bw=2*(xi+1)
+        back=(cq.Workplane("YZ").workplane(offset=OLED[0]-xi-1)
+              .polyline([(-yo,0),(-yi,0),(-yi,1.6),(-y0,1.6+(yi-y0)),(-y0,top),(-(y0-1.2),top),(-(y0-1.2),1.6+(yo-(y0-1.2))),(-yo,1.6)])
+              .close().extrude(bw))
+        p=p.union(back)
+    for x,y in HOLES: p=p.cut(cq.Workplane("XY").center(x,-y).circle(1.75 if (x,y) in CLAMP else 2.1).extrude(1.5))
     return p
 def clamp():
-    """bucha com aba: entra por cima no furo de 4.2 mm, apoia no PCB e impede a placa superior de subir"""
+    """bucha com aba: entra por cima no furo de 3.5 mm dos 4 pontos CLAMP (0.5 mm de apoio radial), apoia no PCB e impede a placa superior de subir"""
     for x,y in CLAMP:
         for k in KEYS+EXTRA:                                   # aba de 4.5 mm longe da borda de cada switch
             dx,dy=rot(x-k[3],y-k[4],-k[5]); assert math.hypot(max(abs(dx)-7.8,0),max(abs(dy)-7.8,0))>2.35,(k[0],x,y)
-    return cq.Workplane("XY").circle(2.25).extrude(.6).union(cq.Workplane("XY").circle(1.95).extrude(.6+ABOVE)).cut(cq.Workplane("XY").circle(1.15).extrude(9))
+    return cq.Workplane("XY").circle(2.25).extrude(.6).union(cq.Workplane("XY").circle(1.65).extrude(.6+ABOVE)).cut(cq.Workplane("XY").circle(1.1).extrude(9))
 def usb_test():
     """so o canto do USB da base esquerda: imprime em minutos e confere o cabo antes da peca inteira"""
     return tray(True).intersect(blk(MCU[0]-13,MCU[0]+20,MCU[1]-20,MCU[1]+2,0,H))

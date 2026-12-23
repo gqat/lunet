@@ -1,10 +1,10 @@
 """Confere, em cada metade, o que o DRC nao ve: a placa e uma so, mas cada metade recebe pecas diferentes (rodar com o Python do KiCad).
-1. pad nu de outra peca sob um corpo que pode ser metalico (RJ45, encoder); 2. solda sob o corpo de um switch."""
+1. pad nu de outra peca sob um corpo que pode ser metalico (RJ45, encoder); 2. solda sob o corpo de um switch;
+3. poste do case x pads e pecas SMD/soquetes da face de baixo de cada metade."""
 import pcbnew as pn, sys, os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from design import *
 b=pn.LoadBoard(sys.argv[1] if len(sys.argv)>1 else str(HW/f"{NAME}.kicad_pcb")); mm=pn.FromMM
-LEFT={"SW22","SW23","U1"}; RIGHT={"ENC1","DS1","U2","C1","C2","D24"}          # o resto vai nas duas
 def on(ref,half): return ref not in (RIGHT if half=="left" else LEFT)
 def rect(x0,y0,x1,y1):
     p=pn.SHAPE_POLY_SET(); p.NewOutline()
@@ -16,8 +16,9 @@ def placed(p,f):
 def pads(f): return [p for p in f.Pads() if p.GetAttribute()!=pn.PAD_ATTRIB_NPTH]
 def overlap(body,p,layer):
     q=pn.SHAPE_POLY_SET(body); s=pn.SHAPE_POLY_SET(p.GetEffectivePolygon(layer)); q.BooleanIntersection(s); return q.Area()/1e12
+r_post=float(os.environ.get("POST_TOP_R",POST_TOP_R))
 bad=0
-for half,top,mask in (("left",pn.F_Cu,pn.F_Mask),("right",pn.B_Cu,pn.B_Mask)):
+for half,top,mask,bot,bmask,bfab in (("left",pn.F_Cu,pn.F_Mask,pn.B_Cu,pn.B_Mask,pn.B_Fab),("right",pn.B_Cu,pn.B_Mask,pn.F_Cu,pn.F_Mask,pn.F_Fab)):
     fps={f.GetReference():f for f in b.GetFootprints()}
     j=fps["J1"]  # corpo do RJ45: 15.3 x 17.75 mm, deslocado 1.27 na face B
     d=0 if half=="left" else 1.27; bodies=[("J1",placed(rect(-3.2+d,-3.77,12.1+d,13.97),j),0)]
@@ -38,4 +39,35 @@ for half,top,mask in (("left",pn.F_Cu,pn.F_Mask),("right",pn.B_Cu,pn.B_Mask)):
             if g is f or g.GetReference()==ref or not on(g.GetReference(),half): continue
             n+=[f"{ref} x {g.GetReference()}.{p.GetNumber()}" for p in pads(g) if p.IsOnLayer(mask) and p.IsOnLayer(top) and overlap(body,p,top)>.005]
     bad+=len(n); print("ok  " if not n else "ERRO",half,"solda sob switch:",n or "nenhuma")
+    # poste do case (raio r_post) x pads, soquetes hotswap e corpos SMD da face de baixo
+    ph=[]; best=(1e9,"")
+    for hi,(hx,hy) in enumerate(HOLES,1):
+        hc=pn.VECTOR2I(mm(OX+hx),mm(OY+hy))
+        for ref,f in fps.items():
+            if ref.startswith("H") or not on(ref,half): continue
+            for p in pads(f):
+                if p.IsOnLayer(bot) and p.IsOnLayer(bmask):
+                    cl=pn.SHAPE_POLY_SET(p.GetEffectivePolygon(bot)).Distance(hc)/1e6-r_post
+                    if cl<best[0]: best=(cl,f"H{hi} x {ref}.{p.GetNumber()}")
+                    if cl<POST_CLEAR: ph.append(f"H{hi} x {ref}.{p.GetNumber()} ({cl:+.3f} mm)")
+            if ref.startswith("SW"):
+                fpn=str(f.GetFPID().GetLibItemName())
+                sg=1 if bot==pn.B_Cu else -1
+                sb=placed(rect(-4.6,1*sg,5.1,6.9*sg),f) if "Reversible" in fpn else (placed(rect(-5.1,-6.9,4.6,-1),f) if bot==pn.B_Cu else None)
+                if sb is not None:
+                    cl=sb.Distance(hc)/1e6-r_post
+                    if cl<best[0]: best=(cl,f"H{hi} x {ref} soquete")
+                    if cl<POST_CLEAR: ph.append(f"H{hi} x {ref} soquete ({cl:+.3f} mm)")
+            elif (f.GetAttributes()&pn.FP_SMD) and f.GetLayer()==bot:
+                ds=[]
+                for g in f.GraphicalItems():
+                    if g.GetLayer()==bfab and isinstance(g,pn.PCB_SHAPE):
+                        poly=pn.SHAPE_POLY_SET(); g.TransformShapeToPolygon(poly,bfab,0,mm(.01),pn.ERROR_INSIDE)
+                        if not poly.IsEmpty(): ds.append(poly.Distance(hc)/1e6)
+                if ds:
+                    cl=min(ds)-r_post
+                    if cl<best[0]: best=(cl,f"H{hi} x {ref} corpo")
+                    if cl<POST_CLEAR: ph.append(f"H{hi} x {ref} corpo ({cl:+.3f} mm)")
+    bad+=len(ph)
+    print("ok  " if not ph else "ERRO",half,f"postes (r={r_post:.2f}, min={best[0]:+.3f} mm em {best[1]}):",ph or "nenhuma colisao")
 sys.exit(bad>0)

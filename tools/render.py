@@ -102,8 +102,8 @@ def mcu(root,ex):
     e.location=(MCU[0]+40*q,-MCU[1]-52*q,ZP-3+ex*22); e.rotation_euler=(math.radians(-32)*q,math.pi*q,0)
     def b(x,y,z,w,h,d,m,r=.1): o=rbox("m",w,h,d,r,M[m],e,2); o.location=(x,y,z); return o
     b(0,0,0,18,23.5,1,"chip",.3); b(0,9.4,-2.1,8.9,7.3,3.2,"metal",1.2)            # placa e USB-C
-    b(0,-.6,-.95,7,7,.9,"dark"); b(-5,4.3,-.8,2,2,.6,"dark"); b(4.6,4.4,-.85,2.5,2,.7,"metal"); b(0,-6.3,-.95,2,2,.9,"accent")
-    for x in (-3.6,3.6): b(x,-9.3,-1.1,3,3.4,1.2,"metal"); b(x,-9.3,-1.9,1.4,1.4,.6,"dark")   # BOOT e RESET
+    b(0,-.5,.95,7,7,.9,"dark"); b(0,-.5,-.8,3,2,.6,"dark"); b(0,-3.7,-.95,1.6,1.8,.9,"accent")
+    for x in (-4.5,4.5): b(x,-4.25,-1.1,3,4.6,1.2,"metal"); b(x,-4.25,-1.9,1.6,1.6,.7,"dark")   # BOOT e RESET (STEP oficial)
     for x in (-7.62,7.62):
         b(x,0,1.75,2.5,22.8,2.5,"dark")
         for i in range(9): y=(i-4)*2.54; b(x,y,-.55,1.7,1.7,.12,"gold",.03); b(x,y,1.6,.64,.64,6.4,"gold",.08)

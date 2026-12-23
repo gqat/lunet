@@ -11,7 +11,7 @@ PAD={}; N={}
 for n in all_(get(net,"nets"),"net"):
     nm=get(n,"name")[1]; ni=pn.NETINFO_ITEM(b,nm); b.Add(ni); N[nm]=ni
     for nd in all_(n,"node"): PAD[(get(nd,"ref")[1],get(nd,"pin")[1])]=nm
-SYS="C:/Program Files/KiCad/10.0/share/kicad/footprints/"
+SYS=pathlib.Path(os.environ.get("KICAD10_FOOTPRINT_DIR","C:/Program Files/KiCad/10.0/share/kicad/footprints"))
 pos={}; LATE=[]
 for i,(ref,r,c,x,y,a) in enumerate(KEYS):
     pos[ref]=(x,y,a,"F")
@@ -25,7 +25,7 @@ for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=
 for i,h in enumerate(HOLES): pos[f"H{i+1}"]=(*h,0,"F")
 for c in all_(get(net,"components"),"comp"):
     ref=get(c,"ref")[1]; lib,fpn=get(c,"footprint")[1].split(":")
-    f=pn.FootprintLoad(str(HW/"lib"/f"{LIB}.pretty") if lib==LIB else f"{SYS}{lib}.pretty",fpn)
+    f=pn.FootprintLoad(str(HW/"lib"/f"{LIB}.pretty") if lib==LIB else str(SYS/f"{lib}.pretty"),fpn)
     f.SetFPID(pn.LIB_ID(lib,fpn)); f.SetReference(ref); f.SetValue(get(c,"value")[1])
     f.SetPath(pn.KIID_PATH("/"+get(c,"tstamps")[1])); f.SetSheetname("/"); f.SetSheetfile(f"{NAME}.kicad_sch")
     x,y,a,side=pos[ref]; b.Add(f); f.SetPosition(V(x,y))
@@ -81,10 +81,12 @@ def brand(l):
 for l in (FS,BS): brand(l)
 # nome de cada peca SMD na face em que ela entra
 for i in range(3):
-    txt(f"D{22+i}",(91.9,96.65,102.9)[i],SVC-4.15,FS,.8); txt(f"JP{i+1}",92.7+2.7*i,SVC+4.5,FS,.8); txt(f"R{i+1}",99.4,ZY+1.9-3.6*i,BS,.8)
+    txt(f"D{22+i}",(91.9,96.65,102.9)[i],SVC-4.15,FS,.8); txt(f"JP{i+1}",92.7+2.7*i,SVC+4.5,FS,.8)
+    txt(f"R{i+1}",96.2 if i==2 else 99.4,5.5 if i==2 else ZY+1.9-3.6*i,BS,.8)
 for t,x,y in (("U2",96.2,SVC),("C1",102.9,SVC-2.8),("C2",102.9,SVC+8),("F1",99.2,SVC+6.2),("D25",83.4,SVC+4.9),("D26",88.2,SVC+7.2)): txt(t,x,y,BS,.8)
 for l in (FS,BS): txt("NOT ETHERNET",91.6,36.1,l,.9)
-txt("GND",OLED[0]+4.6,OLED[1]+1.7,BS,.8)
+# orientacao do RP2040-Zero na face B (componentes voltados para fora; GND tambem marca o pino 1 do display)
+for t,x,y in (("5V",101.0,-.26),("GND",100.3,2.28),("3V3",100.4,3.95),("GP0",84.5,-.26),("USB",95.25,-.95),("PARTS",98.1,14.6),("FACE OUT",98.1,16.0)): txt(t,x,y,BS,.8)
 txt("RIGHT",102.1,SVC+1.6,FS,.8); txt("ONLY",102.1,SVC+2.9,FS,.8)
 b.SetCopperLayerCount(2)
 for l in (pn.F_Cu,pn.B_Cu):

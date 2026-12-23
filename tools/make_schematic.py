@@ -2,11 +2,11 @@
 import uuid, re, json
 from design import *
 from sexpr import *
-K="C:/Program Files/KiCad/10.0/share/kicad/symbols/"
+K=pathlib.Path(os.environ.get("KICAD10_SYMBOL_DIR","C:/Program Files/KiCad/10.0/share/kicad/symbols"))
 def uid(*k): return str(uuid.uuid5(uuid.NAMESPACE_URL,"lunet-sch/"+"/".join(map(str,k))))
 ROOTU=uid("root")
 def libsym(lib,name):
-    t=open(f"{K}{lib}.kicad_sym",encoding="utf8").read()
+    t=open(K/f"{lib}.kicad_sym",encoding="utf8").read()
     b=block(t,t.index(f'(symbol "{name}"'))
     assert "(extends" not in b, name
     return b
