@@ -1,17 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Display screens and their settings. To draw something else, define oled_task_user() in the keymap and return false.
+// Display animations and their settings. To draw something else, define oled_task_user() in the keymap and return false.
 #include "lunet.h"
 #ifdef VIA_ENABLE
 #    include "via.h"
 #endif
-#ifdef ENCODER_MAP_ENABLE
-#    include "keymap_introspection.h"
-#endif
 
 #ifdef OLED_ENABLE
 #    include OLED_FONT_H
+#    include "art.h"
 
-#    define CONFIG_MAGIC 0x4C // anything else in the EEPROM means "never saved"
+#    define CONFIG_MAGIC 0x4D // anything else in the EEPROM means "never saved"
 
 typedef union {
     uint32_t raw;
@@ -23,6 +21,9 @@ typedef union {
 } display_config_t;
 
 static display_config_t config = {.magic = CONFIG_MAGIC, .screen = LUNET_DISPLAY_SCREEN, .brightness = LUNET_DISPLAY_BRIGHTNESS};
+
+static uint8_t  fkey      = 0; // last F1 to F12 pressed, 0 for none
+static uint32_t fkey_time = 0;
 
 static void config_save(void) {
     eeconfig_update_kb(config.raw);
@@ -36,6 +37,10 @@ void keyboard_post_init_kb(void) {
 
 bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
     if (!process_record_user(keycode, record)) return false;
+    if (keycode >= KC_F1 && keycode <= KC_F12 && record->event.pressed) {
+        fkey      = keycode - KC_F1 + 1;
+        fkey_time = timer_read32();
+    }
     if (keycode == DISP_NXT) {
         if (record->event.pressed) {
             config.screen = (config.screen + 1) % SCREEN_COUNT;
@@ -74,125 +79,224 @@ oled_rotation_t oled_init_kb(oled_rotation_t rotation) {
     return oled_init_user(LUNET_OLED_ROTATION);
 }
 
-// Crescent moon: outer disc minus a shifted disc
-static void draw_moon(uint8_t left, uint8_t top, int16_t size) {
-    const int16_t r = size - 1, cut = size * 19 / 24;
-    for (int16_t y = 0; y < size; y++) {
-        for (int16_t x = 0; x < size; x++) {
-            const int16_t ax = 2 * x - r, ay = 2 * y - r, bx = ax - size * 10 / 24, by = ay + size * 4 / 24;
-            oled_write_pixel(left + x, top + y, ax * ax + ay * ay <= r * r && bx * bx + by * by > cut * cut);
+// Everything is drawn here first; only the parts that changed go to the display
+#    define WIDTH 64
+#    define HEIGHT 32
+static uint8_t frame[WIDTH * HEIGHT / 8];
+
+static void pixel(int16_t x, int16_t y, bool on) {
+    if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT) return;
+    uint8_t *const byte = &frame[x + y / 8 * WIDTH];
+    const uint8_t  bit  = 1 << (y % 8);
+    *byte               = on ? *byte | bit : *byte & ~bit;
+}
+
+static void draw_art(int16_t left, int16_t top, const char *const rows[], uint8_t count) {
+    for (uint8_t y = 0; y < count; y++) {
+        for (uint8_t x = 0; rows[y][x]; x++) {
+            if (rows[y][x] != ' ') pixel(left + x, top + y, rows[y][x] == '#');
         }
     }
 }
+#    define DRAW(x, y, art) draw_art(x, y, art, ARRAY_SIZE(art))
 
-// Text at twice the font size: 4 characters take 48 x 16 pixels
-static void draw_large(uint8_t left, uint8_t top, const char *text) {
-    for (; *text; text++, left += 2 * OLED_FONT_WIDTH) {
-        for (uint8_t x = 0; x < 2 * OLED_FONT_WIDTH; x++) {
-            const uint8_t column = pgm_read_byte(&font[(uint8_t)*text * OLED_FONT_WIDTH + x / 2]);
-            for (uint8_t y = 0; y < 16; y++) {
-                oled_write_pixel(left + x, top + y, (column >> (y / 2)) & 1);
+static void draw_text(int16_t left, int16_t top, uint8_t scale, const char *text) {
+    for (; *text; text++, left += scale * OLED_FONT_WIDTH) {
+        for (uint8_t x = 0; x < scale * OLED_FONT_WIDTH; x++) {
+            const uint8_t column = pgm_read_byte(&font[(uint8_t)*text * OLED_FONT_WIDTH + x / scale]);
+            for (uint8_t y = 0; y < scale * 8; y++) {
+                if ((column >> (y / scale)) & 1) pixel(left + x, top + y, true);
             }
         }
     }
 }
 
-static uint8_t current_layer(void) {
-    return get_highest_layer(layer_state | default_layer_state);
-}
-
-// Always 4 characters, so it erases the previous name
-static const char *layer_name(uint8_t layer) {
-    static const char *const names[] = {"BASE", "NAV ", "NUM ", "FUN "};
-    static char              other[] = "L00 ";
-    if (layer < ARRAY_SIZE(names)) return names[layer];
-    other[1] = '0' + layer / 10;
-    other[2] = '0' + layer % 10;
-    return other;
-}
-
-// Read from the encoder map, so it follows changes made in VIA. Always 10 characters.
-static const char *encoder_name(uint8_t layer) {
-#    ifdef ENCODER_MAP_ENABLE
-    switch (keycode_at_encodermap_location(layer, 0, true)) {
-        case KC_VOLU:
-        case KC_VOLD:
-            return "Volume    ";
-        case MS_WHLD:
-        case MS_WHLU:
-            return "Scroll    ";
-        case C(KC_TAB):
-        case C(S(KC_TAB)):
-            return "Tabs      ";
-        case KC_BRIU:
-        case KC_BRID:
-            return "Brightness";
+// Triangle whose tip is at (x, y), pointing to (dx, dy)
+static void draw_arrow(int16_t x, int16_t y, int8_t dx, int8_t dy, uint8_t size) {
+    for (int8_t i = 0; i < size; i++) {
+        for (int8_t j = -i; j <= i; j++) {
+            pixel(x - dx * i + dy * j, y - dy * i + dx * j, true);
+        }
     }
-#    endif
-    return "          ";
 }
 
-static void screen_layer(void) {
-    const uint8_t layer = current_layer();
-    const uint8_t mods  = get_mods() | get_oneshot_mods();
-
-    draw_large(0, 0, layer_name(layer));
-    draw_moon(51, 1, 13);
-    oled_set_cursor(0, 2);
-    oled_write(encoder_name(layer), false);
-    oled_set_cursor(0, 3);
-    oled_write_char(mods & MOD_MASK_SHIFT ? 'S' : ' ', false);
-    oled_write_char(mods & MOD_MASK_CTRL ? 'C' : ' ', false);
-    oled_write_char(mods & MOD_MASK_ALT ? 'A' : ' ', false);
-    oled_write_char(mods & MOD_MASK_GUI ? 'G' : ' ', false);
-    oled_set_cursor(6, 3);
-    oled_write(host_keyboard_led_state().caps_lock ? "CAPS" : "    ", false);
-}
-
-static void screen_speed(void) {
-#    ifdef WPM_ENABLE
-    char text[] = "000";
-    uint8_t wpm = get_current_wpm();
-    for (int8_t i = 2; i >= 0; i--, wpm /= 10) {
-        text[i] = '0' + wpm % 10;
+static void draw_z(int16_t x, int16_t y, uint8_t size) {
+    for (uint8_t i = 0; i < size; i++) {
+        pixel(x + i, y, true);
+        pixel(x + size - 1 - i, y + i, true);
+        pixel(x + i, y + size - 1, true);
     }
-    draw_large(0, 0, text);
-#    endif
-    oled_set_cursor(7, 1);
-    oled_write("wpm", false);
-    oled_set_cursor(0, 3);
-    oled_write(layer_name(current_layer()), false);
 }
 
-static void screen_moon(void) {
-    draw_moon(0, 4, 24);
-    oled_set_cursor(5, 1);
-    oled_write(layer_name(current_layer()), false);
+// Crescent moon: outer disc minus a shifted disc
+static void draw_moon(int16_t left, int16_t top, int16_t size) {
+    const int16_t r = size - 1, cut = size * 19 / 24;
+    for (int16_t y = 0; y < size; y++) {
+        for (int16_t x = 0; x < size; x++) {
+            const int16_t ax = 2 * x - r, ay = 2 * y - r, bx = ax - size * 10 / 24, by = ay + size * 4 / 24;
+            if (ax * ax + ay * ay <= r * r && bx * bx + by * by > cut * cut) pixel(left + x, top + y, true);
+        }
+    }
+}
+
+// Each star shines for a moment and then blinks, in a 2.4 s loop
+static void draw_stars(const uint8_t stars[][2], uint8_t count, uint32_t t) {
+    for (uint8_t i = 0; i < count; i++) {
+        const uint8_t x = stars[i][0], y = stars[i][1], phase = (t / 400 + i) % 6;
+        if (phase == 5) continue;
+        pixel(x, y, true);
+        if (phase == 2) {
+            pixel(x - 1, y, true);
+            pixel(x + 1, y, true);
+            pixel(x, y - 1, true);
+            pixel(x, y + 1, true);
+        }
+    }
+}
+
+// Asleep under the moon: breathes and lets three Z go, in a 2.4 s loop
+static void draw_sleeping_cat(uint32_t t) {
+    static const uint8_t stars[][2] = {{10, 5}, {60, 28}, {19, 9}, {45, 27}, {2, 10}};
+    draw_moon(46, 9, 16);
+    draw_stars(stars, ARRAY_SIZE(stars), t);
+    if (t % 2400 < 1200) {
+        DRAW(0, 14, cat_sleep_in);
+    } else {
+        DRAW(0, 14, cat_sleep_out);
+    }
+    for (uint8_t i = 0; i < 3; i++) {
+        const uint16_t age = (t + i * 800) % 2400;
+        if (age < 2100) draw_z(24 + age / 75 + (age / 300) % 2, 13 - age / 160, 3 + age / 700);
+    }
+}
+
+static void draw_night(uint32_t t) {
+    static const uint8_t stars[][2] = {{6, 6}, {13, 24}, {52, 5}, {58, 17}, {49, 27}, {3, 16}};
+    draw_moon(20, 4, 24);
+    draw_stars(stars, ARRAY_SIZE(stars), t);
+}
+
+// Jumps that fade out: height in pixels
+static uint8_t bounce(uint32_t t) {
+    static const uint8_t heights[] = {0, 4, 7, 8, 7, 4, 0, 3, 4, 3, 0, 1, 1, 0};
+    return t / 50 < ARRAY_SIZE(heights) ? heights[t / 50] : 0;
+}
+
+// The Caps Lock symbol jumps on the right side
+static void draw_caps(uint32_t t) {
+    const int16_t top = 9 - bounce(t);
+    draw_arrow(47, top, 0, -1, 10);
+    for (int8_t x = -4; x <= 4; x++) {
+        for (uint8_t y = 10; y < 15; y++) {
+            pixel(47 + x, top + y, true);
+        }
+        for (uint8_t y = 0; y < 3; y++) {
+            pixel(47 + x, 26 + y, true);
+        }
+    }
+}
+
+// Arrows for NAV, spinning digits for NUM, "Fn" for FUN and the number of any other layer
+static void draw_layer(uint8_t layer, uint32_t t) {
+    static const int8_t sides[4][2] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+    char                text[]      = "123";
+
+    switch (layer) {
+        case 1:
+            for (uint8_t i = 0; i < 4; i++) {
+                const uint8_t reach = (t / 150) % 4 == i ? 15 : 12;
+                draw_arrow(47 + sides[i][0] * reach, 16 + sides[i][1] * reach, sides[i][0], sides[i][1], 6);
+            }
+            break;
+        case 2:
+            for (uint8_t i = 0; i < 3; i++) { // each digit stops a little after the previous one
+                if (t < 400 + i * 250) text[i] = '0' + (t / 50 * 3 + i * 4) % 10;
+            }
+            draw_text(30, 9, 2, text);
+            break;
+        case 3:
+            draw_text(30, 6 - bounce(t) / 2, 3, "Fn");
+            break;
+        default:
+            text[0] = 'L';
+            text[1] = '0' + layer / 10;
+            text[2] = '0' + layer % 10;
+            draw_text(30, 9 - bounce(t), 2, text);
+    }
+}
+
+static void draw_fkey(uint32_t t) {
+    char text[4] = "F";
+    if (fkey < 10) {
+        text[1] = '0' + fkey;
+        draw_text(30, 6 - bounce(t) / 2, 3, text);
+    } else {
+        text[1] = '1';
+        text[2] = '0' + fkey - 10;
+        draw_text(30, 9 - bounce(t), 2, text);
+    }
+}
+
+typedef enum { ASLEEP, CAPS, LAYER, FKEY } mood_t;
+
+static void draw_frame(void) {
+    static mood_t   mood  = ASLEEP;
+    static uint8_t  layer = 0;
+    static uint32_t since = 0, awake_since = 0; // start of the current animation; when the cat woke up
+
+    const uint32_t now       = timer_read32();
+    const uint8_t  new_layer = get_highest_layer(layer_state);
+    mood_t         new_mood  = ASLEEP;
+
+    if (fkey && timer_elapsed32(fkey_time) >= 900) fkey = 0;
+    if (fkey) {
+        new_mood = FKEY;
+    } else if (new_layer) {
+        new_mood = LAYER;
+    } else if (host_keyboard_led_state().caps_lock) {
+        new_mood = CAPS;
+    }
+    if (new_mood != mood || new_layer != layer) {
+        if (mood == ASLEEP) awake_since = now;
+        since = now;
+        mood  = new_mood;
+        layer = new_layer;
+    }
+
+    memset(frame, 0, sizeof(frame));
+    const uint32_t t = now - since, awake = now - awake_since;
+    if (mood == ASLEEP) {
+        if (config.screen == SCREEN_CAT) draw_sleeping_cat(t);
+        if (config.screen == SCREEN_MOON) draw_night(t);
+        return;
+    }
+
+    const int16_t top = awake < 200 ? 32 - awake * 26 / 200 : 6; // the cat pops up from below
+    if (mood == CAPS && t < 700 && t / 175 % 2 == 0) {
+        DRAW(0, top, cat_meow);
+    } else if (awake % 2400 > 2250) {
+        DRAW(0, top, cat_blink);
+    } else {
+        DRAW(0, top, cat_awake);
+    }
+    if (mood == CAPS) draw_caps(t);
+    if (mood == LAYER) draw_layer(layer, t);
+    if (mood == FKEY) draw_fkey(timer_elapsed32(fkey_time));
 }
 
 bool oled_task_kb(void) {
-    static uint8_t shown = SCREEN_COUNT;
-
-    if (!oled_task_user()) {
-        shown = SCREEN_COUNT; // the keymap drew over the screen
+    // An animation would keep the display on forever, so it stops when nobody is typing. Any key turns it on again.
+    const bool idle = LUNET_DISPLAY_TIMEOUT > 0 && last_input_activity_elapsed() > LUNET_DISPLAY_TIMEOUT;
+    if (idle || config.screen == SCREEN_OFF) {
+        oled_off();
         return false;
     }
-    if (shown != config.screen) {
-        oled_clear();
-        shown = config.screen;
-    }
+    oled_on();
     oled_set_brightness(config.brightness); // only sent when it changes
 
-    switch (config.screen) {
-        case SCREEN_LAYER:
-            screen_layer();
-            break;
-        case SCREEN_SPEED:
-            screen_speed();
-            break;
-        case SCREEN_MOON:
-            screen_moon();
-            break;
+    if (oled_task_user()) {
+        draw_frame();
+        oled_write_raw((const char *)frame, sizeof(frame));
     }
     return false;
 }

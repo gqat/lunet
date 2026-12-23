@@ -20,7 +20,7 @@
 |---|---|
 | **Keys** | 44: 3×6 plus 3 thumb keys per half, and 2 inner keys on the left |
 | **Encoder** | Push-button EC11 on the right: volume and mute by default, configurable per layer |
-| **Display** | 0.49" OLED (64×32) above the encoder: layer, encoder function, modifiers, and Caps Lock. Configurable and optional |
+| **Display** | 0.49" OLED (64×32) above the encoder: a cat that sleeps while you type and wakes up for Caps Lock and the layer keys. Configurable and optional |
 | **Switches** | MX, 19.05 mm pitch, hotswap |
 | **Controller** | 1 RP2040-Zero, left half only |
 | **Interconnect** | 8-wire straight-through network cable (RJ45) |
@@ -121,18 +121,17 @@ To remap any key or the encoder without recompiling, flash the `via` variant, op
 
 **Display**
 
-<p align="center"><img src="docs/img/display.png" alt="Display screens: base layer, NAV layer, modifiers with Caps Lock, and typing speed" width="100%"></p>
+<p align="center"><img src="docs/img/display.gif" alt="Display animations: sleeping cat, Caps Lock, NAV layer, and F5" width="100%"></p>
 
-The default screen shows the active layer in large letters, what the encoder does on that layer, the held modifiers (**S**hift, **C**trl, **A**lt, **G**UI), and Caps Lock.
+A cat sleeps on the display while you type. It wakes up when you:
 
-| Screen | Shows |
-|---|---|
-| Layer (default) | layer, encoder function, modifiers, and Caps Lock |
-| Typing speed | words per minute and layer |
-| Moon | moon and layer |
-| Off | nothing |
+- **turn on Caps Lock:** it meows and the Caps Lock arrow jumps;
+- **hold a layer key** (Space, Enter, or Win): each layer has its own animation;
+- **press F1 to F12:** the key you pressed pops up.
 
-To switch screens, hold **Win** (FUN layer) and press **G**. With the `via` variant, the *Display* menu in VIA also sets the screen and the brightness. The choice is saved on the keyboard. To draw your own screen, define `oled_task_user()` in the keymap.
+To change what shows at rest, hold **Win** and press **G**: cat, moon, or display off. With the `via` variant, the *Display* menu in VIA also sets the brightness. The choice is saved on the keyboard. The display turns off after 5 minutes without typing (`LUNET_DISPLAY_TIMEOUT` in `config.h`).
+
+The drawings are plain text in [`art.h`](firmware/qmk/lunet/art.h), one character per pixel, so you can swap in your own pet.
 
 ```bash
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/

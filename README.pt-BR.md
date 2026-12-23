@@ -20,7 +20,7 @@
 |---|---|
 | **Teclas** | 44: 3×6 mais 3 de polegar por mão, e 2 teclas internas na esquerda |
 | **Encoder** | EC11 com botão na direita: volume e mudo de fábrica, configurável por camada |
-| **Display** | OLED de 0,49" (64×32) acima do encoder: camada, função do encoder, modificadores e Caps Lock. Configurável e opcional |
+| **Display** | OLED de 0,49" (64×32) acima do encoder: um gatinho que dorme enquanto você digita e acorda com o Caps Lock e as teclas de camada. Configurável e opcional |
 | **Switches** | MX, passo de 19,05 mm, hotswap |
 | **Controlador** | 1 RP2040-Zero, só na metade esquerda |
 | **Ligação** | cabo de rede direto de 8 fios (RJ45) |
@@ -121,18 +121,17 @@ Para mudar qualquer tecla ou o encoder sem recompilar, grave a variante `via`, a
 
 **Display**
 
-<p align="center"><img src="docs/img/display.png" alt="Telas do display: camada base, camada NAV, modificadores com Caps Lock e velocidade de digitação" width="100%"></p>
+<p align="center"><img src="docs/img/display.gif" alt="Animações do display: gatinho dormindo, Caps Lock, camada NAV e F5" width="100%"></p>
 
-A tela padrão mostra a camada ativa em letras grandes, o que o encoder faz nessa camada, os modificadores pressionados (**S**hift, **C**trl, **A**lt, **G**UI) e o Caps Lock.
+Um gatinho dorme no display enquanto você digita. Ele acorda quando você:
 
-| Tela | Mostra |
-|---|---|
-| Camada (padrão) | camada, função do encoder, modificadores e Caps Lock |
-| Velocidade | palavras por minuto e camada |
-| Lua | lua e camada |
-| Desligada | nada |
+- **ativa o Caps Lock:** ele mia e a seta do Caps Lock pula;
+- **segura uma tecla de camada** (Space, Enter ou Win): cada camada tem a sua animação;
+- **aperta de F1 a F12:** a tecla apertada aparece na tela.
 
-Para trocar de tela, segure **Win** (camada FUN) e aperte **G**. Na variante `via`, o menu *Display* do VIA também ajusta a tela e o brilho. A escolha fica salva no teclado. Para desenhar a sua própria tela, defina `oled_task_user()` no keymap.
+Para mudar o que aparece em repouso, segure **Win** e aperte **G**: gatinho, lua ou display desligado. Na variante `via`, o menu *Display* do VIA também ajusta o brilho. A escolha fica salva no teclado. O display apaga depois de 5 minutos sem digitar (`LUNET_DISPLAY_TIMEOUT`, no `config.h`).
+
+Os desenhos são texto puro em [`art.h`](firmware/qmk/lunet/art.h), um caractere por pixel: dá para trocar pelo seu próprio bichinho.
 
 ```bash
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/

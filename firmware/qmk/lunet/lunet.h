@@ -8,14 +8,13 @@
 #define LUNET_A2_PIN GP5
 
 enum lunet_keycodes {
-    DISP_NXT = QK_KB_0, // next display screen; the choice is saved
+    DISP_NXT = QK_KB_0, // next display option; the choice is saved
 };
 
 // Order used by VIA (firmware/lunet-via.json)
 enum lunet_screens {
-    SCREEN_LAYER, // layer, encoder function, modifiers and Caps Lock
-    SCREEN_SPEED, // typing speed and layer
-    SCREEN_MOON,  // moon and layer
+    SCREEN_CAT,  // sleeping cat; wakes up for Caps Lock, layers and F keys
+    SCREEN_MOON, // the same, with the moon and stars at rest
     SCREEN_OFF,
     SCREEN_COUNT,
 };

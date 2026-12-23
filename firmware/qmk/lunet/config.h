@@ -22,11 +22,17 @@
 
 // Display settings of a keyboard that never saved its own (enum lunet_screens in lunet.h)
 #ifndef LUNET_DISPLAY_SCREEN
-#    define LUNET_DISPLAY_SCREEN SCREEN_LAYER
+#    define LUNET_DISPLAY_SCREEN SCREEN_CAT
 #endif
 #ifndef LUNET_DISPLAY_BRIGHTNESS
 #    define LUNET_DISPLAY_BRIGHTNESS 255
 #endif
+// Turns the display off after this long without a key press, in ms (0: never)
+#ifndef LUNET_DISPLAY_TIMEOUT
+#    define LUNET_DISPLAY_TIMEOUT 300000
+#endif
+#define OLED_TIMEOUT 0 // replaced by the one above
+#define OLED_UPDATE_INTERVAL 50
 
 // Double-tap RESET on the RP2040-Zero to enter the bootloader
 #define RP2040_BOOTLOADER_DOUBLE_TAP_RESET

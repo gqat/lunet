@@ -15,11 +15,10 @@
      "label": "Display",
      "content": [
       {
-       "label": "Screen",
+       "label": "Animation",
        "type": "dropdown",
        "options": [
-        "Layer",
-        "Typing speed",
+        "Cat",
         "Moon",
         "Off"
        ],
@@ -50,7 +49,7 @@
  "customKeycodes": [
   {
    "name": "Display\nnext",
-   "title": "Next display screen",
+   "title": "Next display animation",
    "shortName": "Disp"
   }
  ],

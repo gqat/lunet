@@ -11,6 +11,21 @@ def key(x,y,a,t,nav="",num="",fill="#262a34",fg=INK):
     if num: g+=f'<text x="-19" y="24" font-size="14.5" fill="{AMB}" text-anchor="middle">{num}</text>'
     if nav: g+=f'<text x="16" y="24" font-size="14.5" fill="{BLUE if fg==INK else '#2f4fa0'}" text-anchor="middle">{nav}</text>'
     return g+"</g>"
+def screen(n=8):
+    """gatinho dormindo: n quadros alternados"""
+    g=[]
+    for i in range(n):
+        v=(ROOT/f"build/oled/cat-{i*32//n:02d}.pbm").read_text().split()[3:]; d=""
+        for y in range(32):
+            x=0
+            while x<64:
+                k=x
+                while k<64 and v[y*64+k]=="1": k+=1
+                if k>x: d+=f"M{x} {y}h{k-x}v1h{x-k}z"
+                x=k+1
+        t=";".join("1" if j==i else "0" for j in range(n))
+        g.append(f'<path d="{d}" opacity="{int(i==0)}"><animate attributeName="opacity" values="{t}" dur="2.4s" calcMode="discrete" repeatCount="indefinite"/></path>')
+    return "".join(g)
 def half(side,ox,oy):
     sg=1 if side==0 else -1; X=lambda x:ox+sg*x*s; o=[]
     for i,(ref,r,c,x,y,a) in enumerate(KEYS):
@@ -18,6 +33,9 @@ def half(side,ox,oy):
     if side==0:
         for (ref,r,c,x,y,a),t in zip(EXTRA,("Play","Esc")): o.append(key(X(x),oy+y*s,0,t,fill="#39425f"))
     else:
+        # display: modulo em escala, com as animacoes geradas por firmware/test/test_display.c
+        x,y,w,h=X(OLED[0]),oy+(OLED[1]-1.5+OLED_BOX[1]/2)*s,OLED_BOX[0]*s,OLED_BOX[1]*s-8
+        o.append(f'<g transform="translate({x:.1f} {y-4:.1f})"><rect x="{-w/2-3:.1f}" y="{-h/2:.1f}" width="{w+6:.1f}" height="{h:.1f}" rx="7" fill="#000" stroke="#39425f" stroke-width="2"/><g transform="translate(-32 -16)" fill="#dbe6ff">{screen()}</g></g>')
         x,y=X(ENC[0]),oy+ENC[1]*s
         o.append(f'<circle cx="{x}" cy="{y}" r="37" fill="{INK}"/><circle cx="{x}" cy="{y}" r="29" fill="#ddd3ba"/><path d="M{x} {y-25}v12" stroke="#14161b" stroke-width="3.5" stroke-linecap="round"/><path d="M {x-36} {y-27} a 45 45 0 0 1 72 0" fill="none" stroke="{DIM}" stroke-width="2.5"/><path d="M {x+38} {y-37} v 11 h -11" fill="none" stroke="{DIM}" stroke-width="2.5"/><text x="{x}" y="{y+59}" font-size="15" fill="{INK}" text-anchor="middle">Vol − / +</text>')
     return "".join(o)

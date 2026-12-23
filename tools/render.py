@@ -141,7 +141,7 @@ def half(left,ex=0,press=None,turn=0):
         so=rbox("soq",10.2,2.5,OLED_UP,.1,M["dark"],root,1); so.location=(ox,-OLED[1],oz-OLED_UP/2)
         o=rbox("oled",*OLED_BOX,1.2,.15,M["pcb"],root,2); o.location=(ox,oy,oz+.6)
         o=rbox("vidro",14.4,11.5,1.4,.2,M["glass"],root,3); o.location=(ox,oy-.6,oz+1.9)
-        o=obj("tela",oledmesh(ROOT/"build/oled/layer-base.pbm"),M["glow"],root); o.location=(ox,oy-.4,oz+2.63)
+        o=obj("tela",oledmesh(ROOT/f"build/oled/cat-{int(FR*32)%32 if SCENE=='use' else 2:02d}.pbm"),M["glow"],root); o.location=(ox,oy-.4,oz+2.63)
         mk=rbox("mark",1.1,4.2,.3,.12,M["black"],kn,2); mk.location=(0,4.4,11.2)
     else: mcu(root,ex); parts(root,up)
     # marca na placa superior
