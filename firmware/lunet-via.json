@@ -44,6 +44,29 @@
      ]
     }
    ]
+  },
+  {
+   "label": "Encoder",
+   "content": [
+    {
+     "label": "Encoder",
+     "content": [
+      {
+       "label": "Clicks per turn",
+       "type": "dropdown",
+       "options": [
+        "20 (20 pulses)",
+        "30 (15 pulses)"
+       ],
+       "content": [
+        "id_encoder_30",
+        0,
+        3
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "customKeycodes": [
@@ -51,6 +74,11 @@
    "name": "Display\nnext",
    "title": "Next display animation",
    "shortName": "Disp"
+  },
+  {
+   "name": "Self\ntest",
+   "title": "Press every key and see what to check",
+   "shortName": "Test"
   }
  ],
  "layouts": {

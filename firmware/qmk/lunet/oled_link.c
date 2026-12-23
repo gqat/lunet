@@ -57,6 +57,13 @@ static bool i2c_send(const uint8_t *prefix, const uint8_t *data, uint16_t size) 
     return ok;
 }
 
+bool lunet_display_present(void) {
+    i2c_begin();
+    const bool ok = i2c_byte(OLED_DISPLAY_ADDRESS << 1);
+    i2c_end();
+    return ok;
+}
+
 void oled_driver_init(void) {
     // finish any byte interrupted by a controller reset
     gpio_set_pin_input_high(LUNET_SDA_PIN);

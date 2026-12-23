@@ -20,7 +20,7 @@ def raw():
     T=lambda c:STAGGER[c]-S
     X=cx
     F=lambda c:STAGGER[c]+2*U+B
-    right=ZX+S; usb=MCU[1]-12.3
+    right=ZX+S; usb=MCU[1]-11.5
     t2i=corner(20,S,-S); L=T0[0]-S
     assert abs(t2i[0]-right)<.05                         # a diagonal nasce na lateral, sem ressalto
     e=[(corner(k,-S,B),corner(k,S,B)) for k in (18,19,20)]

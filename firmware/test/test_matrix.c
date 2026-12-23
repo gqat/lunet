@@ -5,6 +5,9 @@
 #include "encoder.h"
 #include "oled_driver.h"
 #include "hw.h"
+#include "lunet.h"
+static bool half_clicks, testing;                 // encoder type; self-test running
+bool lunet_encoder_30(void){return half_clicks;} bool lunet_selftest_scan(const matrix_row_t c[MATRIX_ROWS]){(void)c;return testing;}
 void matrix_init_custom(void); bool matrix_scan_custom(matrix_row_t m[]);
 static bool out[32],lvl[32],pull[32]; static bool lk[23],rk[24]; static int cw,ccw;
 // I2C display listening on the same wires: counts START/STOP and stores the received bytes
@@ -50,6 +53,11 @@ int main(void){
         for(int i=0;i<45;i++)*sw(i)=0;
     }
     for(int i=0;i<50;i++){phase(1,0);phase(0,0);} assert(cw==20&&ccw==20); // bounce produces no event
+    half_clicks=1; cw=ccw=0;                // 30 clicks, 15 pulses: one event at each half turn of the phases
+    for(int i=0;i<10;i++){phase(1,0);phase(1,1);assert(cw==2*i+1);phase(0,1);phase(0,0);assert(cw==2*i+2);}
+    for(int i=0;i<10;i++){phase(0,1);phase(1,1);phase(1,0);phase(0,0);}
+    assert(cw==20&&ccw==20); for(int i=0;i<50;i++){phase(1,0);phase(0,0);} assert(cw==20&&ccw==20); half_clicks=0;
+    testing=1; *sw(3)=1; matrix_scan_custom(m); for(int i=0;i<6;i++)assert(!m[i]); testing=0; check(); *sw(3)=0; check(); // no key leaves during the self-test
     assert(!starts&&!stops);              // no scan produced a START or STOP
     uint8_t cmd[]={0,0xAE,0xA8,31}, px[32]; for(int i=0;i<32;i++)px[i]=i*37^0x5A;
     oled_driver_init(); assert(!starts); stops=0;
@@ -57,5 +65,5 @@ int main(void){
         *sw(i%45)=1; check(); assert(starts==2*i&&stops==2*i);
         assert(oled_send_cmd(cmd,4)&&nrx==5&&rx[0]==0x78&&!memcmp(rx+1,cmd,4)); check();
         assert(oled_send_data(px,32)&&nrx==34&&rx[1]==0x40&&!memcmp(rx+2,px,32)); check(); *sw(i%45)=0;}
-    present=0; assert(!oled_send_cmd(cmd,4)); check();   // no display: clean failure, the keyboard keeps working
+    assert(lunet_display_present()); check(); present=0; assert(!lunet_display_present()); check(); assert(!oled_send_cmd(cmd,4)); check();   // no display: clean failure, the keyboard keeps working
     printf("OK: %d scans; every combination of 1 to 4 out of 45 contacts, no ghosting; encoder exact; no display interference\n",n);return 0;}

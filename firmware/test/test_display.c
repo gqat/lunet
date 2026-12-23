@@ -5,6 +5,8 @@
 #include <assert.h>
 #include "lunet.h"
 #include "via.h"
+static bool plugged; static int resets,inits; static char typed[600];
+bool lunet_display_present(void){return plugged;} void housekeeping_task_user(void){} void reset_keyboard(void){resets++;} void send_string(const char*s){strcat(typed,s);} bool oled_init(oled_rotation_t r){(void)r;inits++;return true;}
 static uint8_t fb[256],bright; static bool on; static uint32_t eeprom,now,last_key; static bool caps_; static const char *dir;
 uint32_t layer_state;
 uint8_t get_highest_layer(uint32_t s){uint8_t n=0; while(s>>=1)n++; return n;}
@@ -46,4 +48,18 @@ int main(int n,char**a){ dir=n>1?a[1]:0; static uint8_t cat[256],nav[256],first[
     via(id_custom_save,0,0); via(id_custom_set_value,2,99); keyboard_post_init_kb(); assert(via(id_custom_get_value,2,0)==40);
     assert(via(0x55,1,0)==0xFF);
     for(now=0;now<20000;now+=7){last_key=now; caps_=now/900&1; layer_state=now/2300%5<4?1u<<now/2300%5:0; if(now%1700<7)key(KC_F1+now/1700%12); oled_task_kb();} // any order, no crash
-    puts("OK: cat, Caps Lock, layers, F keys and timeout; settings saved, restored and validated"); return 0;}
+    // bootloader: a tap does nothing, 2 s do
+    caps_=0; layer_state=0; keyrecord_t boot={{1}}; assert(!process_record_kb(QK_BOOT,&boot)); now+=500; housekeeping_task_kb(); boot.event.pressed=0; process_record_kb(QK_BOOT,&boot); now+=5000; housekeeping_task_kb(); assert(!resets);
+    boot.event.pressed=1; process_record_kb(QK_BOOT,&boot); now+=2000; housekeeping_task_kb(); housekeeping_task_kb(); assert(resets==1);
+    // display pulled out and back: set up again, once
+    inits=0; plugged=1; now+=300; housekeeping_task_kb(); inits=0; now+=300; housekeeping_task_kb(); assert(!inits); plugged=0; now+=300; housekeeping_task_kb(); plugged=1; now+=300; housekeeping_task_kb(); now+=300; housekeeping_task_kb(); assert(inits==1);
+    // encoder type
+    via(id_custom_set_value,3,1); assert(lunet_encoder_30()); via(id_custom_set_value,3,7); assert(lunet_encoder_30()); via(id_custom_set_value,3,0); assert(!lunet_encoder_30());
+    // self-test: a keyboard that already has settings does not start it; the first power-on with a display does
+    keyboard_post_init_kb(); assert(!lunet_selftest_active()); eeprom=0; plugged=0; keyboard_post_init_kb(); assert(!lunet_selftest_active());
+    plugged=1; keyboard_post_init_kb(); assert(lunet_selftest_active()&&!typed[0]); matrix_row_t none[6]={0}; lunet_selftest_scan(none);
+    for(int i=0;i<30;i++){matrix_row_t p[6]={0}; p[i/8]=1<<i%8; lunet_selftest_scan(p); lunet_selftest_scan(none);} last_key=now-999999; oled_task_kb(); assert(on); save("test",0); show(); now+=5000; oled_task_kb(); save("test",1); show();
+    now+=61000; lunet_selftest_scan(none); assert(!lunet_selftest_active()); housekeeping_task_kb(); assert((eeprom&0xFF)==0x4D&&!typed[0]); keyboard_post_init_kb(); assert(!lunet_selftest_active());
+    // without a display the result is typed
+    lunet_selftest_scan(none); plugged=0; assert(!key(LN_TEST)); assert(lunet_selftest_active()); lunet_selftest_scan(none); now+=61000; lunet_selftest_scan(none); housekeeping_task_kb(); puts(typed); assert(strstr(typed,"RIGHT HALF - U2 OR JP."));
+    puts("OK: cat, Caps Lock, layers, F keys and timeout; settings saved, restored and validated; bootloader hold, display reconnection and self-test"); return 0;}

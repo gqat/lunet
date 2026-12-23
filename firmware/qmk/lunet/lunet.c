@@ -1,15 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Display animations and their settings. To draw something else, define oled_task_user() in the keymap and return false.
+// Settings, self-test and display animations. To draw something else, define oled_task_user() in the keymap and return false.
 #include "lunet.h"
 #ifdef VIA_ENABLE
 #    include "via.h"
 #endif
 
-#ifdef OLED_ENABLE
-#    include OLED_FONT_H
-#    include "art.h"
-
-#    define CONFIG_MAGIC 0x4D // anything else in the EEPROM means "never saved"
+// Settings, kept in the EEPROM
+#define CONFIG_MAGIC 0x4D // anything else means "never saved"
 
 typedef union {
     uint32_t raw;
@@ -17,22 +14,85 @@ typedef union {
         uint8_t magic;
         uint8_t screen;
         uint8_t brightness;
+        uint8_t encoder_30;
     };
-} display_config_t;
+} lunet_config_t;
 
-static display_config_t config = {.magic = CONFIG_MAGIC, .screen = LUNET_DISPLAY_SCREEN, .brightness = LUNET_DISPLAY_BRIGHTNESS};
+static lunet_config_t config = {.magic = CONFIG_MAGIC, .screen = LUNET_DISPLAY_SCREEN, .brightness = LUNET_DISPLAY_BRIGHTNESS, .encoder_30 = LUNET_ENCODER_30};
 
 static uint8_t  fkey      = 0; // last F1 to F12 pressed, 0 for none
 static uint32_t fkey_time = 0;
+
+#define BOOT_HOLD_MS 2000 // QK_BOOT only works when held for this long
+static bool     boot_down = false;
+static uint32_t boot_time = 0;
+
+static bool testing = false, type_report = false;
 
 static void config_save(void) {
     eeconfig_update_kb(config.raw);
 }
 
+bool lunet_encoder_30(void) {
+    return config.encoder_30;
+}
+
+static void selftest_begin(void) {
+#ifdef OLED_ENABLE
+    type_report = !lunet_display_present();
+#else
+    type_report = true;
+#endif
+    if (type_report) send_string("LUNET TEST - PRESS EVERY KEY AND TURN THE KNOB, THEN HOLD ONE KEY FOR 2 SECONDS. ");
+    lunet_selftest_start();
+    testing = true;
+}
+
 void keyboard_post_init_kb(void) {
-    const display_config_t saved = {.raw = eeconfig_read_kb()};
-    if (saved.magic == CONFIG_MAGIC && saved.screen < SCREEN_COUNT) config = saved;
+    const lunet_config_t saved = {.raw = eeconfig_read_kb()};
+    if (saved.magic == CONFIG_MAGIC && saved.screen < SCREEN_COUNT && saved.encoder_30 < 2) {
+        config = saved;
+    } else {
+#ifdef OLED_ENABLE
+        // first time on: test the build, if there is a display to show it
+        if (lunet_display_present()) selftest_begin();
+#endif
+    }
     keyboard_post_init_user();
+}
+
+void housekeeping_task_kb(void) {
+    if (boot_down && timer_elapsed32(boot_time) >= BOOT_HOLD_MS) {
+        boot_down = false;
+        reset_keyboard();
+    }
+
+    if (testing && !lunet_selftest_active()) {
+        testing = false;
+        config_save(); // the test only starts by itself once
+        if (type_report) {
+            for (uint8_t i = 0; lunet_selftest_message(i); i++) {
+                send_string(lunet_selftest_line(0));
+                send_string(" - ");
+                send_string(lunet_selftest_line(1));
+                send_string(". ");
+            }
+            if (!lunet_selftest_message(0)) send_string("ALL OK. ");
+        }
+    }
+
+#ifdef OLED_ENABLE
+    // a display that was unplugged comes back without its setup
+    static bool     present = true;
+    static uint32_t checked = 0;
+    if (timer_elapsed32(checked) >= 250) {
+        checked         = timer_read32();
+        const bool here = lunet_display_present();
+        if (here && !present) oled_init(OLED_ROTATION_0);
+        present = here;
+    }
+#endif
+    housekeeping_task_user();
 }
 
 bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
@@ -41,18 +101,26 @@ bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
         fkey      = keycode - KC_F1 + 1;
         fkey_time = timer_read32();
     }
-    if (keycode == DISP_NXT) {
-        if (record->event.pressed) {
-            config.screen = (config.screen + 1) % SCREEN_COUNT;
-            config_save();
-        }
-        return false;
+    switch (keycode) {
+        case DISP_NXT:
+            if (record->event.pressed) {
+                config.screen = (config.screen + 1) % SCREEN_COUNT;
+                config_save();
+            }
+            return false;
+        case LN_TEST:
+            if (record->event.pressed) selftest_begin();
+            return false;
+        case QK_BOOT: // a slip of the finger must not stop the keyboard
+            boot_down = record->event.pressed;
+            boot_time = timer_read32();
+            return false;
     }
     return true;
 }
 
-#    ifdef VIA_ENABLE
-enum { VALUE_SCREEN = 1, VALUE_BRIGHTNESS };
+#ifdef VIA_ENABLE
+enum { VALUE_SCREEN = 1, VALUE_BRIGHTNESS, VALUE_ENCODER };
 
 // data = [command, channel, value id, value]
 void via_custom_value_command_kb(uint8_t *data, uint8_t length) {
@@ -61,10 +129,12 @@ void via_custom_value_command_kb(uint8_t *data, uint8_t length) {
             case id_custom_set_value:
                 if (data[2] == VALUE_SCREEN && data[3] < SCREEN_COUNT) config.screen = data[3];
                 if (data[2] == VALUE_BRIGHTNESS) config.brightness = data[3];
+                if (data[2] == VALUE_ENCODER && data[3] < 2) config.encoder_30 = data[3];
                 return;
             case id_custom_get_value:
                 if (data[2] == VALUE_SCREEN) data[3] = config.screen;
                 if (data[2] == VALUE_BRIGHTNESS) data[3] = config.brightness;
+                if (data[2] == VALUE_ENCODER) data[3] = config.encoder_30;
                 return;
             case id_custom_save:
                 config_save();
@@ -73,7 +143,11 @@ void via_custom_value_command_kb(uint8_t *data, uint8_t length) {
     }
     data[0] = id_unhandled;
 }
-#    endif
+#endif
+
+#ifdef OLED_ENABLE
+#    include OLED_FONT_H
+#    include "art.h"
 
 oled_rotation_t oled_init_kb(oled_rotation_t rotation) {
     return oled_init_user(LUNET_OLED_ROTATION);
@@ -284,7 +358,43 @@ static void draw_frame(void) {
     if (mood == FKEY) draw_fkey(timer_elapsed32(fkey_time));
 }
 
+// Map of the two halves: hollow square = not pressed yet. The knob is the column of three on the right half
+static void draw_selftest(void) {
+    static const uint8_t tops[] = {3, 3, 1, 0, 1, 2}; // the stagger of the board
+    for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
+        for (uint8_t col = 0; col < MATRIX_COLS; col++) {
+            const uint8_t r = row % 3;
+            if (row == 2 && col == 7) continue;
+            uint8_t x = col * 4, y = r * 4;
+            if (col < 6) {
+                y += tops[col];
+            } else if (col == 7) {
+                x = 24;
+                y += 2;
+            } else {
+                x = 13 + r * 4;
+                y = 13 + r / 2;
+            }
+            if (row >= 3) x = 61 - x;
+            for (uint8_t i = 0; i < 9; i++) {
+                if (i != 4 || lunet_selftest_seen(row, col)) pixel(x + i % 3, y + i / 3, true);
+            }
+        }
+    }
+    lunet_selftest_page();
+    draw_text(2, 17, 1, lunet_selftest_line(0));
+    draw_text(2, 25, 1, lunet_selftest_line(1));
+}
+
 bool oled_task_kb(void) {
+    if (lunet_selftest_active()) {
+        oled_on();
+        oled_set_brightness(config.brightness);
+        memset(frame, 0, sizeof(frame));
+        draw_selftest();
+        oled_write_raw((const char *)frame, sizeof(frame));
+        return false;
+    }
     // An animation would keep the display on forever, so it stops when nobody is typing. Any key turns it on again.
     const bool idle = LUNET_DISPLAY_TIMEOUT > 0 && last_input_activity_elapsed() > LUNET_DISPLAY_TIMEOUT;
     if (idle || config.screen == SCREEN_OFF) {

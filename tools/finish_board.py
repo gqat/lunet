@@ -58,6 +58,20 @@ for q in b.FindFootprintByReference('J1').Pads():
     if q.GetNumber() =='1': q.SetThermalSpokeAngleDegrees(45)
 for t in tracks():
     if t.GetWidth()<200000: t.SetWidth(200000)
+# retoque deste roteamento em volta do D26: folga da rede L7 e uma via para o GND do pino 2, que ficou cercado
+def at(x,y): return round((OX+x)*1e6),round((OY+y)*1e6)
+def near(p,q): return math.hypot(p.x-q[0],p.y-q[1])<3000
+def redo(net,old,new):
+    for a,c in old:
+        hit=[t for t in tracks() if t.GetNetname()==net and ((near(t.GetStart(),at(*a)) and near(t.GetEnd(),at(*c))) or (near(t.GetStart(),at(*c)) and near(t.GetEnd(),at(*a))))]
+        assert len(hit)==1,("o roteamento mudou: refaca o retoque",net,a,c); ref=(hit[0].GetWidth(),hit[0].GetLayer(),hit[0].GetNet()); b.Remove(hit[0])
+    for a,c in zip(new,new[1:]):
+        n=pn.PCB_TRACK(b); n.SetStart(pn.VECTOR2I(*at(*a))); n.SetEnd(pn.VECTOR2I(*at(*c))); n.SetWidth(ref[0]); n.SetLayer(ref[1]); n.SetNet(ref[2]); b.Add(n)
+redo("/L7",[((85.556,66.279),(85.556,64.238)),((85.556,64.238),(85.667,64.127)),((85.667,64.127),(85.802,64.127)),((85.802,64.127),(86.002,63.927)),((86.002,63.927),(86.002,63.816)),((86.002,63.816),(86.093,63.725)),((86.093,63.725),(86.625,63.725)),((86.625,63.725),(86.85,63.5))],
+    [(85.556,66.279),(85.556,64.198),(86.254,63.5),(86.85,63.5)])
+redo("/L6",[((89.353,66.716),(87.905,65.267)),((87.905,65.267),(87.772,65.4)),((87.772,65.4),(86.85,65.4))],[(89.353,66.716),(88.037,65.4),(86.85,65.4)])
+redo("/L6",[((87.989,61.576),(87.989,65.183)),((87.989,65.183),(87.905,65.267))],[(87.989,61.576),(87.989,62.2),(88.46,62.671),(88.46,65.823)])
+v=pn.PCB_VIA(b); v.SetPosition(pn.VECTOR2I(*at(87.85,64.3))); v.SetWidth(600000); v.SetDrill(300000); v.SetNet(b.FindNet("GND")); b.Add(v); VIAS.append(v)
 # costura de GND: vias em grade onde os dois planos existem, para a face F nao ficar com cobre solto
 Z=list(b.Zones())
 for z in Z: z.SetIslandRemovalMode(pn.ISLAND_REMOVAL_MODE_NEVER)

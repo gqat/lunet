@@ -19,7 +19,8 @@ for i,(ref,r,c,x,y,a) in enumerate(KEYS):
 for ref,r,c,x,y,a in EXTRA: pos[ref]=(x,y,a,"F")
 pos["ENC1"]=(*ENC,180,"B"); pos["DS1"]=(*OLED,180,"B"); pos["U1"]=(*MCU,180,"B"); pos["J1"]=(*RJ,90,"F")
 pos["U2"]=(96.2,SVC,90,"B"); pos["C1"]=(102.9,SVC,90,"B")
-for i in range(3): pos[f"R{i+1}"]=(RJ[0]+5.4+2.3*i,RJ[1]-5.08,90,"B")
+pos["C2"]=(102.9,SVC+5.2,90,"B"); pos["F1"]=(96.2,SVC+6.2,0,"B"); pos["D25"]=(83.4,SVC+1.6,90,"B"); pos["D26"]=(88.2,SVC+4.6,0,"B")
+for i in range(3): pos[f"R{i+1}"]=(99.4,ZY+3.6-3.6*i,180,"B")   # sob o modulo na esquerda, sob o display elevado na direita
 for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(91.9+4.75*i,SVC-2,0,"F")
 for i,h in enumerate(HOLES): pos[f"H{i+1}"]=(*h,0,"F")
 for c in all_(get(net,"components"),"comp"):
@@ -37,7 +38,7 @@ for c in all_(get(net,"components"),"comp"):
         px,py=(7.9,9.5) if ref=="SW19" else rot(0,-7.65,a); f.Reference().SetPosition(V(x+px,y+py)); f.Reference().SetTextSize(pn.VECTOR2I(mm(.8),mm(.8))); f.Reference().SetTextThickness(mm(.12))
         if ref not in ("SW22","SW23"): LATE.append((ref,x+px,y+py,a))
     if ref in ("U1","SW22","SW23"): f.Reference().SetVisible(False)
-    if ref[0]=="R" or ref in("C1","U2","ENC1"): f.Reference().SetVisible(False)
+    if ref[0] in "RF" or ref in("C1","C2","U2","ENC1"): f.Reference().SetVisible(False)
     f.Value().SetVisible(False)
     if ref[:2]in("JP",): f.SetExcludedFromBOM(True); f.SetExcludedFromPosFiles(True)
     for p in f.Pads():
@@ -78,6 +79,11 @@ def brand(l):
     left(f"{TITLE} R{REV}",2.5,-.7,1.0,.16)
     left(f"MADE BY {AUTHOR}",2.5,.85,.8,.12)
 for l in (FS,BS): brand(l)
+# nome de cada peca SMD na face em que ela entra
+for i in range(3):
+    txt(f"D{22+i}",(91.9,96.65,102.9)[i],SVC-4.15,FS,.8); txt(f"JP{i+1}",92.7+2.7*i,SVC+4.5,FS,.8); txt(f"R{i+1}",99.4,ZY+1.9-3.6*i,BS,.8)
+for t,x,y in (("U2",96.2,SVC),("C1",102.9,SVC-2.8),("C2",102.9,SVC+8),("F1",99.2,SVC+6.2),("D25",83.4,SVC+4.9),("D26",88.2,SVC+7.2)): txt(t,x,y,BS,.8)
+for l in (FS,BS): txt("NOT ETHERNET",91.6,36.1,l,.9)
 txt("GND",OLED[0]+4.6,OLED[1]+1.7,BS,.8)
 txt("RIGHT",102.1,SVC+1.6,FS,.8); txt("ONLY",102.1,SVC+2.9,FS,.8)
 b.SetCopperLayerCount(2)

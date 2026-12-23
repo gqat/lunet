@@ -12,7 +12,7 @@
 </p>
 
 > [!IMPORTANT]
-> **A rev 3.0 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
+> **A rev 3.1 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
 
 ## Visão geral
 
@@ -25,8 +25,9 @@
 | **Controlador** | 1 RP2040-Zero, só na metade esquerda |
 | **Ligação** | cabo de rede direto de 8 fios (RJ45) |
 | **Placa** | reversível, 2 camadas, 134,1 × 100,2 mm |
-| **Firmware** | QMK, com suporte a VIA |
-| **Case** | impresso em 3D, preso com 7 parafusos M2 por metade |
+| **Autodiagnóstico** | aperte cada tecla uma vez e o display diz qual peça conferir |
+| **Firmware** | QMK, com suporte a VIA e uma variante para ABNT2 |
+| **Case** | impresso em 3D, preso com 7 parafusos M2 por metade; 4 deles também prendem a placa superior |
 
 <p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet, teclado mecânico split de 44 teclas com encoder" width="100%"></p>
 
@@ -91,10 +92,11 @@ Um teclado, no varejo brasileiro, em dezembro de 2026 (dólar a R$ 5,66):
 | RP2040-Zero | 34,44 |
 | Encoder e knob | 20,00 |
 | Display OLED 0,49" | 30,00 |
-| Conectores, semicondutores, cabo e parafusos | 54,00 |
+| Conectores, semicondutores, proteção, cabo e parafusos | 66,00 |
+| Filamento do case (~122 g) | 13,00 |
 | Fretes nacionais | 40,00 |
 | 5 placas, com frete e impostos | 177 a 283 |
-| **Total** | **608 a 714** |
+| **Total** | **633 a 739** |
 
 Cada teclado usa 2 placas: o lote de 5 atende a dois e sobra uma. A [lista de materiais](docs/bom.csv) separa o que foi pesquisado do que é estimativa.
 
@@ -108,6 +110,14 @@ A coluna externa traz Tab, Ctrl e Shift na esquerda e `[`, `'` e Shift na direit
 
 Cada compilação do [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml) publica os arquivos `.uf2`. Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
 
+| Variante | Para quem |
+|---|---|
+| `default` | computador em layout americano |
+| `via` | a mesma, editável no [VIA](https://usevia.app) |
+| `abnt2` | computador em Português (Brasil ABNT2): os símbolos da camada NUM e a `/` saem certos, e `"`, `'` e `;` ficam na coluna externa da NUM. Também editável no VIA |
+
+Para entrar no modo de gravação pelo teclado, segure **Win + Q** por 2 segundos. Um toque rápido não faz nada.
+
 **Encoder por camada**
 
 | Camada | Girar | Pressionar |
@@ -117,7 +127,9 @@ Cada compilação do [GitHub Actions](https://github.com/gqat/lunet/actions/work
 | NUM | troca de aba | mudo |
 | FUN | brilho da tela | mudo |
 
-Para mudar qualquer tecla ou o encoder sem recompilar, grave a variante `via`, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
+Existem dois tipos de EC11. Se o volume só mudar a cada dois cliques, escolha *30 (15 pulses)* no menu *Encoder* do VIA, ou mude `LUNET_ENCODER_30` para `1` no `config.h`.
+
+Para mudar qualquer tecla ou o encoder sem recompilar, grave a variante `via` ou `abnt2`, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
 
 **Display**
 
@@ -131,6 +143,14 @@ Um gatinho dorme no display enquanto você digita. Ele acorda quando você:
 
 Para mudar o que aparece em repouso, segure **Win** e aperte **G**: gatinho, lua ou display desligado. Na variante `via`, o menu *Display* do VIA também ajusta o brilho. A escolha fica salva no teclado. O display apaga depois de 5 minutos sem digitar (`LUNET_DISPLAY_TIMEOUT`, no `config.h`).
 
+**Autodiagnóstico**
+
+<p align="center"><img src="docs/img/selftest.png" alt="Autodiagnóstico no display: mapa dos contatos durante o teste e a peça a conferir" width="70%"></p>
+
+Na primeira vez que o teclado liga com o display, aparece um mapa de todos os contatos. Aperte cada tecla uma vez e gire o encoder: cada contato se preenche. Quando você para, o display mostra o que falta e a peça a conferir, como `SW5 L / CHECK D5`, `RIGHT ROW2 / JP2` ou `SHORT LEFT / SW2 SW3`. É uma boa pista, não uma certeza: uma solda fria em qualquer ponto daquele caminho dá o mesmo sintoma.
+
+O teste termina sozinho quando tudo funciona. Para sair antes, segure qualquer tecla por 2 segundos. Para repetir, segure **Win** e aperte **B**. Sem display, abra antes um editor de texto: o teclado digita o resultado.
+
 Os desenhos são texto puro em [`art.h`](firmware/qmk/lunet/art.h), um caractere por pixel: dá para trocar pelo seu próprio bichinho.
 
 ```bash
@@ -141,7 +161,9 @@ qmk compile -kb lunet -km default
 ## Verificação
 
 - ERC, DRC e paridade entre esquemático e placa sem violações e sem conexões pendentes.
-- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.442 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma e sem interferência entre a varredura e o display.
+- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.626 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma e sem interferência entre a varredura e o display.
+- O autodiagnóstico é conferido contra 32 defeitos de montagem simulados: cada um precisa apontar a peça certa.
+- `tools/check_fit.py` procura, em cada metade, pads nus sob corpos metálicos e solda sob os switches, o que o DRC não enxerga numa placa compartilhada.
 - O firmware é compilado a cada mudança.
 
 ## Estrutura do repositório

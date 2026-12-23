@@ -9,12 +9,16 @@ EC11 encoder with button (15 mm shaft) + knob,1,ENC1 right only,yes,20.00,estima
 74HC138D SOIC-16,1,U2 right only,yes,4.00,estimate
 RJ45 8P8C right-angle THT,2,J1,yes,10.00,Multcomercial (5.00 each)
 1N4148 DO-35,42,D1-D21 x2,yes,5.00,estimate
-1N4148W SOD-123,5,D22-D23 left; D22-D24 right,yes,2.00,estimate
-10k 0805 resistor,3,R1-R3 left only,yes,1.00,estimate
+1N4148W SOD-123,6,D22-D24 x2,yes,2.00,estimate
+10k 0805 resistor,6,R1-R3 x2,yes,1.00,estimate
+200 mA 0805 resettable fuse (PTC),2,F1 x2,yes,3.00,estimate
+SRV05-4 SOT-23-6 ESD protection,4,D25-D26 x2 (recommended),no,8.00,estimate
+10 uF 0805 capacitor (6.3 V or more),1,C2 right only,yes,1.00,estimate
 100 nF 0805 capacitor,1,C1 right only,yes,1.00,estimate
 2.54 mm pin header: 2x 1x9 + 1x 1x2,1 set,U1,yes,6.00,estimate
 "Straight network cable, 0.5 to 1 m",1,,yes,12.00,estimate
-M2 x 8 self-tapping screw,14,H1-H7 x2,yes,9.00,estimate
+M2 x 8 self-tapping screw,6,H3-H5 x2,yes,4.00,estimate
+M2 x 12 self-tapping screw,8,H1-H2 and H6-H7 x2 (with lunet_clamp),yes,5.00,estimate
 8 mm rubber feet,8,,yes,4.00,estimate
 Domestic shipping,1,,yes,40.00,estimate
-PLA printed case (~122 g per pair),1,case/stl,no,13.00,estimate: filament only at R$ 110/kg
+PLA printed case (~122 g per pair),1,case/stl,yes,13.00,estimate: filament only at R$ 110/kg

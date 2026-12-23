@@ -1,14 +1,14 @@
 """Mapa de teclas em SVG (tema escuro), a partir da geometria real."""
 from design import *
-KM=["Tab Q W E R T Ctrl A S D F G Shift Z X C V B Del Win Space".split(),"[ P O I U Y ' ; L K J H Shift / . , M N Alt Back Enter".split()]
-NAV=[["","Vol−","Vol+","Mute","Prev","Next","","Gui","Alt","Ctrl","Shift","Caps","","Undo","Cut","Copy","Paste","PrtSc","","",""],["","Del","End","PgUp","PgDn","Home","","]","→","↑","↓","←","","`","M→","M↑","M↓","M←","","Clk2","Clk1"]]
-NUM=[["","!","@","#","$","%","","{","[","(","−","=","","}","]",")","_","\\","","",""],["","*","9","8","7","^","","+","6","5","4","&amp;","","/","3","2","1","|",".","0",""]]
+KM=["Tab Q W E R T Ctrl A S D F G Shift Z X C V B Del Space Win".split(),"[ P O I U Y ' ; L K J H Shift / . , M N Back Enter Alt".split()]
+NAV=[["","Vol−","Vol+","Mute","Prev","Next","","Gui","Alt","Ctrl","Shift","Caps","","Undo","Cut","Copy","Paste","PrtSc","","",""],["","Del","End","PgUp","PgDn","Home","","]","→","↑","↓","←","","`","M→","M↑","M↓","M←","","Clk1","Clk2"]]
+NUM=[["","!","@","#","$","%","","{","[","(","−","=","","}","]",")","_","\\",",","0","."],["","*","9","8","7","^","","+","6","5","4","&amp;","","/","3","2","1","|","","",""]]
 INK,DIM,BLUE,AMB,BG="#efe6cf","#9aa1b3","#8fb4ff","#e8b36a","#0e0f13"
 W,H,s=1370,560,4.45
 def key(x,y,a,t,nav="",num="",fill="#262a34",fg=INK):
     w=18*s; g=f'<g transform="translate({x:.1f} {y:.1f}) rotate({a})"><rect x="{-w/2:.1f}" y="{-w/2:.1f}" width="{w:.1f}" height="{w:.1f}" rx="9" fill="{fill}"/>'
     g+=f'<text y="{-6 if nav or num else 7}" font-size="21" font-weight="600" fill="{fg}" text-anchor="middle">{t}</text>'
-    if num: g+=f'<text x="-19" y="24" font-size="14.5" fill="{AMB}" text-anchor="middle">{num}</text>'
+    if num: g+=f'<text x="-19" y="24" font-size="14.5" fill="{AMB if fg==INK else '#9a5a10'}" text-anchor="middle">{num}</text>'
     if nav: g+=f'<text x="16" y="24" font-size="14.5" fill="{BLUE if fg==INK else '#2f4fa0'}" text-anchor="middle">{nav}</text>'
     return g+"</g>"
 def screen(n=8):
@@ -29,7 +29,7 @@ def screen(n=8):
 def half(side,ox,oy):
     sg=1 if side==0 else -1; X=lambda x:ox+sg*x*s; o=[]
     for i,(ref,r,c,x,y,a) in enumerate(KEYS):
-        inn=i==20; o.append(key(X(x),oy+y*s,-a*sg,KM[side][i],NAV[side][i],NUM[side][i],INK if inn else "#39425f" if c==6 else "#262a34","#14161b" if inn else INK))
+        inn=i==19; o.append(key(X(x),oy+y*s,-a*sg,KM[side][i],NAV[side][i],NUM[side][i],INK if inn else "#39425f" if c==6 else "#262a34","#14161b" if inn else INK))
     if side==0:
         for (ref,r,c,x,y,a),t in zip(EXTRA,("Play","Esc")): o.append(key(X(x),oy+y*s,0,t,fill="#39425f"))
     else:

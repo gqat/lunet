@@ -6,6 +6,8 @@ k=json.load(open(ROOT/"firmware/qmk/lunet/keyboard.json",encoding="utf8"))
 DISPLAY={"label":"Display","content":[{"label":"Display","content":[
  {"label":"Animation","type":"dropdown","options":["Cat","Moon","Off"],"content":["id_display_screen",0,1]},
  {"label":"Brightness","type":"range","options":[0,255],"content":["id_display_brightness",0,2]}]}]}
+ENCODER={"label":"Encoder","content":[{"label":"Encoder","content":[
+ {"label":"Clicks per turn","type":"dropdown","options":["20 (20 pulses)","30 (15 pulses)"],"content":["id_encoder_30",0,3]}]}]}
 rows=[]; cy=0
 for q in k["layouts"]["LAYOUT"]["layout"]:      # KLE: y acumula por linha, x volta a 0
     r,c=q["matrix"]; o={}
@@ -14,7 +16,7 @@ for q in k["layouts"]["LAYOUT"]["layout"]:      # KLE: y acumula por linha, x vo
     if dy: o["y"]=dy
     n=f"{r},{c}"+("\n"*9+"e0" if (r,c)==(5,7) else "")          # e0: encoder; a posicao e o botao
     rows.append([o,n] if o else [n]); cy=q["y"]+1
-d={"name":"Lunet","vendorId":k["usb"]["vid"],"productId":k["usb"]["pid"],"matrix":k["matrix_size"],"menus":["qmk_rgblight",DISPLAY],"customKeycodes":[{"name":"Display\nnext","title":"Next display animation","shortName":"Disp"}],"layouts":{"keymap":rows}}
+d={"name":"Lunet","vendorId":k["usb"]["vid"],"productId":k["usb"]["pid"],"matrix":k["matrix_size"],"menus":["qmk_rgblight",DISPLAY,ENCODER],"customKeycodes":[{"name":"Display\nnext","title":"Next display animation","shortName":"Disp"},{"name":"Self\ntest","title":"Press every key and see what to check","shortName":"Test"}],"layouts":{"keymap":rows}}
 (ROOT/"firmware/lunet-via.json").write_text(json.dumps(d,indent=1),encoding="utf8",newline="\n")
 # confere: 45 posicoes unicas e posicoes reconstruidas
 y=0; seen={}

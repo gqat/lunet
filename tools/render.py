@@ -127,7 +127,7 @@ def half(left,ex=0,press=None,turn=0):
         ang=math.radians(a if left else -a) if c!=7 else 0
         k.location=(X(x),-y,ZP+1.6+8.4-down+ex*UCAP); k.rotation_euler.z=ang
         if not k.data.materials: k.data.materials.append(M["cap"])
-        k.material_slots[0].link='OBJECT'; k.material_slots[0].material=M["accent"] if i==20 else M["thumb"] if c in (6,7) else M["cap"]
+        k.material_slots[0].link='OBJECT'; k.material_slots[0].material=M["accent"] if i==19 else M["thumb"] if c in (6,7) else M["cap"]
         for nm,me in SW.items():
             w=bpy.data.objects.new("sw_"+nm,me); C.objects.link(w); w.parent=root; w.rotation_euler.z=ang
             w.location=(X(x),-y,ZP+1.6+ex*USW-(down if nm=="haste" else 0))

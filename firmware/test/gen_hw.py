@@ -15,7 +15,9 @@ for i in range(1,24):
     col=P[(f"SW{i}","2")]; assert P[(f"D{i}","1")]==P[(f"SW{i}","1")]; keys.append((P[(f"D{i}","2")],col))
 # cable: left pin n = pad n; right pin n = pad 10-n (connector on the back)
 cable={P[("J1",str(10-k))]:P[("J1",str(k))] for k in range(1,9)}   # right net -> left net
-assert cable["GND"]=="GND" and cable["+3V3"]=="+3V3"
+assert cable["GND"]=="GND" and cable["/VLINK"]=="/VLINK" and {P[("F1","1")],P[("F1","2")]}=={"/VLINK","+3V3"}
+assert {P[(d,p)] for d in ("D25","D26") for p in "1346"}>={f"/L{i}" for i in (2,3,4,6,7,8)}
+assert {P[(f"R{i}",p)] for i in (1,2,3) for p in "12"}=={"+3V3","/L6","/L7","/L8"}
 assert P[("U2","16")]=="+3V3"==P[("U2","6")] and P[("U2","8")]=="GND"==P[("U2","4")]==P[("U2","5")]
 jp={}
 for j in ("JP1","JP2","JP3"):

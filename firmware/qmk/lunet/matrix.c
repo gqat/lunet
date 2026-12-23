@@ -7,7 +7,7 @@
 
 #define HALF_ROWS 3
 #define ENC_COL 7
-#define ENC_STEPS 4 // transitions per EC11 detent
+#define ENC_MIN 2 // transitions that make a click; a click has 4 (20 clicks, 20 pulses) or 2 (30 clicks, 15 pulses)
 // The 74HC138 always keeps one column active; the wait covers the row rise time (10k) between columns
 #define SETTLE_US 20
 
@@ -50,10 +50,10 @@ static void encoder_update_phase(uint8_t phase) {
 
     count += table[(last << 2) | phase];
     last = phase;
-    if (phase == 0) { // mechanical rest: contacts open
-        if (count >= ENC_STEPS / 2) {
+    if (phase == 0 || (phase == 3 && lunet_encoder_30())) { // mechanical rest: contacts open, or both closed
+        if (count >= ENC_MIN) {
             encoder_queue_event(0, LUNET_ENCODER_CW);
-        } else if (count <= -ENC_STEPS / 2) {
+        } else if (count <= -ENC_MIN) {
             encoder_queue_event(0, !LUNET_ENCODER_CW);
         }
         count = 0;
@@ -79,6 +79,8 @@ bool matrix_scan_custom(matrix_row_t current_matrix[]) {
 
         gpio_write_pin_high(col_pins[c]);
     }
+
+    if (lunet_selftest_scan(next)) memset(next, 0, sizeof(next));
 
     const matrix_row_t enc = (matrix_row_t)1 << ENC_COL;
     encoder_update_phase(((next[3] & enc) ? 2 : 0) | ((next[4] & enc) ? 1 : 0));

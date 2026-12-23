@@ -80,12 +80,16 @@ for u in (1,1.5): choc(u); cap("Choc_MBK",u,18,17,1.6)
 
 # RP2040-Zero em barra de pinos (USB para cima); laterais mais GP9 e GP10
 f=FP("RP2040_Zero_THT","Waveshare RP2040-Zero on 2.54 mm headers, side pins plus GP9 and GP10","RP2040 Zero")
+def side(n,x,y,shape="oval"):               # 1.4 mm de largura: a solda nao entra sob o corpo de SW22
+    f.pad(n,"thru_hole",shape,x,y,1.4,1.7,'"*.Cu" "*.Mask"',"1",' (remove_unused_layers no)')
 for i,n in enumerate(["5V","GND","3V3","29","28","27","26","15","14"]):
-    f.pth(n,-7.62,-10.16+2.54*i,1.6,1,"rect" if i==0 else "circle")
+    side(n,-7.62,-10.16+2.54*i,"rect" if i==0 else "oval")
     f.text(n,-5.4,-10.16+2.54*i,"F.Fab",.8)
 for i in range(9):
-    f.pth(str(i),7.62,-10.16+2.54*i,1.6,1); f.text(str(i),5.6,-10.16+2.54*i,"F.Fab",.8)
-f.pth("9",5.08,10.16,1.6,1); f.pth("10",2.54,10.16,1.6,1); f.rect(-9,-12.1,9,11.4,"F.Fab",.1); f.rect(-4.5,-13.2,4.5,-6,"F.Fab",.1)
+    side(str(i),7.62,-10.16+2.54*i); f.text(str(i),5.6,-10.16+2.54*i,"F.Fab",.8)
+# GP9 e GP10: mascara fechada na face do modulo, que na outra metade fica sob o corpo do encoder
+for n,x in (("9",5.08),("10",2.54)): f.pad(n,"thru_hole","circle",x,10.16,1.6,1.6,'"*.Cu" "B.Mask"',"1",' (remove_unused_layers no)')
+f.rect(-9,-12.1,9,11.4,"F.Fab",.1); f.rect(-4.5,-13.2,4.5,-6,"F.Fab",.1)
 f.line(-8.9,-11,-8.9,11.5,"F.SilkS"); f.line(8.9,-11,8.9,11.5,"F.SilkS")
 
 for s in (-1,1): f.rect(6.6*s,-11.3,9.25*s,11.3,"F.CrtYd",.05)
@@ -119,7 +123,7 @@ for L,d in (("F",0),("B",1.27)):
     a,b=-3.2+d,12.1+d
     f.rect(a,-3.77,b,13.97,f"{L}.Fab",.1)
     f.line(a,-3.9,b,-3.9,f"{L}.SilkS"); f.line(a,-3.9,a,4.3,f"{L}.SilkS"); f.line(b,-3.9,b,4.3,f"{L}.SilkS")
-    f.rect(-4.95,-4.27,15.1,14.47 if L=="F" else 1.4,f"{L}.CrtYd",.05)   # no verso, R1-R3 ficam sob o corpo (metades opostas)
+    f.rect(-4.95,-4.27,15.1,14.47,f"{L}.CrtYd",.05)
 f.text("1",0,1.6,"F.SilkS",.8); f.text("1",10.16,1.6,"B.SilkS",.8)
 f.save(-5,16)
 print(len(list(P.glob("*.kicad_mod"))),"footprints em",P)

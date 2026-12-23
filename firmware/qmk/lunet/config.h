@@ -5,6 +5,10 @@
 #define TAPPING_TERM 200
 #define PERMISSIVE_HOLD
 #define QUICK_TAP_TERM 120
+// The modifier only wins early with a key of the other hand; thumbs work with both ("hand" in keyboard.json)
+#define CHORDAL_HOLD
+// While typing fast, home row keys are letters. Shift and the thumb layers are left out in layers.h
+#define FLOW_TAP_TERM 120
 
 // Encoder read through the matrix ("custom" driver)
 #define NUM_ENCODERS 1
@@ -12,6 +16,11 @@
 // Encoder direction: set to 0 if the volume goes up when turning left
 #ifndef LUNET_ENCODER_CW
 #    define LUNET_ENCODER_CW 1
+#endif
+
+// EC11 with 20 clicks and 20 pulses: 0. With 30 clicks and 15 pulses: 1. VIA can change it
+#ifndef LUNET_ENCODER_30
+#    define LUNET_ENCODER_30 0
 #endif
 
 // 0.49 in display on the right half (optional). Use OLED_ROTATION_180 if the image is upside down

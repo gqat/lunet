@@ -120,7 +120,7 @@ jx,jy=134.62,139.7
 text("RJ45 LINK - straight cable (T568B-T568B)",jx-27.94,jy-20.32)
 p=sym(f"{LIB}:RJ45_Reversible","J1","RJ45 8P8C",jx,jy,0,f"{LIB}:RJ45_8P8C_Reversible",rp=(-10,-15.2),vp=(-10,19))
 for k in (2,3,4,6,7,8): stub(p[str(k)],f"L{k}",-1)
-wire(p["5"],(p["5"][0]-15.24,p["5"][1])); pwr("+3V3",p["5"][0]-15.24,p["5"][1])
+stub(p["5"],"VLINK",-1)
 gx=p["1"][0]-20.32
 wire(p["1"],(gx,p["1"][1]),(gx,p["9"][1]),(gx,p["SH"][1]),(gx,p["SH"][1]+5.08))
 wire(p["9"],(gx,p["9"][1])); wire(p["SH"],(gx,p["SH"][1])); junc(gx,p["9"][1]); junc(gx,p["SH"][1]); pwr("GND",gx,p["SH"][1]+5.08)
@@ -138,6 +138,8 @@ pwr("+3V3",*p["16"]); pwr("GND",*p["8"])
 cx=ux+38.1
 c=sym("Device:C","C1","100nF",cx,uy,0,"Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",rp=(3,-1.3),vp=(3,1.5))
 pwr("+3V3",*c["1"]); pwr("GND",*c["2"])
+c=sym("Device:C","C2","10uF",cx+15.24,uy,0,"Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",rp=(3,-1.3),vp=(3,1.5))
+pwr("+3V3",*c["1"]); pwr("GND",*c["2"])
 # --- display: divide A0 (SDA) e A1 (SCL) com a selecao de coluna
 dx,dy=ux+99.06,uy
 text("DISPLAY - RIGHT only (optional)",dx-27.94,uy-25.4)
@@ -148,11 +150,23 @@ wire(p["1"],(p["1"][0]-5.08,p["1"][1]),(p["1"][0]-5.08,p["1"][1]-7.62),(p["1"][0
 # --- pull-ups do link
 rx,ry=287.02,50.8
 RX=0
-text("LINK PULL-UPS - LEFT only",rx-10.16,ry-17.78)
+text("LINK PULL-UPS - both halves",rx-10.16,ry-17.78)
 for i,n in enumerate(["L8","L7","L6"]):
     x=rx+i*15.24
     r=sym("Device:R",f"R{i+1}","10k",x,ry,0,"Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",rp=(2,-1),vp=(2,1.5))
     pwr("+3V3",*r["1"]); e=(x,r["2"][1]+5.08); wire(r["2"],e); label(n,*e,0)
+# --- protecao do cabo: fusivel rearmavel na alimentacao e supressores nas seis linhas, nas duas metades
+sx,sy=370.84,50.8
+text("LINK PROTECTION - both halves",sx-25.4,ry-17.78)
+q=sym("Device:Polyfuse","F1","200mA",sx,sy,90,"Fuse:Fuse_0805_2012Metric_Pad1.15x1.40mm_HandSolder",rp=(-1.3,-3),vp=(-3,3.5))
+l,r=sorted((q["1"],q["2"])); stub(l,"VLINK",-1); wire(r,(r[0]+5.08,r[1])); pwr("+3V3",r[0]+5.08,r[1])
+for i,nets_ in enumerate((("L2","L3","L4",None),("L6","L7","L8",None))):
+    y=sy+30.48+i*38.1
+    q=sym("Power_Protection:SRV05-4",f"D{25+i}","SRV05-4",sx,y,0,"Package_TO_SOT_SMD:SOT-23-6_Handsoldering",rp=(3,-12),vp=(3,12))
+    pwr("GND",*q["2"]); pwr("+3V3",*q["5"])
+    for pin,n in zip(("1","3","4","6"),nets_):
+        if n: stub(q[pin],n,-1 if q[pin][0]<sx else 1)
+        else: nc(*q[pin])
 # --- jumpers
 text("JUMPERS - solder closed on the RIGHT half ONLY",rx-10.16,ry+27.94)
 for i,(a,b) in enumerate((("ROW0","L2"),("ROW1","L3"),("ROW2","L4"))):
@@ -162,7 +176,7 @@ for i,(a,b) in enumerate((("ROW0","L2"),("ROW1","L3"),("ROW2","L4"))):
 # --- furos
 for i in range(len(HOLES)):
     sym("Mechanical:MountingHole",f"H{i+1}","M2",30.48+i*15.24,180.34,0,"MountingHole:MountingHole_2.2mm_M2",rp=(2.6,-1),vp=(2.6,1),bom=False)
-note("Right half = same board flipped. Cable pin n lands on net L(10-n):\\nS0 L2>L8, S1 L3>L7, S2 L4>L6 | R0 L2>L8, R1 L3>L7, R2 L4>L6 | 3V3 on pin 5, GND on pin 1.",38.1,187.96)
+note("Right half = same board flipped. Cable pin n lands on net L(10-n):\\nS0 L2>L8, S1 L3>L7, S2 L4>L6 | R0 L2>L8, R1 L3>L7, R2 L4>L6 | 3V3 on pin 5 (after F1), GND on pin 1.",38.1,187.96)
 import datetime
 hdr=f'''(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "{ROOTU}") (paper "A3")
 (title_block (title "{TITLE} - 44-key split keyboard + encoder") (date "{datetime.date.today()}") (rev "{REV}") (comment 1 "One reversible board for both halves"))

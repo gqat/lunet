@@ -13,4 +13,6 @@ s=C()
 for x in d['violations']:
     s[x['type']]+=1
     if s[x['type']]<=3: print('  ',x['type'],[(i['description'][:60],i['pos']) for i in x['items']])
+sys.exit(bool(v or any(d[k] for k in ('violations','schematic_parity','unconnected_items'))))
 P
+R=$?; "$KB/python" tools/check_fit.py || R=1; exit $R

@@ -12,7 +12,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Rev 3.0 has not been fabricated yet.** The design passes ERC, DRC, and matrix simulation, but no physical prototype exists. The images are renders. Verify components against the PCB before ordering in quantity.
+> **Rev 3.1 has not been fabricated yet.** The design passes ERC, DRC, and matrix simulation, but no physical prototype exists. The images are renders. Verify components against the PCB before ordering in quantity.
 
 ## Overview
 
@@ -25,8 +25,9 @@
 | **Controller** | 1 RP2040-Zero, left half only |
 | **Interconnect** | 8-wire straight-through network cable (RJ45) |
 | **PCB** | reversible, 2-layer, 134.1 × 100.2 mm |
-| **Firmware** | QMK, with VIA support |
-| **Case** | 3D-printed, fastened with 7 M2 screws per half |
+| **Self-test** | press every key once and the display names the part to check |
+| **Firmware** | QMK, with VIA support, and a variant for Brazilian ABNT2 |
+| **Case** | 3D-printed, fastened with 7 M2 screws per half; 4 of them also hold the switch plate |
 
 <p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet, a 44-key split mechanical keyboard with an encoder" width="100%"></p>
 
@@ -91,10 +92,11 @@ One keyboard, reflecting Brazilian retail prices in December 2026 (USD 1 = R$ 5.
 | RP2040-Zero | 34.44 |
 | Encoder and knob | 20.00 |
 | 0.49" OLED display | 30.00 |
-| Connectors, semiconductors, cable, and screws | 54.00 |
+| Connectors, semiconductors, protection, cable, and screws | 66.00 |
+| Case filament (~122 g) | 13.00 |
 | Domestic shipping | 40.00 |
 | 5 PCBs, including shipping and taxes | 177 to 283 |
-| **Total** | **608 to 714** |
+| **Total** | **633 to 739** |
 
 A 5-PCB batch covers two keyboards. The [bill of materials](docs/bom.csv) separates researched prices from estimates.
 
@@ -108,6 +110,14 @@ The outer column carries Tab, Ctrl, and Shift on the left, and `[`, `'`, and Shi
 
 Each [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml) build publishes the `.uf2` files. To flash, hold **BOOT** while plugging in USB and copy the file onto the `RPI-RP2` drive.
 
+| Variant | For |
+|---|---|
+| `default` | computer set to a US layout |
+| `via` | the same, editable in [VIA](https://usevia.app) |
+| `abnt2` | computer set to Portuguese (Brazil ABNT2): the NUM symbols and `/` match the keycaps, and `"`, `'`, and `;` move to the outer column of NUM. Also editable in VIA |
+
+To enter the bootloader from the keyboard, hold **Win + Q** for 2 seconds. A quick tap does nothing.
+
 **Encoder per layer**
 
 | Layer | Turn | Press |
@@ -117,7 +127,9 @@ Each [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.y
 | NUM | switch tab | mute |
 | FUN | screen brightness | mute |
 
-To remap any key or the encoder without recompiling, flash the `via` variant, open [VIA](https://usevia.app), and load [`lunet-via.json`](firmware/lunet-via.json) in the *Design* tab.
+EC11 encoders come in two types. If the volume only changes every second click, choose *30 (15 pulses)* in the *Encoder* menu in VIA, or set `LUNET_ENCODER_30` to `1` in `config.h`.
+
+To remap any key or the encoder without recompiling, flash the `via` or `abnt2` variant, open [VIA](https://usevia.app), and load [`lunet-via.json`](firmware/lunet-via.json) in the *Design* tab.
 
 **Display**
 
@@ -131,6 +143,14 @@ A cat sleeps on the display while you type. It wakes up when you:
 
 To change what shows at rest, hold **Win** and press **G**: cat, moon, or display off. With the `via` variant, the *Display* menu in VIA also sets the brightness. The choice is saved on the keyboard. The display turns off after 5 minutes without typing (`LUNET_DISPLAY_TIMEOUT` in `config.h`).
 
+**Self-test**
+
+<p align="center"><img src="docs/img/selftest.png" alt="Self-test on the display: map of the contacts while testing, and the part to check" width="70%"></p>
+
+The first time the keyboard is powered with a display, it shows a map of all contacts. Press every key once and turn the knob: each contact fills in. When you stop, the display names what is missing and the part to check, such as `SW5 L / CHECK D5`, `RIGHT ROW2 / JP2`, or `SHORT LEFT / SW2 SW3`. It is a strong hint, not a certainty: a cold joint anywhere on that path gives the same symptom.
+
+The test ends by itself when everything works. To leave earlier, hold any key for 2 seconds. To run it again, hold **Win** and press **B**. Without a display, open a text editor first: the keyboard types the result.
+
 The drawings are plain text in [`art.h`](firmware/qmk/lunet/art.h), one character per pixel, so you can swap in your own pet.
 
 ```bash
@@ -141,7 +161,9 @@ qmk compile -kb lunet -km default
 ## Verification
 
 - ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
-- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,442 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
+- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,626 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
+- The self-test is checked against 32 simulated build faults: each one must name the right part.
+- `tools/check_fit.py` checks each half for bare pads under metal bodies and solder under the switches, which DRC cannot see on a shared PCB.
 - The firmware is compiled on every change.
 
 ## Repository structure
