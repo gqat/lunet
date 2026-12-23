@@ -16,7 +16,7 @@ def srgb(h): return tuple((lambda c:c/12.92 if c<=.04045 else ((c+.055)/1.055)**
 # tema escuro: grafite, azul da noite e luz de lua
 M=dict(case=mat("case",srgb("262A33"),.5),plate=mat("plate",srgb("2B2F39"),.48),cap=mat("cap",srgb("2C303A"),.6),thumb=mat("thumb",srgb("465075"),.58),
  accent=mat("accent",srgb("EFE6CF"),.5),pcb=mat("pcb",srgb("0D0F14"),.55),stem=mat("stem",srgb("14161B"),.5),metal=mat("metal",srgb("AEB3BF"),.28,1),
- dark=mat("dark",srgb("121317"),.45),cable=mat("cable",srgb("465075"),.65),chip=mat("chip",srgb("20304F"),.4),floor=mat("floor",srgb("0E0F13"),.75),ink=mat("ink",srgb("EFE6CF"),.6))
+ dark=mat("dark",srgb("121317"),.45),cable=mat("cable",srgb("465075"),.65),chip=mat("chip",srgb("20304F"),.4),floor=mat("floor",srgb("07080A"),.6),ink=mat("ink",srgb("EFE6CF"),.6))
 def obj(n,me,m,par=None):
     o=bpy.data.objects.new(n,me); me.materials.append(m); C.objects.link(o); o.parent=par; return o
 def smooth(o,ang=35):
@@ -54,10 +54,10 @@ KH,KR=9.3,48.0
 LEG=["Q W E R T A S D F G Z X C V B Del Tab Space Play Esc".split(),"P O I U Y ; L K J H / . , M N Alt Back Enter".split()]
 def legend(t,par,m):
     """legenda assentada na concavidade da tecla"""
-    c=bpy.data.curves.new("l",'FONT'); c.body=t; c.size=5.4 if len(t)==1 else 3.0; c.align_x='CENTER'; c.align_y='CENTER'; c.font=FONT
+    c=bpy.data.curves.new("l",'FONT'); c.body=t; c.size=(9.5 if t in ",.;" else 6.0) if len(t)==1 else 5.0 if len(t)<4 else 4.5; c.align_x='CENTER'; c.align_y='CENTER'; c.font=FONT
     o=bpy.data.objects.new("l",c); C.objects.link(o); bpy.context.view_layer.update()
     me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o)
-    for v in me.vertices: v.co.z=KH-.95+KR-math.sqrt(KR*KR-v.co.x**2-v.co.y**2)+.025
+    for v in me.vertices: v.co.z=KH-.95+KR-math.sqrt(KR*KR-v.co.x**2-v.co.y**2)+.045
     me.materials.clear(); obj("leg",me,m,par)
 FONT=bpy.data.fonts.load("C:/Windows/Fonts/seguisb.ttf") if pathlib.Path("C:/Windows/Fonts/seguisb.ttf").exists() else None
 CAP=capmesh()
@@ -75,6 +75,8 @@ def moon2d(r):
     for i in range(65): q=t+(2*math.pi-2*t)*i/64; P.append((r*math.cos(q),r*math.sin(q)))
     for i in range(65): q=(2*math.pi-ti)-(2*math.pi-2*ti)*i/64; P.append((d+ri*math.cos(q),ri*math.sin(q)))
     return P
+M["floor"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=.18
+M["black"]=mat("black",(.002,.002,.003),1); M["black"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=0
 def skin(o,left):
     """aplica o render da placa (build/skin-*.png, sem fundo) na face de cima"""
     f=ROOT/f"build/skin-{'F' if left else 'B'}.png"
@@ -106,7 +108,7 @@ def half(left,ex=0,press=None,turn=0):
         k.location=(X(x),-y,ZP+1.6+8.4-down+ex*78); k.rotation_euler.z=ang
         if not k.data.materials: k.data.materials.append(M["cap"])
         k.material_slots[0].link='OBJECT'; k.material_slots[0].material=M["accent"] if i==17 else M["thumb"] if c in (5,6) else M["cap"]
-        legend(LEG[0 if left else 1][i],k,M["stem"] if i==17 else M["ink"])
+        legend(LEG[0 if left else 1][i],k,M["black"] if i==17 else M["ink"])
         for nm,me in SW.items():
             w=bpy.data.objects.new("sw_"+nm,me); C.objects.link(w); w.parent=root; w.rotation_euler.z=ang
             w.location=(X(x),-y,ZP+1.6+ex*58-(down if nm=="haste" else 0))
@@ -115,6 +117,7 @@ def half(left,ex=0,press=None,turn=0):
         e=rbox("enc",11.7,12.6,6.5,.4,M["metal"],root,3); e.location=(X(ENC[0]),-ENC[1],ZP+1.6+3.2+up)
         sh=cyl("shaft",3,12,M["metal"],root,.3); sh.location=(X(ENC[0]),-ENC[1],ZP+1.6+11+up)
         kn=part("knob",M["accent"],root); kn.location=(X(ENC[0]),-ENC[1],ZP+1.6+8.6+ex*78); kn.rotation_euler.z=-turn
+        mk=rbox("mark",1.1,4.2,.3,.12,M["black"],kn,2); mk.location=(0,4.4,11.2)
     elif ex>.02 or True:
         mc=rbox("mcu",18,23.5,1.0,.3,M["chip"],root,2); mc.location=(X(MCU[0]),-MCU[1],ZP-3+up*.5-ex*0)
         u=rbox("usb",8.9,7.3,3.2,1.2,M["metal"],root,4); u.location=(X(MCU[0]),-(MCU[1]-9.4),ZP-5.1+up*.5)
@@ -167,12 +170,12 @@ elif SCENE=="switch":
     o=half(True,ex=1); o.matrix_world=Matrix.Rotation(math.radians(16),4,'Z')@Matrix.Translation((-58,40,0)); q=o.matrix_world@Vector((57,-50,74)); stage((q.x-40,q.y-190,q.z+75),(q.x,q.y+4,q.z+4),62)
 elif SCENE=="explode":
     t=FR; e=.5-.5*math.cos(2*math.pi*t); e=e*e*(3-2*e)
-    o=half(True,ex=e); o.matrix_world=Matrix.Rotation(math.radians(18+10*math.sin(2*math.pi*t)),4,'Z')@Matrix.Translation((-58,40,0)); stage((0,-400,245),(0,0,50),62)
+    o=half(True,ex=e); o.matrix_world=Matrix.Rotation(math.radians(18+10*math.sin(2*math.pi*t)),4,'Z')@Matrix.Translation((-58,40,0)); stage((-5,-400,235),(-5,0,50),71)
 elif SCENE=="use":
-    t=FR; seq=["SW4","SW9","SW8","SW10","SW16"]; pr={}
+    t=FR; seq=["SW10","SW8","SW4","SW14","SW17"]; pr={}
     for i,k in enumerate(seq):
         d=abs(((t*len(seq)-i-.5)+len(seq)/2)%len(seq)-len(seq)/2); pr[k]=max(0,1-d/.55)**.6 if d<.55 else 0
-    L,R=pair(press=pr,turn=2*math.pi*t); cable(L,R); stage((0,-420,440),(0,-3,6),58)
+    L,R=pair(press=pr,turn=2*math.pi*t); cable(L,R); q=R.matrix_world@Vector((-ENC[0],-ENC[1],22)); stage((q.x-70,q.y-215,190),(q.x+34,q.y-14,14),66)
 S.render.engine='CYCLES'; S.cycles.samples=SPP; S.cycles.use_denoising=True; S.cycles.max_bounces=8
 p=bpy.context.preferences.addons['cycles'].preferences
 for t in ('OPTIX','CUDA','HIP','ONEAPI'):

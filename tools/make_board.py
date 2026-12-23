@@ -34,9 +34,9 @@ for c in all_(get(net,"components"),"comp"):
     if ref[0]=="D":
         f.Reference().SetVisible(False)
     if ref.startswith("SW"):
-        px,py=rot(0,-7.65,a); f.Reference().SetPosition(V(x+px,y+py)); f.Reference().SetTextSize(pn.VECTOR2I(mm(.8),mm(.8))); f.Reference().SetTextThickness(mm(.12))
-        if ref not in ("SW16","SW19","SW20"): LATE.append((ref,x+px,y+py,a))
-    if ref in ("U1","SW16","SW19","SW20"): f.Reference().SetVisible(False)
+        px,py=(7.9,9.5) if ref=="SW16" else rot(0,-7.65,a); f.Reference().SetPosition(V(x+px,y+py)); f.Reference().SetTextSize(pn.VECTOR2I(mm(.8),mm(.8))); f.Reference().SetTextThickness(mm(.12))
+        if ref not in ("SW19","SW20"): LATE.append((ref,x+px,y+py,a))
+    if ref in ("U1","SW19","SW20"): f.Reference().SetVisible(False)
     if ref[0]=="R" or ref in("C1","U2","ENC1"): f.Reference().SetVisible(False)
     f.Value().SetVisible(False)
     if ref[:2]in("JP",): f.SetExcludedFromBOM(True); f.SetExcludedFromPosFiles(True)

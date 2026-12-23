@@ -45,10 +45,12 @@ def wedge(deg=10):
     w=solid(out,60).cut(solid(ins,60)).cut(solid(lip,60,top-1.6))
     # corta por baixo: o plano da mesa sobe na direcao do mindinho
     w=w.translate((-x0,0,0)); L=200
-    keep=cq.Workplane("XZ").moveTo(-5,1.2).lineTo(L,1.2-L*0-(L+5)*math.tan(k)).lineTo(L,80).lineTo(-5,80).close().extrude(300,both=True)
+    keep=cq.Workplane("XZ").moveTo(-5,5*math.tan(k)-.1).lineTo(L,-L*math.tan(k)-.1).lineTo(L,80).lineTo(-5,80).close().extrude(300,both=True)
     body=solid(out,top).cut(solid(ins,top)).cut(solid(lip,top,top-1.6)).translate((-x0,0,0))
     skirt=solid(out,60,-60).cut(solid(ins,60,-60)).translate((-x0,0,0)).intersect(keep)
-    return body.union(skirt).translate((x0,0,0))
+    w=body.union(skirt).rotate((0,0,0),(0,1,0),-deg)          # deitada na face que apoia na mesa
+    w=w.translate((x0,0,-w.val().BoundingBox().zmin)); assert sum(f.Area() for f in w.faces("<Z").vals())>4000
+    return w
 def export(o,n,left):
     v=o.val(); assert o.solids().size()==1 and v.isValid(),(n,o.solids().size())
     bb=v.BoundingBox(); print(f"{n} {'E' if left else 'D'}: {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm, {v.Volume()/1000*1.24:.0f} g PLA")
