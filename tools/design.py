@@ -3,7 +3,7 @@ import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "lunet"            # nome dos arquivos e da serigrafia
 TITLE = "LUNET"
-REV = "3.1"
+REV = "3.2"
 AUTHOR = "GABRIEL PEREIRA"
 HW = ROOT / "hardware"
 LIB = NAME                  # biblioteca de footprints/simbolos do projeto

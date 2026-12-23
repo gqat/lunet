@@ -14,7 +14,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Rev 3.1 has not been fabricated yet.** The design passes ERC, DRC, and matrix simulation, but no physical prototype exists. The images are renders. Verify components against the PCB before ordering in quantity.
+> **Rev 3.2 has not been fabricated yet.** The design passes ERC, DRC, and matrix simulation, but no physical prototype exists. The images are renders. Verify components against the PCB before ordering in quantity.
 
 ## Overview
 
@@ -149,6 +149,7 @@ qmk compile -kb lunet -km default
 | ![PCB, F side](docs/img/pcb-left.png) | ![PCB, B side](docs/img/pcb-right.png) |
 
 - [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2-layer, 1.6 mm, matte black solder mask
+- [SMD parts and placement files](hardware/fabrication) for each half, for factory assembly (not tried in an order yet)
 - [Schematic PDF](docs/schematic.pdf)
 - [1:1 printable layout template](docs/layout-1-1.pdf)
 - [Case files (STL)](case/stl)
@@ -192,7 +193,7 @@ A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare.
 - ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
 - The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,626 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
 - The self-test is checked against 32 simulated build faults: each one must name the right part.
-- `tools/check_fit.py` checks each half for bare pads under metal bodies and solder under the switches, which DRC cannot see on a shared PCB.
+- `tools/check_fit.py` checks each half for bare pads under metal bodies, solder under the switches, and case standoffs touching solder, which DRC cannot see on a shared PCB.
 - The firmware is compiled on every change.
 
 ## Repository structure

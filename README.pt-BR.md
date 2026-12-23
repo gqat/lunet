@@ -14,7 +14,7 @@
 </p>
 
 > [!IMPORTANT]
-> **A rev 3.1 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
+> **A rev 3.2 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
 
 ## Visão geral
 
@@ -149,6 +149,7 @@ qmk compile -kb lunet -km default
 | ![PCB, face F](docs/img/pcb-left.png) | ![PCB, face B](docs/img/pcb-right.png) |
 
 - [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2 camadas, 1,6 mm, máscara preta fosca
+- [Lista e posição das peças SMD](hardware/fabrication) de cada metade, para montagem de fábrica (ainda não testadas num pedido)
 - [Esquemático em PDF](docs/schematic.pdf)
 - [Gabarito 1:1 para imprimir](docs/layout-1-1.pdf)
 - [Arquivos do case (STL)](case/stl)
@@ -192,7 +193,7 @@ Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para 
 - ERC, DRC e paridade entre esquemático e placa sem violações e sem conexões pendentes.
 - O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.626 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma e sem interferência entre a varredura e o display.
 - O autodiagnóstico é conferido contra 32 defeitos de montagem simulados: cada um precisa apontar a peça certa.
-- `tools/check_fit.py` procura, em cada metade, pads nus sob corpos metálicos e solda sob os switches, o que o DRC não enxerga numa placa compartilhada.
+- `tools/check_fit.py` procura, em cada metade, pads nus sob corpos metálicos, solda sob os switches e postes do case encostando em solda, o que o DRC não enxerga numa placa compartilhada.
 - O firmware é compilado a cada mudança.
 
 ## Estrutura do repositório

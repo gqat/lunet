@@ -14,7 +14,7 @@
 </p>
 
 > [!IMPORTANT]
-> **rev 3.1 尚未打样制造。** 该设计已通过 ERC、DRC 及矩阵仿真，但目前还没有实物原型，页面中的图片均为渲染图。批量下单前请对照 PCB 核对元器件。
+> **rev 3.2 尚未打样制造。** 该设计已通过 ERC、DRC 及矩阵仿真，但目前还没有实物原型，页面中的图片均为渲染图。批量下单前请对照 PCB 核对元器件。
 
 ## 概览
 
@@ -149,6 +149,7 @@ qmk compile -kb lunet -km default
 | ![PCB，F 面](docs/img/pcb-left.png) | ![PCB，B 面](docs/img/pcb-right.png) |
 
 - [Gerber 文件](hardware/fabrication/lunet-gerbers.zip)：2 层板，1.6 mm 板厚，哑光黑阻焊
+- [贴片物料清单与坐标文件](hardware/fabrication)：左右各一份，用于工厂贴片（尚未实际下单验证）
 - [原理图 PDF](docs/schematic.pdf)
 - [1:1 打印纸模](docs/layout-1-1.pdf)
 - [外壳文件（STL）](case/stl)
@@ -192,7 +193,7 @@ qmk compile -kb lunet -km default
 - ERC、DRC 以及原理图与 PCB 一致性检查均无报错、无悬空未连网络。
 - 测试程序直接解析 KiCad 网表，对左右两半、互联线缆和译码器进行仿真，并运行实际的 `matrix.c`：共完成 195,626 次扫描，覆盖 1 至 4 键同时触发的全部组合，无鬼键，扫描与显示屏互不干扰。
 - 自检功能通过 32 种模拟装配故障验证，每一种都必须指出正确的元件。
-- `tools/check_fit.py` 检查每一半是否有裸露焊盘位于金属外壳下方，或焊点位于轴体下方；共用 PCB 时 DRC 无法发现这些问题。
+- `tools/check_fit.py` 检查每一半是否有裸露焊盘位于金属外壳下方，焊点位于轴体下方，或外壳螺柱碰到焊点；共用 PCB 时 DRC 无法发现这些问题。
 - 每次变更都会自动触发固件编译。
 
 ## 仓库结构

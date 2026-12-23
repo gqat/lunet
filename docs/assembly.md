@@ -33,6 +33,7 @@ F1 is required: the cable is powered through it. D25 and D26 protect the cable l
 ## Step by step
 
 1. **SMD.** On both halves: D22 and D23 (`F` side); R1 to R3, F1, D25, and D26 (`B` side). On the right only: D24 (`F` side); U2, C1, and C2 (`B` side). Every part has its name on the PCB. Pin 1 of U2 is marked.
+   **To have them soldered at the factory:** [`hardware/fabrication/`](../hardware/fabrication) has a parts list (`lunet-bom-*.csv`) and a placement file (`lunet-cpl-*.csv`) for each half, in JLCPCB's column format. The part codes are blank: choose them when ordering. Parts sit on both faces, and the files have not been used in an order yet, so check every rotation in the preview.
 2. **Right half:** bridge JP1, JP2, and JP3 with a solder blob.
 3. **Hotswap sockets** on the bottom face, inside the white silkscreen outline. SW22 and SW23 require sockets; on all other keys they are optional and the switch can be soldered directly.
 4. **Diodes D1 to D21** on the top face. The cathode band faces the white bar, toward the **square** pad.
@@ -40,7 +41,7 @@ F1 is required: the cable is powered through it. D25 and D26 protect the cable l
 6. **Left half, RP2040-Zero:** mounts **underneath** the PCB, below SW22 and SW23, with the USB port toward the top edge and the **component side (USB connector, BOOT and RESET buttons) facing away from the PCB**, toward the case floor. The flat side of the module faces the PCB. Looking at the underside of the board with the top edge away from you, the module's 5V pin is at the top left and GP0 at the top right.
    1. Solder and test the SW22 and SW23 hotswap sockets first: once installed, the controller covers both.
    2. Solder two 1x9 pin headers (sides) and one 1x2 header (GP9 and GP10, on the edge opposite the USB port) to the module. **The short side of each pin (3 mm) goes into the module.** The long side goes through the PCB and is trimmed. The other way round, the pins stick out below the module beyond the 7.6 mm of room in the case. The plastic body of the header sits between module and PCB and acts as the spacer. **Never seat the module flush against the PCB:** there is about 0.7 mm of clearance to the sockets.
-   3. **Check before soldering to the PCB:** the module's 5V pin is over the **square** pad, and you can see the BOOT and RESET buttons.
+   3. **Check before soldering to the PCB:** the module's 5V pin is over the **square** pad, GP0 is over the pad marked **GP0**, and you can see the BOOT and RESET buttons. The PCB is marked `5V`, `GND`, `3V3`, `GP0`, `USB`, and `PARTS FACE OUT`.
    4. Solder, then trim flush the pins protruding through the top face, where the switches sit.
 7. **Right half, encoder:** put a piece of insulating tape (Kapton) under its body, then solder it on the top face, including both side tabs.
    **Display:** solder an 8.5 mm 1x4 female socket to the PCB, with GND on the square pad, and a 1x4 pin header to the module. Plug the module in after the switch plate is on. The height is deliberate: flush with the PCB, the knob would hide the screen. The keyboard works without it.
