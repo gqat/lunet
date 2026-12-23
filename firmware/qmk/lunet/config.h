@@ -14,6 +14,12 @@
 #    define LUNET_ENCODER_CW 1
 #endif
 
+// Display de 0,49 pol na metade direita (opcional). Use OLED_ROTATION_180 se a imagem sair invertida
+#define OLED_DISPLAY_64X32
+#ifndef LUNET_OLED_ROTATION
+#    define LUNET_OLED_ROTATION OLED_ROTATION_0
+#endif
+
 // Dois toques no botao RESET do RP2040-Zero abrem o modo de gravacao
 #define RP2040_BOOTLOADER_DOUBLE_TAP_RESET
 #define RP2040_BOOTLOADER_DOUBLE_TAP_RESET_TIMEOUT 500U

@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
+#include <stddef.h>
 #define MATRIX_ROWS 6
 #define MATRIX_COLS 8
 #define LUNET_ENCODER_CW 1

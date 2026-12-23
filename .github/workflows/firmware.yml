@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: gcc -Wall -Werror -O2 -Ifirmware/test firmware/test/test_matrix.c firmware/qmk/lunet/matrix.c -o t && ./t
+      - run: gcc -Wall -Werror -O2 -Ifirmware/test firmware/test/test_matrix.c firmware/qmk/lunet/matrix.c firmware/qmk/lunet/oled_link.c -o t && ./t
   qmk:
     runs-on: ubuntu-latest
     container: ghcr.io/qmk/qmk_cli

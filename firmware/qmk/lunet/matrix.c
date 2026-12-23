@@ -2,7 +2,7 @@
 // Lunet: 3x8 local no RP2040 + 3x8 remota por um 74HC138 (3 linhas de selecao, 3 de retorno).
 // Coluna ativa em nivel baixo; linhas com pull-up. Sem duplex: uma tecla = um caminho de diodo.
 // Coluna 7: na esquerda, as duas teclas internas; na direita, fases A e B do encoder e o botao.
-#include "quantum.h"
+#include "lunet.h"
 #include "encoder.h"
 
 #define HALF_ROWS 3
@@ -13,8 +13,13 @@
 
 static const pin_t col_pins[MATRIX_COLS] = {GP29, GP28, GP27, GP26, GP15, GP14, GP9, GP10};
 static const pin_t row_pins[HALF_ROWS]   = {GP0, GP1, GP2};
-static const pin_t sel_pins[3]           = {GP3, GP4, GP5};
+static const pin_t sel_pins[3]           = {LUNET_SDA_PIN, LUNET_SCL_PIN, LUNET_A2_PIN};
 static const pin_t link_pins[HALF_ROWS]  = {GP8, GP7, GP6};
+
+// Um fio de selecao muda por vez, e A0 (SDA do display) so muda com A1 (SCL) baixo:
+// durante a varredura o display nunca recebe START. A ordem termina em 1, o repouso do barramento.
+static const uint8_t scan_order[MATRIX_COLS] = {0, 2, 6, 4, 5, 7, 3, 1};
+#define SELECT_IDLE 1
 
 static void select_remote(uint8_t n) {
     for (uint8_t i = 0; i < 3; i++) {
@@ -30,7 +35,7 @@ void matrix_init_custom(void) {
     for (uint8_t i = 0; i < 3; i++) {
         gpio_set_pin_output(sel_pins[i]);
     }
-    select_remote(0);
+    select_remote(SELECT_IDLE);
     for (uint8_t r = 0; r < HALF_ROWS; r++) {
         gpio_set_pin_input_high(row_pins[r]);
         gpio_set_pin_input_high(link_pins[r]);
@@ -61,7 +66,8 @@ void encoder_driver_task(void) {} // a leitura acontece junto com a matriz
 bool matrix_scan_custom(matrix_row_t current_matrix[]) {
     matrix_row_t next[MATRIX_ROWS] = {0};
 
-    for (uint8_t c = 0; c < MATRIX_COLS; c++) {
+    for (uint8_t i = 0; i < MATRIX_COLS; i++) {
+        const uint8_t c = scan_order[i];
         gpio_write_pin_low(col_pins[c]);
         select_remote(c);
         wait_us(SETTLE_US);

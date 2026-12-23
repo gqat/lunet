@@ -16,7 +16,8 @@
         "mousekey": true,
         "nkro": true,
         "rgblight": true,
-        "encoder": true
+        "encoder": true,
+        "oled": true
     },
     "bootmagic": {
         "matrix": [0, 0]
