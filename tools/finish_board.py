@@ -1,0 +1,59 @@
+"""Importa o roteamento (SES), preenche os planos e confere a regra de 45 graus."""
+import pcbnew as pn, sys, os, math, collections
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from design import *
+p=str(HW/f"{NAME}.kicad_pcb"); b=pn.LoadBoard(p)
+assert pn.ImportSpecctraSES(b,str(HW/"routing"/f"{NAME}.ses"))
+def seg(t,a,c):
+    n=pn.PCB_TRACK(b); n.SetStart(pn.VECTOR2I(*a)); n.SetEnd(pn.VECTOR2I(*c)); n.SetWidth(t.GetWidth()); n.SetLayer(t.GetLayer()); n.SetNet(t.GetNet()); b.Add(n); return n
+def tracks(): return [t for t in b.GetTracks() if t.GetClass()=="PCB_TRACK"]
+# segmento em angulo livre -> reta + diagonal de 45
+for t in tracks():
+    a,c=t.GetStart(),t.GetEnd(); dx,dy=c.x-a.x,c.y-a.y; m=min(abs(dx),abs(dy))
+    if m>2000 and abs(abs(dx)-abs(dy))>2000:
+        sx,sy=(1 if dx>0 else -1),(1 if dy>0 else -1); k=(a.x+sx*m,a.y+sy*m)
+        seg(t,(a.x,a.y),k); seg(t,k,(c.x,c.y)); b.Remove(t)
+# canto de 90 -> chanfro de 45
+for _ in range(12):
+    at=collections.defaultdict(list)
+    for t in tracks():
+        for e in (0,1):
+            p0=t.GetEnd() if e else t.GetStart(); at[(p0.x,p0.y,t.GetLayer())].append((t,e))
+    hit={(q.GetPosition().x,q.GetPosition().y) for q in list(b.GetPads())+[v for v in b.GetTracks() if v.GetClass()=="PCB_VIA"]}
+    used=set(); n=0
+    for (x,y,l),v in at.items():
+        if len(v)!=2 or (x,y) in hit or any(id(t) in used for t,_ in v): continue
+        vec=[]
+        for t,e in v:
+            o=t.GetStart() if e else t.GetEnd(); vec.append((o.x-x,o.y-y))
+        L=[math.hypot(*q) for q in vec]
+        if min(L)<1000: continue
+        k=(vec[0][0]*vec[1][0]+vec[0][1]*vec[1][1])/L[0]/L[1]
+        if .68<k<.73:            # agudo (45): corta com perpendicular, o 90 restante vira chanfro na proxima volta
+            d=.45*min(L[0]/math.sqrt(2),L[1]); (t1,e1),(t2,e2)=v; used|={id(t1),id(t2)}
+            q1=tuple(round(o+w/L[0]*d*math.sqrt(2)) for o,w in zip((x,y),vec[0])); q2=tuple(round(o+w/L[1]*d) for o,w in zip((x,y),vec[1]))
+            (t1.SetEnd if e1 else t1.SetStart)(pn.VECTOR2I(*q1)); (t2.SetEnd if e2 else t2.SetStart)(pn.VECTOR2I(*q2)); seg(t1,q1,q2); n+=1; continue
+        if abs(k)>.05: continue
+        d=min(.8e6,min(L)*.45); P=[]
+        for (t,e),q,ln in zip(v,vec,L):
+            p1=(round(x+q[0]/ln*d),round(y+q[1]/ln*d)); P.append(p1); used.add(id(t))
+            (t.SetEnd if e else t.SetStart)(pn.VECTOR2I(*p1))
+        seg(v[0][0],*P); n+=1
+    if not n: break
+for q in b.FindFootprintByReference('J1').Pads():
+    if q.GetNumber() =='1': q.SetThermalSpokeAngleDegrees(45)
+pn.ZONE_FILLER(b).Fill(b.Zones()); pn.SaveBoard(p,b)
+tr=[t for t in b.GetTracks() if t.GetClass()=="PCB_TRACK"]; L=0; bad=[]
+for t in tr:
+    d=t.GetEnd()-t.GetStart(); L+=t.GetLength()/1e6
+    if min(abs(d.x),abs(d.y))>2000 and abs(abs(d.x)-abs(d.y))>2000: bad.append((t.GetNetname(),d.x/1e6,d.y/1e6))
+at=collections.defaultdict(list)
+for t in tr:
+    for a,c in ((t.GetStart(),t.GetEnd()),(t.GetEnd(),t.GetStart())): at[(a.x,a.y,t.GetLayer())].append((c.x-a.x,c.y-a.y))
+pads={(q.GetPosition().x,q.GetPosition().y) for q in list(b.GetPads())+[v for v in b.GetTracks() if v.GetClass()=='PCB_VIA']}
+sharp=0
+for (x,y,l),v in at.items():
+    if len(v)==2 and (x,y) not in pads and min(math.hypot(*q) for q in v)>1000:   # ignora residuo < 1 um
+        (a,c),(d,e)=v; k=(a*d+c*e)/math.hypot(a,c)/math.hypot(d,e)
+        if k>-.70: sharp+=1; bad.append(("canto",(x/1e6,y/1e6),round(k,2)))
+print(f"{len(tr)} trilhas, {L:.0f} mm, {sum(t.GetClass()=='PCB_VIA' for t in b.GetTracks())} vias; fora da regra: {len(bad)}; cantos >45: {sharp}",bad[:5])

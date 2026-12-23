@@ -1,0 +1,12 @@
+(footprint "Keycap_MX_XDA_2.00u"
+  (version 20241229) (generator "design_py") (layer "F.Cu")
+  (descr "Gabarito de keycap MX_XDA 2.00u (sem cobre): celula, saia e topo") (tags "keycap outline")
+  (property "Reference" "REF**" (at 0 -8.4 0) (layer "F.SilkS") (uuid "a5038493-f09f-59ed-a3c9-3d2e0800cd79") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "Keycap_MX_XDA_2.00u" (at 0 8.4 0) (layer "F.Fab") (uuid "69e197ea-aa93-52f4-8622-4226e79fa445") (effects (font (size 1 1) (thickness 0.15))))
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (fp_rect (start -19.05 -9.525) (end 19.05 9.525) (stroke (width 0.1) (type solid)) (fill no) (layer "Dwgs.User") (uuid "6b5580ca-a106-54ce-a1a2-45abf52dab03"))
+  (fp_rect (start -18.6 -9.075) (end 18.6 9.075) (stroke (width 0.15) (type solid)) (fill no) (layer "F.SilkS") (uuid "d637ab7a-0118-5ce5-b004-193bccfa7bf1"))
+  (fp_rect (start -16.65 -7.125) (end 16.65 7.125) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "540f7834-186e-558c-aafd-7c4b7476b256"))
+  (fp_line (start -1.5 0) (end 1.5 0) (stroke (width 0.1) (type solid)) (layer "Dwgs.User") (uuid "b0bcc8c3-6813-5669-889d-3b8594b0fb62"))
+  (fp_line (start 0 -1.5) (end 0 1.5) (stroke (width 0.1) (type solid)) (layer "Dwgs.User") (uuid "0a6d2563-9e85-5197-b8ac-afc5682a112e"))
+)

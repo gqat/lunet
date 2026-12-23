@@ -1,0 +1,103 @@
+"""Gera a biblioteca de footprints (switches, keycaps, MCU, RJ45 reversivel)."""
+import uuid
+from design import *
+P = HW/"lib"/f"{LIB}.pretty"; P.mkdir(parents=True, exist_ok=True)
+for old in P.glob("*.kicad_mod"): old.unlink()
+def uid(*k): return uuid.uuid5(uuid.NAMESPACE_URL, "/".join(map(str, k)))
+class FP:
+    def __init__(s, name, descr, tags, attr="through_hole"):
+        s.n=name; s.i=0; s.o=[]; s.h=(name,descr,tags,attr)
+    def u(s): s.i+=1; return f'(uuid "{uid(s.n,s.i)}")'
+    def line(s,x1,y1,x2,y2,l,w=.12): s.o.append(f'(fp_line (start {x1:g} {y1:g}) (end {x2:g} {y2:g}) (stroke (width {w}) (type solid)) (layer "{l}") {s.u()})')
+    def rect(s,x1,y1,x2,y2,l,w=.12): s.o.append(f'(fp_rect (start {x1:g} {y1:g}) (end {x2:g} {y2:g}) (stroke (width {w}) (type solid)) (fill no) (layer "{l}") {s.u()})')
+    def circle(s,x,y,r,l,w=.12): s.o.append(f'(fp_circle (center {x:g} {y:g}) (end {x+r:g} {y:g}) (stroke (width {w}) (type solid)) (fill no) (layer "{l}") {s.u()})')
+    def text(s,t,x,y,l,sz=1,ang=0):
+        m=' (justify mirror)' if l.startswith("B.") else ''
+        s.o.append(f'(fp_text user "{t}" (at {x:g} {y:g} {ang:g}) (layer "{l}") {s.u()} (effects (font (size {sz} {sz}) (thickness {sz*.15:g})){m}))')
+    def pad(s,num,kind,shape,x,y,sx,sy,layers,drill=None,extra=""):
+        d=f" (drill {drill})" if drill else ""
+        s.o.append(f'(pad "{num}" {kind} {shape} (at {x:g} {y:g}) (size {sx:g} {sy:g}){d} (layers {layers}){extra} {s.u()})')
+    def npth(s,x,y,d): s.pad("","np_thru_hole","circle",x,y,d,d,'"*.Cu" "*.Mask"',f"{d:g}")
+    def pth(s,n,x,y,d,h,shape="circle"): s.pad(n,"thru_hole",shape,x,y,d,d,'"*.Cu" "*.Mask"',f"{h:g}",' (remove_unused_layers no)')
+    def model(s,f,xyz=(0,0,0),r=(0,0,0)): s.o.append(f'(model "{f}" (offset (xyz {xyz[0]} {xyz[1]} {xyz[2]})) (scale (xyz 1 1 1)) (rotate (xyz {r[0]} {r[1]} {r[2]})))')
+    def save(s,ry=-8.4,vy=8.4):
+        n,d,t,a=s.h
+        def prop(k,v,y,l,hide=""): return f'(property "{k}" "{v}" (at 0 {y:g} 0) (layer "{l}"){hide} {s.u()} (effects (font (size 1 1) (thickness 0.15))))'
+        body="\n  ".join(s.o)
+        (P/f"{n}.kicad_mod").write_text(f'(footprint "{n}"\n  (version 20241229) (generator "design_py") (layer "F.Cu")\n  (descr "{d}") (tags "{t}")\n  {prop("Reference","REF**",ry,"F.SilkS" if a!="board_only" else "F.Fab")}\n  {prop("Value",n,vy,"F.Fab")}\n  (attr {a})\n  {body}\n)\n',encoding="utf8")
+
+M3="${KIPRJMOD}/lib/3dmodels/"
+def keycap(f,u,px=19.05,py=19.05):
+    f.rect(-px*u/2,-py/2,px*u/2,py/2,"Dwgs.User",.1)
+def mx(u):
+    s=f"{u:.2f}u"
+    f=FP(f"SW_MX_Hotswap_Reversible_{s}",f"Cherry MX {s}, soldavel (3/5 pinos) ou soquete Kailh CPG151101S11 em qualquer face, placa reversivel","keyboard switch MX hotswap reversible")
+    f.npth(0,0,3.9878); f.npth(-5.08,0,1.7018); f.npth(5.08,0,1.7018)
+    for sg in (1,-1):                       # sg=1: chave normal vista de cima gira 180
+        f.pth("1",-3.81,2.54*sg,2.2,1.5); f.pth("2",2.54,5.08*sg,2.2,1.5)
+        f.npth(3.81,2.54*sg,3); f.npth(-2.54,5.08*sg,3)
+        L="B" if sg==1 else "F"; ls=f'"{L}.Cu" "{L}.Mask" "{L}.Paste"'
+        f.pad("2","smd","roundrect",7.085,2.54*sg,2.55,2.5,ls,None," (roundrect_rratio 0.1)")
+        f.pad("1","smd","roundrect",-5.842,5.08*sg,2.55,2.5,ls,None," (roundrect_rratio 0.1)")
+        k=f"{L}.SilkS"                      # contorno do soquete
+        f.line(-4.2,6.85*sg,4.9,6.85*sg,k); f.line(4.9,6.85*sg,4.9,4.3*sg,k)
+        f.line(-4.2,6.85*sg,-4.2,6.55*sg,k)
+        f.rect(-4.6,1*sg,5.1,6.9*sg,f"{L}.Fab",.1)
+    f.rect(-7,-7,7,7,"F.Fab",.1)
+    for L in "FB": f.rect(-7,-7,7,7,f"{L}.CrtYd",.05)
+    keycap(f,u); f.text("%R".replace("%R","${REFERENCE}"),0,0,"F.Fab")
+    f.model(M3+"SW_Cherry_MX_PCB.stp"); f.save()
+def choc(u):
+    s=f"{u:.2f}u"
+    f=FP(f"SW_Choc_V1_Reversible_{s}",f"Kailh Choc V1 (PG1350) {s}, soldavel nas duas faces, passo 18x17 mm","keyboard switch choc PG1350 reversible")
+    f.npth(0,0,3.43); f.npth(-5.5,0,1.7); f.npth(5.5,0,1.7)
+    # 1 (0,±5.9) e 2 (±5,3.8): pinos padrao, espelhados em y
+    for sg in (1,-1):
+        f.pth("1",0,5.9*sg,2.2,1.27); f.pth("2",-5,3.8*sg,2.2,1.27)
+    f.rect(-7.5,-7.5,7.5,7.5,"F.Fab",.1)
+    for L in "FB": f.rect(-7.75,-7.75,7.75,7.75,f"{L}.CrtYd",.05)
+    keycap(f,u,18,17); f.text("${REFERENCE}",0,0,"F.Fab"); f.save()
+def cap(kind,u,px,py,top):
+    s=f"{u:.2f}u"
+    f=FP(f"Keycap_{kind}_{s}",f"Gabarito de keycap {kind} {s} (sem cobre): celula, saia e topo","keycap outline","board_only exclude_from_pos_files exclude_from_bom")
+    w=px*u
+    f.rect(-w/2,-py/2,w/2,py/2,"Dwgs.User",.1)
+    f.rect(-w/2+.45,-py/2+.45,w/2-.45,py/2-.45,"F.SilkS",.15)
+    f.rect(-w/2+top,-py/2+top,w/2-top,py/2-top,"F.Fab",.1)
+    f.line(-1.5,0,1.5,0,"Dwgs.User",.1); f.line(0,-1.5,0,1.5,"Dwgs.User",.1); f.save()
+for u in (1,1.25,1.5,2): mx(u); cap("MX_XDA",u,19.05,19.05,2.4)
+for u in (1,1.5): choc(u); cap("Choc_MBK",u,18,17,1.6)
+
+# RP2040-Zero em barra de pinos (USB para cima); so as laterais sao usadas
+f=FP("RP2040_Zero_THT","Waveshare RP2040-Zero em soquete/barra 2.54 mm, laterais apenas","RP2040 Zero")
+for i,n in enumerate(["5V","GND","3V3","29","28","27","26","15","14"]):
+    f.pth(n,-7.62,-10.16+2.54*i,1.7,1,"rect" if i==0 else "circle")
+    f.text(n,-5.4,-10.16+2.54*i,"F.SilkS",.8)
+for i in range(9):
+    f.pth(str(i),7.62,-10.16+2.54*i,1.7,1); f.text(str(i),5.6,-10.16+2.54*i,"F.SilkS",.8)
+f.rect(-9,-12.1,9,11.4,"F.Fab",.1); f.rect(-4.5,-13.2,4.5,-6,"F.Fab",.1)
+f.line(-9,-11.7,-9,11.5,"F.SilkS"); f.line(9,-11.2,9,11.5,"F.SilkS"); f.line(-9,11.5,9,11.5,"F.SilkS")
+f.text("USB",0,-9.6,"F.SilkS",1)
+
+for s in (-1,1): f.rect(6.6*s,-11.3,9.25*s,11.3,"F.CrtYd",.05)   # modulo fica elevado no soquete: DIP-16 cabe por baixo na outra face
+f.save(13,14.5)
+f=FP("D_DO-35_P7.62mm_Reversible","1N4148 DO-35 passo 7.62 mm, polaridade nas duas faces","diode reversible")
+f.pth("1",0,0,1.6,.8,"rect"); f.pth("2",7.62,0,1.6,.8)
+for L in "FB":
+    f.rect(1.7,-1,5.9,1,f"{L}.SilkS"); f.rect(1.9,-.9,2.5,.9,f"{L}.SilkS",.3); f.rect(-1,-1.15,8.6,1.15,f"{L}.CrtYd",.05)
+f.rect(1.8,-.95,5.8,.95,"F.Fab",.1)
+f.model("${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-35_SOD27_P7.62mm_Horizontal.step"); f.save(-2,2)
+
+# RJ45: 9 furos servem o conector na frente (pino n = furo n) e no verso (pino n = furo 10-n)
+f=FP("RJ45_8P8C_Reversible","RJ45 8P8C horizontal THT montavel nas duas faces; furos compartilhados; slots aceitam versao com ou sem blindagem","RJ45 8P8C reversible")
+for k in range(9): f.pth(str(k+1),1.27*k,-2.54*(k%2),1.5,.9,"rect" if k in (0,8) else "circle")
+for x in (-.635,10.795): f.pad("","np_thru_hole","oval",x,6.35,4.52,3.25,'"*.Cu" "*.Mask"',"oval 4.52 3.25")
+for x in (-2.69,12.85): f.pad("SH","thru_hole","oval",x,9.4,3.7,2.1,'"*.Cu" "*.Mask"',"oval 2.87 1.6",' (remove_unused_layers no)')
+for L,d in (("F",0),("B",1.27)):
+    a,b=-3.2+d,12.1+d
+    f.rect(a,-3.77,b,13.97,f"{L}.Fab",.1)
+    f.line(a,-3.9,b,-3.9,f"{L}.SilkS"); f.line(a,-3.9,a,4.3,f"{L}.SilkS"); f.line(b,-3.9,b,4.3,f"{L}.SilkS")
+    f.rect(-4.95 if L=="F" else -4.95,-4.27,15.1,14.47,f"{L}.CrtYd",.05)
+f.text("1",0,1.6,"F.SilkS",.8); f.text("1",10.16,1.6,"B.SilkS",.8)
+f.save(-5,16)
+print(len(list(P.glob("*.kicad_mod"))),"footprints em",P)

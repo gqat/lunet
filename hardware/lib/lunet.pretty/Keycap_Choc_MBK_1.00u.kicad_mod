@@ -1,0 +1,12 @@
+(footprint "Keycap_Choc_MBK_1.00u"
+  (version 20241229) (generator "design_py") (layer "F.Cu")
+  (descr "Gabarito de keycap Choc_MBK 1.00u (sem cobre): celula, saia e topo") (tags "keycap outline")
+  (property "Reference" "REF**" (at 0 -8.4 0) (layer "F.SilkS") (uuid "0846712c-d57f-5821-ad17-99c44a6cb7b8") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "Keycap_Choc_MBK_1.00u" (at 0 8.4 0) (layer "F.Fab") (uuid "46906e8b-ac1f-5d2c-9135-fb84ed4f6c57") (effects (font (size 1 1) (thickness 0.15))))
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (fp_rect (start -9 -8.5) (end 9 8.5) (stroke (width 0.1) (type solid)) (fill no) (layer "Dwgs.User") (uuid "b0f84534-b90c-5dac-8135-9a0aa72892b7"))
+  (fp_rect (start -8.55 -8.05) (end 8.55 8.05) (stroke (width 0.15) (type solid)) (fill no) (layer "F.SilkS") (uuid "399df6aa-c14a-575f-97f3-ed557509dbc9"))
+  (fp_rect (start -7.4 -6.9) (end 7.4 6.9) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "2977142b-02a5-58d1-9c7e-c2e47b89d40a"))
+  (fp_line (start -1.5 0) (end 1.5 0) (stroke (width 0.1) (type solid)) (layer "Dwgs.User") (uuid "347936f0-24c1-5fd9-8d98-48f01d154830"))
+  (fp_line (start 0 -1.5) (end 0 1.5) (stroke (width 0.1) (type solid)) (layer "Dwgs.User") (uuid "52fb6700-d812-56d6-912a-285e68e9ebcd"))
+)

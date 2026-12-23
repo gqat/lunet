@@ -1,0 +1,30 @@
+name: firmware
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  teste-matriz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -Wall -Werror -O2 -Ifirmware/test firmware/test/test_matrix.c firmware/qmk/lunet/matrix.c -o t && ./t
+  qmk:
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli
+    strategy:
+      matrix:
+        keymap: [default, via]
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: lunet}
+      - uses: actions/checkout@v4
+        with: {repository: qmk/qmk_firmware, path: qmk, submodules: recursive}
+      - run: |
+          git config --global --add safe.directory '*'
+          cp -r lunet/firmware/qmk/lunet qmk/keyboards/lunet
+          cd qmk && make lunet:${{ matrix.keymap }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "lunet-${{ matrix.keymap }}", path: qmk/*.uf2, if-no-files-found: error}

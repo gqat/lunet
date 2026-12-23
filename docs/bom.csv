@@ -1,0 +1,16 @@
+Item,Qtd,Onde,Obrigatorio,Preco_R$,Base
+PCB Lunet (lote de 5; usa 2),1 lote,,sim,156-249,estimado: US$ 10 placas + US$ 12 frete a 5.66 + impostos
+RP2040-Zero,1,U1 so esquerda,sim,34.44,Usinainfo (Pix)
+Switch MX 5 pinos,36,SW1-SW18 x2,sim,149.86,Amazon: kit 35 Gateron G Pro 3.0 (104.96) + kit 10 Outemu (44.90)
+Keycaps XDA PBT 1u,36,,sim,61.76,Mercado Livre: conjunto de ~61 pecas
+74HC138 DIP-16,1,U2 so direita,sim,3.60,Achei Componentes
+RJ45 8P8C 90 graus THT,2,J1,sim,10.00,Multcomercial (5.00 cada)
+1N4148 DO-35,36,D1-D18 x2,sim,5.00,estimado
+Resistor 10k 1/4 W,3,R1-R3 so esquerda,sim,1.00,estimado
+Capacitor 100 nF P2.5,1,C1 so direita,sim,1.00,estimado
+Barra soquete 1x9 2.54 mm,2,U1,sim,6.00,estimado
+Cabo de rede direto 0.5 a 1 m,1,,sim,12.00,estimado
+Parafusos M2 e pes de borracha,1 kit,,sim,12.00,estimado
+Fretes nacionais,1,,sim,40.00,estimado
+Soquete hotswap Kailh MX,36,,nao,35.00,estimado
+Case impresso em PLA (87 g),1,,nao,10.00,estimado: so filamento a R$ 110/kg
