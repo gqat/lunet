@@ -7,7 +7,52 @@
   "cols": 8
  },
  "menus": [
-  "qmk_rgblight"
+  "qmk_rgblight",
+  {
+   "label": "Display",
+   "content": [
+    {
+     "label": "Display",
+     "content": [
+      {
+       "label": "Screen",
+       "type": "dropdown",
+       "options": [
+        "Layer",
+        "Typing speed",
+        "Moon",
+        "Off"
+       ],
+       "content": [
+        "id_display_screen",
+        0,
+        1
+       ]
+      },
+      {
+       "label": "Brightness",
+       "type": "range",
+       "options": [
+        0,
+        255
+       ],
+       "content": [
+        "id_display_brightness",
+        0,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "customKeycodes": [
+  {
+   "name": "Display\nnext",
+   "title": "Next display screen",
+   "shortName": "Disp"
+  }
  ],
  "layouts": {
   "keymap": [

@@ -20,7 +20,7 @@
 |---|---|
 | **Teclas** | 44: 3×6 mais 3 de polegar por mão, e 2 teclas internas na esquerda |
 | **Encoder** | EC11 com botão na direita: volume e mudo de fábrica, configurável por camada |
-| **Display** | OLED de 0,49" (64×32) acima do encoder: camada, modificadores e Caps Lock. Opcional |
+| **Display** | OLED de 0,49" (64×32) acima do encoder: camada, função do encoder, modificadores e Caps Lock. Configurável e opcional |
 | **Switches** | MX, passo de 19,05 mm, hotswap |
 | **Controlador** | 1 RP2040-Zero, só na metade esquerda |
 | **Ligação** | cabo de rede direto de 8 fios (RJ45) |
@@ -118,6 +118,21 @@ Cada compilação do [GitHub Actions](https://github.com/gqat/lunet/actions/work
 | FUN | brilho da tela | mudo |
 
 Para mudar qualquer tecla ou o encoder sem recompilar, grave a variante `via`, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
+
+**Display**
+
+<p align="center"><img src="docs/img/display.png" alt="Telas do display: camada base, camada NAV, modificadores com Caps Lock e velocidade de digitação" width="100%"></p>
+
+A tela padrão mostra a camada ativa em letras grandes, o que o encoder faz nessa camada, os modificadores pressionados (**S**hift, **C**trl, **A**lt, **G**UI) e o Caps Lock.
+
+| Tela | Mostra |
+|---|---|
+| Camada (padrão) | camada, função do encoder, modificadores e Caps Lock |
+| Velocidade | palavras por minuto e camada |
+| Lua | lua e camada |
+| Desligada | nada |
+
+Para trocar de tela, segure **Win** (camada FUN) e aperte **G**. Na variante `via`, o menu *Display* do VIA também ajusta a tela e o brilho. A escolha fica salva no teclado. Para desenhar a sua própria tela, defina `oled_task_user()` no keymap.
 
 ```bash
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/

@@ -17,7 +17,8 @@
         "nkro": true,
         "rgblight": true,
         "encoder": true,
-        "oled": true
+        "oled": true,
+        "wpm": true
     },
     "bootmagic": {
         "matrix": [0, 0]

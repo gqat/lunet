@@ -20,7 +20,7 @@
 |---|---|
 | **Keys** | 44: 3×6 plus 3 thumb keys per half, and 2 inner keys on the left |
 | **Encoder** | Push-button EC11 on the right: volume and mute by default, configurable per layer |
-| **Display** | 0.49" OLED (64×32) above the encoder: layer, modifiers, and Caps Lock. Optional |
+| **Display** | 0.49" OLED (64×32) above the encoder: layer, encoder function, modifiers, and Caps Lock. Configurable and optional |
 | **Switches** | MX, 19.05 mm pitch, hotswap |
 | **Controller** | 1 RP2040-Zero, left half only |
 | **Interconnect** | 8-wire straight-through network cable (RJ45) |
@@ -118,6 +118,21 @@ Each [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.y
 | FUN | screen brightness | mute |
 
 To remap any key or the encoder without recompiling, flash the `via` variant, open [VIA](https://usevia.app), and load [`lunet-via.json`](firmware/lunet-via.json) in the *Design* tab.
+
+**Display**
+
+<p align="center"><img src="docs/img/display.png" alt="Display screens: base layer, NAV layer, modifiers with Caps Lock, and typing speed" width="100%"></p>
+
+The default screen shows the active layer in large letters, what the encoder does on that layer, the held modifiers (**S**hift, **C**trl, **A**lt, **G**UI), and Caps Lock.
+
+| Screen | Shows |
+|---|---|
+| Layer (default) | layer, encoder function, modifiers, and Caps Lock |
+| Typing speed | words per minute and layer |
+| Moon | moon and layer |
+| Off | nothing |
+
+To switch screens, hold **Win** (FUN layer) and press **G**. With the `via` variant, the *Display* menu in VIA also sets the screen and the brightness. The choice is saved on the keyboard. To draw your own screen, define `oled_task_user()` in the keymap.
 
 ```bash
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/

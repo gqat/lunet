@@ -11,6 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: gcc -Wall -Werror -O2 -Ifirmware/test firmware/test/test_matrix.c firmware/qmk/lunet/matrix.c firmware/qmk/lunet/oled_link.c -o t && ./t
+      - name: display screens
+        run: |
+          mkdir qmk-font && curl -sSfL https://raw.githubusercontent.com/qmk/qmk_firmware/master/drivers/oled/glcdfont.c -o qmk-font/glcdfont.c && touch qmk-font/progmem.h
+          gcc -Wall -Werror -O2 -DOLED_ENABLE -DVIA_ENABLE -DWPM_ENABLE -DENCODER_MAP_ENABLE -include firmware/test/display_stubs.h -include firmware/qmk/lunet/config.h -Ifirmware/test -Ifirmware/qmk/lunet -isystem qmk-font firmware/test/test_display.c firmware/qmk/lunet/lunet.c -o d && ./d
   qmk:
     runs-on: ubuntu-latest
     container: ghcr.io/qmk/qmk_cli

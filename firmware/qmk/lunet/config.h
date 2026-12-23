@@ -20,6 +20,14 @@
 #    define LUNET_OLED_ROTATION OLED_ROTATION_0
 #endif
 
+// Display settings of a keyboard that never saved its own (enum lunet_screens in lunet.h)
+#ifndef LUNET_DISPLAY_SCREEN
+#    define LUNET_DISPLAY_SCREEN SCREEN_LAYER
+#endif
+#ifndef LUNET_DISPLAY_BRIGHTNESS
+#    define LUNET_DISPLAY_BRIGHTNESS 255
+#endif
+
 // Double-tap RESET on the RP2040-Zero to enter the bootloader
 #define RP2040_BOOTLOADER_DOUBLE_TAP_RESET
 #define RP2040_BOOTLOADER_DOUBLE_TAP_RESET_TIMEOUT 500U

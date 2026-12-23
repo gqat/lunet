@@ -69,6 +69,8 @@ def moon2d(r):
 M["floor"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=.18
 M["glass"]=mat("glass",(.001,.001,.0015),.12,0,.5); M["glow"]=mat("glow",(1,1,1),.5); _g=M["glow"].node_tree.nodes["Principled BSDF"]; _g.inputs["Emission Color"].default_value=(.75,.86,1,1); _g.inputs["Emission Strength"].default_value=2.2
 M["black"]=mat("black",(.002,.002,.003),1); M["black"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=0
+M["gold"]=mat("gold",srgb("D9A441"),.3,1)
+UPC,UPL,USW,UCAP=36,60,76,97   # quanto cada camada sobe na vista explodida
 def skin(o,left):
     """aplica o render da placa (build/skin-*.png, sem fundo) na face de cima"""
     f=ROOT/f"build/skin-{'F' if left else 'B'}.png"
@@ -80,60 +82,78 @@ def skin(o,left):
             p.material_index=1
             for li in p.loop_indices:
                 c=me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv=((c.x-x0)/(x1-x0),(c.y-y0)/(y1-y0))
+def oledmesh(f):
+    """pixels acesos de uma tela desenhada pelo proprio firmware (firmware/test/test_display.c); area ativa de 11.2 x 5.6 mm"""
+    v=[int(c) for c in f.read_text().split()[1:]]; w,h=v[:2]; d=11.2/w; b=bmesh.new()
+    for i,on in enumerate(v[2:]):
+        if on:
+            x,y=(i%w-w/2)*d,(h/2-i//w)*d; b.faces.new([b.verts.new((x+a*d,y+c*d,0)) for a,c in ((.04,-.96),(.96,-.96),(.96,-.04),(.04,-.04))])
+    me=bpy.data.meshes.new("tela"); b.to_mesh(me); return me
+def parts(root,up):
+    """diodos e resistores da placa, exportados do KiCad por make_parts_glb.sh"""
+    n=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(ROOT/"build/parts_left.glb"))
+    e=bpy.data.objects.new("parts",None); C.objects.link(e); e.parent=root; e.scale=(1000,)*3; e.location=(-OX,OY,ZP+up)
+    for o in set(bpy.data.objects)-n-{e}:
+        if o.parent is None: o.parent=e
+def mcu(root,ex):
+    """RP2040-Zero com as barras de pinos; no explodido desce, sai para o lado e vira para mostrar os componentes"""
+    e=bpy.data.objects.new("mcu",None); C.objects.link(e); e.parent=root
+    q=min(1,max(0,(ex-.45)/.55)); q=q*q*(3-2*q)
+    e.location=(MCU[0]+40*q,-MCU[1]-52*q,ZP-3+ex*22); e.rotation_euler=(math.radians(-32)*q,math.pi*q,0)
+    def b(x,y,z,w,h,d,m,r=.1): o=rbox("m",w,h,d,r,M[m],e,2); o.location=(x,y,z); return o
+    b(0,0,0,18,23.5,1,"chip",.3); b(0,9.4,-2.1,8.9,7.3,3.2,"metal",1.2)            # placa e USB-C
+    b(0,-.6,-.95,7,7,.9,"dark"); b(-5,4.3,-.8,2,2,.6,"dark"); b(4.6,4.4,-.85,2.5,2,.7,"metal"); b(0,-6.3,-.95,2,2,.9,"accent")
+    for x in (-3.6,3.6): b(x,-9.3,-1.1,3,3.4,1.2,"metal"); b(x,-9.3,-1.9,1.4,1.4,.6,"dark")   # BOOT e RESET
+    for x in (-7.62,7.62):
+        b(x,0,1.75,2.5,22.8,2.5,"dark")
+        for i in range(9): y=(i-4)*2.54; b(x,y,-.55,1.7,1.7,.12,"gold",.03); b(x,y,1.6,.64,.64,6.4,"gold",.08)
+    b(-3.81,-10.16,1.75,5,2.5,2.5,"dark")
+    for x in (-5.08,-2.54): b(x,-10.16,1.6,.64,.64,6.4,"gold",.08)
 def half(left,ex=0,press=None,turn=0):
     """ex: 0 montado, 1 explodido"""
     side="left" if left else "right"; sg=1 if left else -1
     root=bpy.data.objects.new("half",None); C.objects.link(root); X=lambda x:sg*x
     stl(f"lunet_base_{side}.stl",M["case"],root)
-    pl=stl(f"lunet_plate_{side}.stl",M["plate"],root); pl.location.z=PLATE+ex*42
+    pl=stl(f"lunet_plate_{side}.stl",M["plate"],root); pl.location.z=PLATE+ex*UPL
     import json
     pts=json.load(open(ROOT/"build/outline.json")); b=bmesh.new()
     f=b.faces.new([b.verts.new((X(x),-y,0)) for x,y in pts]); r=bmesh.ops.extrude_face_region(b,geom=[f])
     bmesh.ops.translate(b,vec=(0,0,1.6),verts=[v for v in r["geom"] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(b,faces=b.faces)
-    me=bpy.data.meshes.new("pcb"); b.to_mesh(me); pc=obj("pcb",me,M["pcb"],root); skin(pc,left); pc.location.z=ZP+ex*21
-    up=ex*21
+    me=bpy.data.meshes.new("pcb"); b.to_mesh(me); pc=obj("pcb",me,M["pcb"],root); skin(pc,left); up=ex*UPC; pc.location.z=ZP+up
     for i,(ref,rr,c,x,y,a) in enumerate(KEYS+(EXTRA if left else [])):
         down=3.4*(press.get(ref,0) if press else 0)
         k=bpy.data.objects.new("cap",CAP); C.objects.link(k); k.parent=root
         k.data=CAP if CAP.materials else CAP
         ang=math.radians(a if left else -a) if c!=7 else 0
-        k.location=(X(x),-y,ZP+1.6+8.4-down+ex*78); k.rotation_euler.z=ang
+        k.location=(X(x),-y,ZP+1.6+8.4-down+ex*UCAP); k.rotation_euler.z=ang
         if not k.data.materials: k.data.materials.append(M["cap"])
         k.material_slots[0].link='OBJECT'; k.material_slots[0].material=M["accent"] if i==20 else M["thumb"] if c in (6,7) else M["cap"]
         for nm,me in SW.items():
             w=bpy.data.objects.new("sw_"+nm,me); C.objects.link(w); w.parent=root; w.rotation_euler.z=ang
-            w.location=(X(x),-y,ZP+1.6+ex*58-(down if nm=="haste" else 0))
+            w.location=(X(x),-y,ZP+1.6+ex*USW-(down if nm=="haste" else 0))
     j=part("rj",M["dark"],root); j.rotation_euler.z=0 if left else math.pi; j.location=(X(RJ[0]+5.3),-(RJ[1]-4.445 if left else RJ[1]-5.715),ZP+1.6+6.6+up)
     if not left:
         e=rbox("enc",11.7,12.6,6.5,.4,M["metal"],root,3); e.location=(X(ENC[0]),-ENC[1],ZP+1.6+3.2+up)
         sh=cyl("shaft",3,12,M["metal"],root,.3); sh.location=(X(ENC[0]),-ENC[1],ZP+1.6+11+up)
-        kn=part("knob",M["accent"],root); kn.location=(X(ENC[0]),-ENC[1],ZP+1.6+8.6+ex*78); kn.rotation_euler.z=-turn
+        kn=part("knob",M["accent"],root); kn.location=(X(ENC[0]),-ENC[1],ZP+1.6+8.6+ex*UCAP); kn.rotation_euler.z=-turn
         # display OLED: modulo, vidro e o que o firmware mostra
         ox,oy,oz=X(OLED[0]),-(OLED[1]-1.5+OLED_BOX[1]/2),ZP+1.6+OLED_UP+up
         so=rbox("soq",10.2,2.5,OLED_UP,.1,M["dark"],root,1); so.location=(ox,-OLED[1],oz-OLED_UP/2)
         o=rbox("oled",*OLED_BOX,1.2,.15,M["pcb"],root,2); o.location=(ox,oy,oz+.6)
         o=rbox("vidro",14.4,11.5,1.4,.2,M["glass"],root,3); o.location=(ox,oy-.6,oz+1.9)
-        bb=bmesh.new(); bb.faces.new([bb.verts.new((px*math.cos(.5)-py*math.sin(.5),px*math.sin(.5)+py*math.cos(.5),0)) for px,py in moon2d(1.9)]); me=bpy.data.meshes.new("om"); bb.to_mesh(me)
-        for p in me.polygons:
-            if p.normal.z<0: p.flip()
-        o=obj("om",me,M["glow"],root); o.location=(ox-3.2,oy-.4,oz+2.63)
-        tc=bpy.data.curves.new("ot",'FONT'); tc.body="BASE"; tc.size=2.5; tc.materials.append(M["glow"]); tc.align_y='CENTER'
-        if FONT: tc.font=FONT
-        o=bpy.data.objects.new("ot",tc); C.objects.link(o); o.parent=root; o.location=(ox-.6,oy-.4,oz+2.63)
+        o=obj("tela",oledmesh(ROOT/"build/oled/layer-base.pbm"),M["glow"],root); o.location=(ox,oy-.4,oz+2.63)
         mk=rbox("mark",1.1,4.2,.3,.12,M["black"],kn,2); mk.location=(0,4.4,11.2)
-    elif ex>.02 or True:
-        mc=rbox("mcu",18,23.5,1.0,.3,M["chip"],root,2); mc.location=(X(MCU[0]),-MCU[1],ZP-3+up*.5-ex*0)
-        u=rbox("usb",8.9,7.3,3.2,1.2,M["metal"],root,4); u.location=(X(MCU[0]),-(MCU[1]-9.4),ZP-5.1+up*.5)
+    else: mcu(root,ex); parts(root,up)
     # marca na placa superior
     P=moon2d(1.55); bb=bmesh.new(); th=math.radians(28)
     bx,by=BADGE; ox=X(bx)-(0 if left else 20)
     fc=bb.faces.new([bb.verts.new((ox+px*math.cos(th)+py*math.sin(th)*1,-by+px*math.sin(th)*1-py*math.cos(th),0)) for px,py in P]); fc.normal_update()
     if fc.normal.z<0: fc.normal_flip()
-    me=bpy.data.meshes.new("moon"); bb.to_mesh(me); mo=obj("moon",me,M["ink"],root); mo.location.z=PLATE+1.5+.03+ex*42
+    me=bpy.data.meshes.new("moon"); bb.to_mesh(me); mo=obj("moon",me,M["ink"],root); mo.location.z=PLATE+1.5+.03+ex*UPL
     for t,dx,dy,sz in ((f"LUNET R{REV}",2.6,.25,1.7),("MADE BY GABRIEL PEREIRA",2.6,-1.3,1.15)):
         tc=bpy.data.curves.new("t",'FONT'); tc.body=t; tc.size=sz; tc.materials.append(M["ink"]); tc.space_character=1.12
         if FONT: tc.font=FONT
-        to=bpy.data.objects.new("t",tc); C.objects.link(to); to.parent=root; to.location=(X(bx)+dx if left else X(bx)+dx-20,-by+dy,PLATE+1.5+.04+ex*42)
+        to=bpy.data.objects.new("t",tc); C.objects.link(to); to.parent=root; to.location=(X(bx)+dx if left else X(bx)+dx-20,-by+dy,PLATE+1.5+.04+ex*UPL)
     return root
 def stage(cam,tgt,lens=60,fs=0):
     w=bpy.data.worlds.new("w"); S.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(*srgb("2A2F3C"),1); w.node_tree.nodes["Background"].inputs[1].default_value=.6
@@ -173,7 +193,7 @@ elif SCENE=="switch":
     o=half(True,ex=1); o.matrix_world=Matrix.Rotation(math.radians(16),4,'Z')@Matrix.Translation((-48.5,40,0)); q=o.matrix_world@Vector((57,-50,74)); stage((q.x-40,q.y-190,q.z+75),(q.x,q.y+4,q.z+4),62)
 elif SCENE=="explode":
     t=FR; e=.5-.5*math.cos(2*math.pi*t); e=e*e*(3-2*e)
-    o=half(True,ex=e); o.matrix_world=Matrix.Rotation(math.radians(18+10*math.sin(2*math.pi*t)),4,'Z')@Matrix.Translation((-48.5,40,0)); stage((-5,-400,235),(-5,0,50),64)
+    o=half(True,ex=e); o.matrix_world=Matrix.Rotation(math.radians(18+10*math.sin(2*math.pi*t)),4,'Z')@Matrix.Translation((-48.5,40,0)); stage((8,-500,306),(8,0,56),64)
 elif SCENE=="use":
     t=FR; seq=["SW12","SW10","SW5","SW17","SW20"]; pr={}
     for i,k in enumerate(seq):
