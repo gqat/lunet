@@ -9,7 +9,7 @@ EC11 encoder with button (15 mm shaft) + knob,1,ENC1 right only,yes,20.00,estima
 74HC138D SOIC-16,1,U2 right only,yes,4.00,estimate
 RJ45 8P8C right-angle THT,2,J1,yes,10.00,Multcomercial (5.00 each)
 1N4148 DO-35,42,D1-D21 x2,yes,5.00,estimate
-1N4148W SOD-123,6,D22-D24 x2,yes,2.00,estimate
+1N4148W SOD-123,5,D22-D23 x2 + D24 right only,yes,2.00,estimate
 10k 0805 resistor,6,R1-R3 x2,yes,1.00,estimate
 200 mA 0805 resettable fuse (PTC),2,F1 x2,yes,3.00,estimate
 SRV05-4 SOT-23-6 ESD protection,4,D25-D26 x2 (recommended),no,8.00,estimate

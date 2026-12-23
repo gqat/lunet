@@ -7,7 +7,8 @@ Both halves use the **same PCB**. On the left half, the top face is `F` (jumpers
 | Part | Left | Right |
 |---|:---:|:---:|
 | D1 to D21, SW1 to SW21, J1 | yes | yes |
-| D22 to D24, R1 to R3 (10k) | yes | yes |
+| D22, D23, R1 to R3 (10k) | yes | yes |
+| D24 (encoder button) | **no** | yes |
 | F1 (200 mA resettable fuse), D25 and D26 (SRV05-4) | yes | yes |
 | SW22 and SW23 (two inner keys) | yes | **no** |
 | U1 (RP2040-Zero) | yes | **no** |
@@ -31,19 +32,23 @@ F1 is required: the cable is powered through it. D25 and D26 protect the cable l
 
 ## Step by step
 
-1. **SMD.** On both halves: D22 to D24 (`F` side); R1 to R3, F1, D25, and D26 (`B` side). On the right only: U2, C1, and C2 (`B` side). Every part has its name on the PCB. Pin 1 of U2 is marked.
+1. **SMD.** On both halves: D22 and D23 (`F` side); R1 to R3, F1, D25, and D26 (`B` side). On the right only: D24 (`F` side); U2, C1, and C2 (`B` side). Every part has its name on the PCB. Pin 1 of U2 is marked.
 2. **Right half:** bridge JP1, JP2, and JP3 with a solder blob.
 3. **Hotswap sockets** on the bottom face, inside the white silkscreen outline. SW22 and SW23 require sockets; on all other keys they are optional and the switch can be soldered directly.
 4. **Diodes D1 to D21** on the top face. The cathode band faces the white bar, toward the **square** pad.
 5. **Solder J1 (RJ45)** on the top face on both halves, with the opening facing outward, and run the [multimeter test](#multimeter-test). Do it now: later the controller hides the pads.
-6. **Left half, RP2040-Zero:** mounts **underneath** the PCB, below SW22 and SW23, with the USB port on the top edge.
+6. **Left half, RP2040-Zero:** mounts **underneath** the PCB, below SW22 and SW23, with the USB port toward the top edge and the **component side (USB connector, BOOT and RESET buttons) facing away from the PCB**, toward the case floor. The flat side of the module faces the PCB. Looking at the underside of the board with the top edge away from you, the module's 5V pin is at the top left and GP0 at the top right.
    1. Solder and test the SW22 and SW23 hotswap sockets first: once installed, the controller covers both.
-   2. Solder two 1x9 pin headers (sides) and one 1x2 header (GP9 and GP10, on the edge opposite the USB port) to the module, then solder them all to the PCB; the plastic body of the header acts as the spacer. **Never seat the module flush against the PCB:** there is about 0.7 mm of clearance to the sockets.
-   3. Trim flush any pins protruding through the top face where the switches sit.
+   2. Solder two 1x9 pin headers (sides) and one 1x2 header (GP9 and GP10, on the edge opposite the USB port) to the module. **The short side of each pin (3 mm) goes into the module.** The long side goes through the PCB and is trimmed. The other way round, the pins stick out below the module beyond the 7.6 mm of room in the case. The plastic body of the header sits between module and PCB and acts as the spacer. **Never seat the module flush against the PCB:** there is about 0.7 mm of clearance to the sockets.
+   3. **Check before soldering to the PCB:** the module's 5V pin is over the **square** pad, and you can see the BOOT and RESET buttons.
+   4. Solder, then trim flush the pins protruding through the top face, where the switches sit.
 7. **Right half, encoder:** put a piece of insulating tape (Kapton) under its body, then solder it on the top face, including both side tabs.
    **Display:** solder an 8.5 mm 1x4 female socket to the PCB, with GND on the square pad, and a 1x4 pin header to the module. Plug the module in after the switch plate is on. The height is deliberate: flush with the PCB, the knob would hide the screen. The keyboard works without it.
-8. **Switches, before the case:** put the switch plate over the PCB and press the switches in, holding each hotswap socket from below with a finger. Pressing without support can tear the socket off.
-9. **Case:** lower the set into the bottom case. Fasten three M2 x 8 screws through the plate holes near the middle and index columns. In the other four holes (two by the pinky, one between the first two thumb keys, one beside the RJ45), insert a `lunet_clamp` with the flange up and an M2 x 12 screw: it keeps the plate from lifting.
+8. **Switches and three screws, before the case.** Three M2 x 8 screws go through the plate holes near the middle and index columns, and their heads rest on the PCB, under the plate. With the neighboring switches in place, a 3.8 to 4 mm head no longer passes: two switch bodies (15.6 mm) leave only 3.45 mm between them. So follow this order:
+   1. Put the switch plate over the PCB and press in SW1, SW6, SW13, and SW18, at the corners. This holds the plate in position.
+   2. Drop the three M2 x 8 screws into their holes.
+   3. Press in the remaining switches. Hold each hotswap socket from below with a finger: pressing without support can tear the socket off. Do not rest the board on the screw tips.
+9. **Case:** lower the set into the bottom case, guiding the three screw tips into the standoffs. Tighten the M2 x 8 screws with a screwdriver whose tip and shaft are at most 3 mm wide (a PH0, for example). In the other four holes (two by the pinky, one between the first two thumb keys, one beside the RJ45), insert a `lunet_clamp` with the flange up and an M2 x 12 screw: it keeps the plate from lifting.
 10. **Keycaps and knob.** On the left half, SW1 to SW21 sit rotated 180° relative to the right half. This is normal.
 
 ## 3D-printed case
@@ -51,7 +56,7 @@ F1 is required: the cable is powered through it. D25 and D26 protect the cable l
 | File | Description | Quantity |
 |---|---|:---:|
 | `lunet_base_left.stl`, `lunet_base_right.stl` | bottom case with seven M2 standoffs | 1 each |
-| `lunet_plate_left.stl`, `lunet_plate_right.stl` | switch plate, 1.5 mm | 1 each |
+| `lunet_plate_left.stl`, `lunet_plate_right.stl` | switch plate, 1.5 mm; the right one has the display frame | 1 each |
 | `lunet_clamp.stl` | bushing that holds the switch plate down; print with the flange on the bed | 8 |
 | `lunet_test_usb.stl` | USB corner of the left case, to test the cable first | 1 |
 | `lunet_wedge10_left.stl`, `lunet_wedge10_right.stl` | 10° tenting wedge, optional | 1 each |

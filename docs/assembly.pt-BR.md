@@ -7,7 +7,8 @@ As duas metades usam a **mesma placa**. Na esquerda, a face de cima é a `F` (ju
 | Peça | Esquerda | Direita |
 |---|:---:|:---:|
 | D1 a D21, SW1 a SW21, J1 | sim | sim |
-| D22 a D24, R1 a R3 (10k) | sim | sim |
+| D22, D23, R1 a R3 (10k) | sim | sim |
+| D24 (botão do encoder) | **não** | sim |
 | F1 (fusível rearmável de 200 mA), D25 e D26 (SRV05-4) | sim | sim |
 | SW22 e SW23 (duas teclas internas) | sim | **não** |
 | U1 (RP2040-Zero) | sim | **não** |
@@ -31,19 +32,23 @@ O F1 é obrigatório: a alimentação do cabo passa por ele. D25 e D26 protegem 
 
 ## Passo a passo
 
-1. **SMD.** Nas duas metades: D22 a D24 (face `F`); R1 a R3, F1, D25 e D26 (face `B`). Só na direita: U2, C1 e C2 (face `B`). Toda peça tem o nome na placa. O U2 tem o pino 1 marcado.
+1. **SMD.** Nas duas metades: D22 e D23 (face `F`); R1 a R3, F1, D25 e D26 (face `B`). Só na direita: D24 (face `F`); U2, C1 e C2 (face `B`). Toda peça tem o nome na placa. O U2 tem o pino 1 marcado.
 2. **Direita:** feche JP1, JP2 e JP3 com uma gota de solda.
 3. **Soquetes hotswap** na face de baixo, dentro do contorno branco. SW22 e SW23 só aceitam soquete; nas outras teclas ele é opcional e o switch pode ser soldado direto.
 4. **Diodos D1 a D21** em cima. A faixa preta do diodo (catodo) fica junto à barra branca, no pad **quadrado**.
 5. **Solde o J1 (RJ45)** em cima, nas duas metades, com a abertura para fora, e faça o [teste com multímetro](#teste-com-multímetro). Faça agora: depois o controlador esconde os contatos.
-6. **Esquerda, RP2040-Zero:** fica **embaixo** da placa, sob SW22 e SW23, com o USB na borda de cima.
+6. **Esquerda, RP2040-Zero:** fica **embaixo** da placa, sob SW22 e SW23, com o USB virado para a borda de cima e a **face dos componentes (conector USB, botões BOOT e RESET) virada para fora da placa**, para o fundo do case. O lado liso do módulo fica voltado para a placa. Olhando a placa por baixo, com a borda de cima longe de você, o pino 5V do módulo fica em cima à esquerda e o GP0 em cima à direita.
    1. Solde e teste antes os soquetes de SW22 e SW23: depois o módulo cobre os dois.
-   2. Solde no módulo duas barras de pinos 1x9 (laterais) e uma 1x2 (GP9 e GP10, na borda oposta ao USB), e depois tudo na placa; o plástico da barra serve de espaçador. **Nunca monte o módulo rente à placa:** com o espaçador, sobra cerca de 0,7 mm entre ele e os soquetes.
-   3. Corte rente os pinos que passarem para a face de cima, onde ficam as teclas.
+   2. Solde no módulo duas barras de pinos 1x9 (laterais) e uma 1x2 (GP9 e GP10, na borda oposta ao USB). **O lado curto do pino (3 mm) vai no módulo.** O lado longo atravessa a placa e é aparado. Ao contrário, os pinos sobram abaixo do módulo e passam dos 7,6 mm livres do case. O plástico da barra fica entre o módulo e a placa e serve de espaçador. **Nunca monte o módulo rente à placa:** com o espaçador, sobra cerca de 0,7 mm entre ele e os soquetes.
+   3. **Confira antes de soldar na placa:** o pino 5V do módulo está sobre o pad **quadrado**, e você enxerga os botões BOOT e RESET.
+   4. Solde e corte rente os pinos que passarem para a face de cima, onde ficam as teclas.
 7. **Direita, encoder:** ponha um pedaço de fita isolante (Kapton) sob o corpo e solde em cima, incluindo as duas abas laterais.
    **Display:** solde na placa um soquete fêmea 1x4 de 8,5 mm, com o GND no pad quadrado, e no módulo uma barra de pinos 1x4. Encaixe o módulo depois da placa superior. A altura é proposital: rente à placa, o knob taparia a tela. O teclado funciona sem ele.
-8. **Switches, antes do case:** ponha a placa superior sobre o PCB e encaixe os switches, segurando cada soquete por baixo com o dedo. Apertar sem apoio pode arrancar o soquete.
-9. **Case:** desça o conjunto na base. Prenda três parafusos M2 x 8 pelos furos da placa superior perto das colunas do médio e do indicador. Nos outros quatro furos (dois no mindinho, um entre as duas primeiras teclas do polegar e um ao lado do RJ45), ponha uma `lunet_clamp` com a aba para cima e um parafuso M2 x 12: ela impede a placa superior de subir.
+8. **Switches e três parafusos, antes do case.** Três parafusos M2 x 8 passam pelos furos da placa superior perto das colunas do médio e do indicador, e as cabeças apoiam na PCB, por baixo da placa superior. Com os switches vizinhos no lugar, uma cabeça de 3,8 a 4 mm não passa mais: dois corpos de switch (15,6 mm) deixam só 3,45 mm entre si. Siga esta ordem:
+   1. Ponha a placa superior sobre a PCB e encaixe SW1, SW6, SW13 e SW18, nos cantos. Isso segura a placa na posição.
+   2. Coloque os três parafusos M2 x 8 nos furos deles.
+   3. Encaixe os outros switches. Segure cada soquete por baixo com o dedo: apertar sem apoio pode arrancar o soquete. Não apoie o conjunto nas pontas dos parafusos.
+9. **Case:** desça o conjunto na base, guiando as três pontas para dentro dos postes. Aperte os M2 x 8 com uma chave de ponta e haste de até 3 mm de largura (uma PH0, por exemplo). Nos outros quatro furos (dois no mindinho, um entre as duas primeiras teclas do polegar e um ao lado do RJ45), ponha uma `lunet_clamp` com a aba para cima e um parafuso M2 x 12: ela impede a placa superior de subir.
 10. **Keycaps e knob.** Na esquerda, SW1 a SW21 entram girados 180° em relação à direita. Isso é normal.
 
 ## Case impresso em 3D

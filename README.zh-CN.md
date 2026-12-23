@@ -1,6 +1,8 @@
 <p align="center"><img src="docs/img/capa.png" alt="Lunet，带旋钮编码器的 44 键分体机械键盘" width="100%"></p>
 
-<p align="center">带旋钮编码器的 44 键分体机械键盘。单主控、一根网线互联，左右手共用同一块 PCB。</p>
+<p align="center"><b>44 键、带旋钮和显示屏的分体键盘，只用一块主控和一根网线。</b></p>
+
+<p align="center">自检功能会指出需要检查的元件。线缆信号由自恢复保险丝和 ESD 器件保护。另有巴西 ABNT2 版本。</p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <b>简体中文</b></p>
 
@@ -45,68 +47,50 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 | 带按压功能的旋钮编码器 | [Sofle](https://github.com/josefadamcik/SofleKeyboard) |
 | 组装前可打印试手的 1:1 纸模 | [Kyria](https://github.com/splitkb/kyria) |
 
-| | Corne v4.1 | Cheapino v2 | **Lunet** |
+| | Corne v4.1（Cherry） | Cheapino v2 | **Lunet** |
 |---|---|---|---|
-| 按键数 | 42 至 46 | 36 | **44 + 旋钮编码器** |
+| 按键数 | 42，最多 46 | 36 | **44** |
+| 旋钮编码器 | 可选，最多 4 个 | 1 个 | **1 个** |
+| 显示屏 | 左右各可选装 OLED | 板上没有 | **右手可选装 0.49 英寸 OLED** |
 | 列错位，从小指列至内侧列（mm） | 7.2 / 2.4 / 0 / 2.4 / 4.8 | 16.4 / 6.4 / 0 / 6.4 / 8.9 | **15 / 6 / 0 / 6 / 9** |
-| 主控 | 2 块，直接焊接在板上 | 1 块 | **1 块** |
+| 主控 | 2 颗 RP2040，在板上 | 1 块 RP2040-Zero | **1 块 RP2040-Zero** |
 | 互联接口 | TRRS | RJ45 | **RJ45** |
 | PCB | 左右分板 | 正反通用 | **正反通用** |
 | 右手扫描方案 | 独立主控 | 双工矩阵 | **74HC138 译码器，每个按键一颗二极管** |
+| 焊接 | 按工厂贴装设计（仓库提供 JLCPCB 文件）；手工只需焊可选的旋钮和显示屏 | 手工：二极管（贴片或直插）、主控模块、旋钮、RJ45、跳线，以及轴体或轴座 | **手工，含贴片：二极管、电阻、保险丝、ESD、译码器、主控模块、旋钮、RJ45、跳线，以及轴座或轴体** |
+| 线缆信号保护 | 无（ESD 器件在 USB 上） | 板上没有 | **自恢复保险丝与 ESD 阵列** |
+| 查找装配故障 | 组装指南未涉及 | 在 Vial 中逐键测试 | **自检指出需要检查的元件** |
+| 免编译改键 | VIA 与 Vial | Vial | **VIA（不支持 Vial）** |
+
+其他项目的数据来自 Corne 的[仓库](https://github.com/foostan/crkbd)、[v4 组装指南](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md)和[固件页面](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md)，以及 Cheapino 的[仓库](https://github.com/tompi/cheapino)和 [v2 组装指南](https://tompi.github.io/cheapino/doc/buildguide_v2.html)（2026 年 12 月查阅）。显示屏、保护器件和列错位读自各项目的 KiCad PCB 文件。
+
+以下情况请选别的键盘：不想焊贴片元件；想要经过实际使用验证的设计（Lunet 还没有原型）；想要矮轴（Corne 有 [Choc 版本](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)）；或需要无线（Lunet 仅支持有线）。
 
 **为什么使用 74HC138？** 一根网线有 8 根芯线，而右手侧需要 7 列按键、3 行以及旋钮编码器。Lunet 用 3 根线选择列、3 根线回传行信号、2 根线给译码器供电；旋钮编码器直接占用第 8 列，无需额外芯线。显示屏在两次扫描之间借用其中两根选择线作为 SDA 与 SCL：扫描顺序每次只改变一根线，不会形成 I2C 命令。
 
 <p align="center"><img src="docs/img/render-explode.gif" alt="爆炸图：键帽、轴体、定位板、PCB 与底壳" width="80%"></p>
 
-## PCB
-
-| 左手顶面 | 右手顶面 |
-|---|---|
-| ![PCB，F 面](docs/img/pcb-left.png) | ![PCB，B 面](docs/img/pcb-right.png) |
-
-- [Gerber 文件](hardware/fabrication/lunet-gerbers.zip)：2 层板，1.6 mm 板厚，哑光黑阻焊
-- [原理图 PDF](docs/schematic.pdf)
-- [1:1 打印纸模](docs/layout-1-1.pdf)
-- [外壳文件（STL）](case/stl)
-
-## 组装
-
-1. 按 100% 比例打印 1:1 纸模并试放手位。
-2. 下单打板，并按[物料清单（BOM）](docs/bom.csv)备齐元器件。
-3. 按照[组装指南](docs/assembly.zh-CN.md)逐步操作。顺序很关键：RP2040-Zero 位于内侧两颗按键正下方。
-4. 烧录固件，并用一根**直通**网线连接左右两半。
-
-> [!CAUTION]
-> Lunet 上的 RJ45 接口**不是以太网接口**。切勿将其插入路由器、交换机或墙面网口。
-
-<details>
-<summary><b>预估成本</b></summary>
-
-单把键盘成本，按 2026 年 12 月巴西本地零售价计算（汇率 1 美元 = R$ 5.66）：
-
-| 项目 | R$ |
-|---|---:|
-| 轴体，2 套 | 149.86 |
-| XDA 高度 PBT 键帽 | 61.76 |
-| 热插拔轴座 | 41.00 |
-| RP2040-Zero | 34.44 |
-| 旋钮编码器及旋钮帽 | 20.00 |
-| 0.49 英寸 OLED 显示屏 | 30.00 |
-| 接插件、半导体器件、保护器件、网线及螺丝 | 66.00 |
-| 外壳耗材（约 122 g） | 13.00 |
-| 巴西境内运费 | 40.00 |
-| 5 片 PCB，含运费与税费 | 177 至 283 |
-| **合计** | **633 至 739** |
-
-一批 5 片 PCB 足够组装两把键盘。[物料清单（BOM）](docs/bom.csv)中区分了实查价格与估算项。
-
-</details>
-
 ## 固件
 
 ![键位图](docs/img/keymap.svg)
 
-外侧列左手为 Tab、Ctrl、Shift，右手为 `[`、`'`、Shift。
+外侧列左手为 Tab、Ctrl、Shift，右手为 `[`、`'`、Shift。电脑设为 ABNT2 时，`[`、`'`、`;` 变为 `´`、`~`、`ç`，重音符号全部在基础层。
+
+**主键行修饰键（home row mods）。** 轻按 `A S D F` 或 `J K L ;` 输入字母，按住则是修饰键：
+
+| 按键 | `A` / `;` | `S` / `L` | `D` / `K` | `F` / `J` |
+|---|---|---|---|---|
+| 按住 | Win | Alt | Ctrl | Shift |
+
+按住 200 ms，或按住后敲另一只手上的键。要配合同一只手上的键，请先等满 200 ms。快速打字过程中，Win、Alt、Ctrl 会按字母输出：按住前稍停一下（120 ms）。Shift 不需要停顿。
+
+**层。** 按住拇指键：
+
+| 按住 | 层 | 内容 |
+|---|---|---|
+| Space | NAV | 方向键、Home/End、翻页、媒体、鼠标、复制与粘贴 |
+| Enter | NUM | 右手数字，左手符号 |
+| Win | FUN | F1 至 F12、显示屏、自检、刷机模式和模块上的 LED |
 
 每次 [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml) 构建都会发布 `.uf2` 固件文件。烧录时按住 **BOOT** 键的同时插入 USB，再将文件复制到 `RPI-RP2` 磁盘即可。
 
@@ -158,6 +142,51 @@ cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
 qmk compile -kb lunet -km default
 ```
 
+## PCB
+
+| 左手顶面 | 右手顶面 |
+|---|---|
+| ![PCB，F 面](docs/img/pcb-left.png) | ![PCB，B 面](docs/img/pcb-right.png) |
+
+- [Gerber 文件](hardware/fabrication/lunet-gerbers.zip)：2 层板，1.6 mm 板厚，哑光黑阻焊
+- [原理图 PDF](docs/schematic.pdf)
+- [1:1 打印纸模](docs/layout-1-1.pdf)
+- [外壳文件（STL）](case/stl)
+
+## 组装
+
+1. 按 100% 比例打印 1:1 纸模并试放手位。
+2. 下单打板，并按[物料清单（BOM）](docs/bom.csv)备齐元器件。
+3. 按照[组装指南](docs/assembly.zh-CN.md)逐步操作。顺序很关键：RP2040-Zero 位于内侧两颗按键正下方。
+4. 烧录固件，并用一根**直通**网线连接左右两半。
+
+> [!CAUTION]
+> Lunet 上的 RJ45 接口**不是以太网接口**。切勿将其插入路由器、交换机或墙面网口。
+
+<details>
+<summary><b>预估成本</b></summary>
+
+按 2026 年 12 月巴西本地零售价计算，汇率 1 美元 = R$ 5.66。单把键盘：
+
+| 项目 | R$ | US$ |
+|---|---:|---:|
+| 轴体，2 套 | 149.86 | 26.48 |
+| XDA 高度 PBT 键帽 | 61.76 | 10.91 |
+| 热插拔轴座 | 41.00 | 7.24 |
+| RP2040-Zero | 34.44 | 6.08 |
+| 旋钮编码器及旋钮帽 | 20.00 | 3.53 |
+| 0.49 英寸 OLED 显示屏 | 30.00 | 5.30 |
+| 接插件、半导体器件、保护器件、网线及螺丝 | 66.00 | 11.66 |
+| 外壳耗材（约 122 g） | 13.00 | 2.30 |
+| 巴西境内运费 | 40.00 | 7.07 |
+| 5 片 PCB，含运费与税费 | 177 至 283 | 31 至 50 |
+| **合计，一把键盘** | **633 至 739** | **112 至 131** |
+| **用同一批 PCB 组装两把时，每把** | **545 至 598** | **96 至 106** |
+
+每把键盘用 5 片中的 2 片，一批板子可装两把并剩 1 片。两把的单价把 PCB 费用对半分摊，其余各项（含运费）按每把各计一次。[物料清单（BOM）](docs/bom.csv)中区分了实查价格与估算项。
+
+</details>
+
 ## 验证
 
 - ERC、DRC 以及原理图与 PCB 一致性检查均无报错、无悬空未连网络。
@@ -176,7 +205,7 @@ qmk compile -kb lunet -km default
 | [`docs/`](docs) | 组装指南、物料清单、原理图与 1:1 纸模 |
 | [`tools/`](tools) | 基于 [`design.py`](tools/design.py) 生成全部文件的脚本 |
 
-[`lunet.pretty`](hardware/lib/lunet.pretty) 封装库可直接复用于其他键盘项目，包含正反通用热插拔 MX 轴体封装、Choc V1、键帽参考框、旋钮编码器、RP2040-Zero 及正反通用 RJ45 封装。
+[`lunet.pretty`](hardware/lib/lunet.pretty) 封装库可直接复用于其他键盘项目，包含正反通用热插拔 MX 轴体封装、Choc V1、键帽参考框、旋钮编码器、显示屏、RP2040-Zero 及正反通用 RJ45 封装。
 
 ## 致谢与许可
 

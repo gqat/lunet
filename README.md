@@ -1,6 +1,8 @@
 <p align="center"><img src="docs/img/capa.png" alt="Lunet, a 44-key split mechanical keyboard with an encoder" width="100%"></p>
 
-<p align="center">44-key split mechanical keyboard with an encoder. One microcontroller, one network cable, and the same PCB for both halves.</p>
+<p align="center"><b>A split keyboard with 44 keys, an encoder and a display, run by one microcontroller over one network cable.</b></p>
+
+<p align="center">A self-test names the part to check. A resettable fuse and ESD protection guard the cable lines. There is a variant for Brazilian ABNT2.</p>
 
 <p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
@@ -45,68 +47,50 @@ Lunet grew out of comparing 14 split keyboards, with measurements taken from eac
 | Push-button encoder | [Sofle](https://github.com/josefadamcik/SofleKeyboard) |
 | Printable paper layout template to test before building | [Kyria](https://github.com/splitkb/kyria) |
 
-| | Corne v4.1 | Cheapino v2 | **Lunet** |
+| | Corne v4.1 (Cherry) | Cheapino v2 | **Lunet** |
 |---|---|---|---|
-| Keys | 42 to 46 | 36 | **44 + encoder** |
+| Keys | 42, up to 46 | 36 | **44** |
+| Encoder | optional, up to 4 | 1 | **1** |
+| Display | optional OLED on each half | none on the PCB | **optional 0.49" OLED on the right** |
 | Column stagger, pinky to inner column (mm) | 7.2 / 2.4 / 0 / 2.4 / 4.8 | 16.4 / 6.4 / 0 / 6.4 / 8.9 | **15 / 6 / 0 / 6 / 9** |
-| Controllers | 2, soldered to the PCB | 1 | **1** |
+| Controllers | 2 RP2040, on the PCB | 1 RP2040-Zero | **1 RP2040-Zero** |
 | Interconnect | TRRS | RJ45 | **RJ45** |
 | PCB | one per side | reversible | **reversible** |
-| Right-half scanning | dedicated controller | duplex matrix | **74HC138 decoder, one diode per key** |
+| Right-half scanning | its own controller | duplex matrix | **74HC138 decoder, one diode per key** |
+| Soldering | meant for factory assembly (JLCPCB files published); by hand only the optional encoders and display | by hand: diodes (SMD or through-hole), module, encoder, RJ45, jumpers, and switches or sockets | **by hand, SMD included: diodes, resistors, fuse, ESD, decoder, module, encoder, RJ45, jumpers, and sockets or switches** |
+| Protection on the cable lines | none (the ESD array is on USB) | none on the PCB | **resettable fuse and ESD arrays** |
+| Finding build faults | not covered by the build guide | press every key in Vial | **self-test names the part to check** |
+| Remapping without compiling | VIA and Vial | Vial | **VIA (no Vial)** |
+
+Competitor data comes from the Corne [repository](https://github.com/foostan/crkbd), [v4 build guide](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) and [firmware page](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md), and from the Cheapino [repository](https://github.com/tompi/cheapino) and [v2 build guide](https://tompi.github.io/cheapino/doc/buildguide_v2.html), read in December 2026. Display, protection and stagger were read from their KiCad board files.
+
+Choose another keyboard if you do not want to solder SMD parts, want a design already proven in use (Lunet has no prototype yet), want low profile (Corne has a [Choc version](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)), or need wireless (Lunet is wired only).
 
 **Why a 74HC138?** A network cable has 8 wires, and the right half needs 7 key columns, 3 rows, and the encoder. On Lunet, 3 wires select the column, 3 return the rows, and 2 power the decoder. The encoder occupies the eighth column with no additional wire. The display uses two of the select wires as SDA and SCL between matrix scans: the scan order changes one wire at a time and never forms an I2C command.
 
 <p align="center"><img src="docs/img/render-explode.gif" alt="Exploded view: keycaps, switches, switch plate, PCB, and bottom case" width="80%"></p>
 
-## PCB
-
-| Left-half top face | Right-half top face |
-|---|---|
-| ![PCB, F side](docs/img/pcb-left.png) | ![PCB, B side](docs/img/pcb-right.png) |
-
-- [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2-layer, 1.6 mm, matte black solder mask
-- [Schematic PDF](docs/schematic.pdf)
-- [1:1 printable layout template](docs/layout-1-1.pdf)
-- [Case files (STL)](case/stl)
-
-## Assembly
-
-1. Print the layout template at 100% scale and test hand placement.
-2. Order the PCBs and gather the parts from the [bill of materials](docs/bom.csv).
-3. Follow the [assembly guide](docs/assembly.md). Order matters: the RP2040-Zero sits underneath the inner keys.
-4. Flash the firmware and connect the halves with a **straight-through** cable.
-
-> [!CAUTION]
-> The RJ45 port on Lunet is **not Ethernet**. Never plug it into a router, switch, or network wall jack.
-
-<details>
-<summary><b>Estimated cost</b></summary>
-
-One keyboard, reflecting Brazilian retail prices in December 2026 (USD 1 = R$ 5.66):
-
-| Item | R$ |
-|---|---:|
-| Switches, 2 kits | 149.86 |
-| XDA PBT keycaps | 61.76 |
-| Hotswap sockets | 41.00 |
-| RP2040-Zero | 34.44 |
-| Encoder and knob | 20.00 |
-| 0.49" OLED display | 30.00 |
-| Connectors, semiconductors, protection, cable, and screws | 66.00 |
-| Case filament (~122 g) | 13.00 |
-| Domestic shipping | 40.00 |
-| 5 PCBs, including shipping and taxes | 177 to 283 |
-| **Total** | **633 to 739** |
-
-A 5-PCB batch covers two keyboards. The [bill of materials](docs/bom.csv) separates researched prices from estimates.
-
-</details>
-
 ## Firmware
 
 ![Keymap](docs/img/keymap.svg)
 
-The outer column carries Tab, Ctrl, and Shift on the left, and `[`, `'`, and Shift on the right.
+The outer column carries Tab, Ctrl, and Shift on the left, and `[`, `'`, and Shift on the right. With the computer set to ABNT2, `[`, `'`, and `;` become `´`, `~`, and `ç`, so all accents are on the base layer.
+
+**Home row mods.** A tap on `A S D F` or `J K L ;` types the letter. A hold gives a modifier:
+
+| Keys | `A` / `;` | `S` / `L` | `D` / `K` | `F` / `J` |
+|---|---|---|---|---|
+| Hold | Win | Alt | Ctrl | Shift |
+
+Hold for 200 ms, or hold and tap a key on the other hand. For a key on the same hand, wait the 200 ms first. In the middle of fast typing, Win, Alt, and Ctrl come out as letters: pause briefly (120 ms) before holding them. Shift needs no pause.
+
+**Layers.** Hold a thumb key:
+
+| Hold | Layer | What is there |
+|---|---|---|
+| Space | NAV | arrows, Home/End, page up/down, media, mouse, copy and paste |
+| Enter | NUM | numbers on the right, symbols on the left |
+| Win | FUN | F1 to F12, display, self-test, bootloader, and the module LED |
 
 Each [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml) build publishes the `.uf2` files. To flash, hold **BOOT** while plugging in USB and copy the file onto the `RPI-RP2` drive.
 
@@ -158,6 +142,51 @@ cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
 qmk compile -kb lunet -km default
 ```
 
+## PCB
+
+| Left-half top face | Right-half top face |
+|---|---|
+| ![PCB, F side](docs/img/pcb-left.png) | ![PCB, B side](docs/img/pcb-right.png) |
+
+- [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2-layer, 1.6 mm, matte black solder mask
+- [Schematic PDF](docs/schematic.pdf)
+- [1:1 printable layout template](docs/layout-1-1.pdf)
+- [Case files (STL)](case/stl)
+
+## Assembly
+
+1. Print the layout template at 100% scale and test hand placement.
+2. Order the PCBs and gather the parts from the [bill of materials](docs/bom.csv).
+3. Follow the [assembly guide](docs/assembly.md). Order matters: the RP2040-Zero sits underneath the inner keys.
+4. Flash the firmware and connect the halves with a **straight-through** cable.
+
+> [!CAUTION]
+> The RJ45 port on Lunet is **not Ethernet**. Never plug it into a router, switch, or network wall jack.
+
+<details>
+<summary><b>Estimated cost</b></summary>
+
+Brazilian retail prices in December 2026, converted at USD 1 = R$ 5.66. One keyboard:
+
+| Item | R$ | US$ |
+|---|---:|---:|
+| Switches, 2 kits | 149.86 | 26.48 |
+| XDA PBT keycaps | 61.76 | 10.91 |
+| Hotswap sockets | 41.00 | 7.24 |
+| RP2040-Zero | 34.44 | 6.08 |
+| Encoder and knob | 20.00 | 3.53 |
+| 0.49" OLED display | 30.00 | 5.30 |
+| Connectors, semiconductors, protection, cable, and screws | 66.00 | 11.66 |
+| Case filament (~122 g) | 13.00 | 2.30 |
+| Domestic shipping | 40.00 | 7.07 |
+| 5 PCBs, including shipping and taxes | 177 to 283 | 31 to 50 |
+| **Total, one keyboard** | **633 to 739** | **112 to 131** |
+| **Per keyboard, building two from the same PCB batch** | **545 to 598** | **96 to 106** |
+
+A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare. The two-keyboard figure splits the PCB cost in half and counts everything else, shipping included, once per keyboard. The [bill of materials](docs/bom.csv) separates researched prices from estimates.
+
+</details>
+
 ## Verification
 
 - ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
@@ -176,7 +205,7 @@ qmk compile -kb lunet -km default
 | [`docs/`](docs) | assembly guide, bill of materials, schematic, and layout template |
 | [`tools/`](tools) | scripts that generate everything from [`design.py`](tools/design.py) |
 
-The [`lunet.pretty`](hardware/lib/lunet.pretty) library can be reused in other keyboards: reversible hotswap MX switches, Choc V1, keycap templates, encoder, RP2040-Zero, and reversible RJ45.
+The [`lunet.pretty`](hardware/lib/lunet.pretty) library can be reused in other keyboards: reversible hotswap MX switches, Choc V1, keycap templates, encoder, display, RP2040-Zero, and reversible RJ45.
 
 ## Credits and license
 

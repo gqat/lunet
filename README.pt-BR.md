@@ -1,6 +1,8 @@
 <p align="center"><img src="docs/img/capa.png" alt="Lunet, teclado mecânico split de 44 teclas com encoder" width="100%"></p>
 
-<p align="center">Teclado mecânico split de 44 teclas com encoder. Um microcontrolador, um cabo de rede e a mesma placa para as duas mãos.</p>
+<p align="center"><b>Um teclado split de 44 teclas com encoder e display, com um só microcontrolador e um cabo de rede.</b></p>
+
+<p align="center">O autodiagnóstico diz qual peça conferir. Um fusível rearmável e proteção ESD protegem as linhas do cabo. Há uma variante para ABNT2.</p>
 
 <p align="center"><a href="README.md">English</a> · <b>Português</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
@@ -45,68 +47,50 @@ O Lunet nasceu da comparação de 14 teclados split, com medidas tiradas dos arq
 | Encoder com botão | [Sofle](https://github.com/josefadamcik/SofleKeyboard) |
 | Gabarito em papel para testar antes de montar | [Kyria](https://github.com/splitkb/kyria) |
 
-| | Corne v4.1 | Cheapino v2 | **Lunet** |
+| | Corne v4.1 (Cherry) | Cheapino v2 | **Lunet** |
 |---|---|---|---|
-| Teclas | 42 a 46 | 36 | **44 + encoder** |
+| Teclas | 42, até 46 | 36 | **44** |
+| Encoder | opcional, até 4 | 1 | **1** |
+| Display | OLED opcional em cada metade | nenhum na placa | **OLED 0,49" opcional na direita** |
 | Stagger, do mindinho à coluna interna (mm) | 7,2 / 2,4 / 0 / 2,4 / 4,8 | 16,4 / 6,4 / 0 / 6,4 / 8,9 | **15 / 6 / 0 / 6 / 9** |
-| Controladores | 2, soldados na placa | 1 | **1** |
+| Controladores | 2 RP2040, na placa | 1 RP2040-Zero | **1 RP2040-Zero** |
 | Ligação | TRRS | RJ45 | **RJ45** |
 | Placa | uma por lado | reversível | **reversível** |
 | Leitura da metade direita | controlador próprio | matriz duplex | **decodificador 74HC138, um diodo por tecla** |
+| Solda | projetado para montagem de fábrica (arquivos JLCPCB publicados); à mão só os encoders e o display opcionais | à mão: diodos (SMD ou de furo), módulo, encoder, RJ45, jumpers e switches ou soquetes | **à mão, com SMD: diodos, resistores, fusível, ESD, decodificador, módulo, encoder, RJ45, jumpers e soquetes ou switches** |
+| Proteção das linhas do cabo | nenhuma (o ESD fica no USB) | nenhuma na placa | **fusível rearmável e arranjos ESD** |
+| Achar erro de montagem | o guia de montagem não trata | apertar cada tecla no Vial | **autodiagnóstico diz a peça a conferir** |
+| Remapear sem compilar | VIA e Vial | Vial | **VIA (sem Vial)** |
+
+Os dados dos outros vêm do [repositório](https://github.com/foostan/crkbd), do [guia do v4](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) e da [página de firmware](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md) do Corne, e do [repositório](https://github.com/tompi/cheapino) e do [guia do v2](https://tompi.github.io/cheapino/doc/buildguide_v2.html) do Cheapino, lidos em dezembro de 2026. Display, proteção e stagger foram lidos nos arquivos de placa do KiCad de cada um.
+
+Escolha outro teclado se você não quer soldar SMD, quer um projeto já provado em uso (o Lunet ainda não tem protótipo), quer perfil baixo (o Corne tem uma [versão Choc](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)) ou precisa de teclado sem fio (o Lunet é só com fio).
 
 **Por que um 74HC138?** Um cabo de rede tem 8 fios, e a metade direita precisa de 7 colunas de teclas, 3 linhas e o encoder. No Lunet, 3 fios escolhem a coluna, 3 trazem as linhas e 2 alimentam o decodificador. O encoder ocupa a oitava coluna, sem fio adicional. O display usa como SDA e SCL dois dos fios de seleção, nos intervalos entre as leituras: a ordem da varredura muda um fio por vez e nunca forma um comando I2C.
 
 <p align="center"><img src="docs/img/render-explode.gif" alt="Vista explodida: teclas, switches, placa superior, PCB e base" width="80%"></p>
-
-## Placa
-
-| Face superior da metade esquerda | Face superior da metade direita |
-|---|---|
-| ![PCB, face F](docs/img/pcb-left.png) | ![PCB, face B](docs/img/pcb-right.png) |
-
-- [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2 camadas, 1,6 mm, máscara preta fosca
-- [Esquemático em PDF](docs/schematic.pdf)
-- [Gabarito 1:1 para imprimir](docs/layout-1-1.pdf)
-- [Arquivos do case (STL)](case/stl)
-
-## Montagem
-
-1. Imprima o gabarito em tamanho real e teste a posição das mãos.
-2. Peça as placas e reúna os componentes da [lista de materiais](docs/bom.csv).
-3. Siga o [guia de montagem](docs/assembly.pt-BR.md). A ordem importa: o RP2040-Zero fica embaixo das teclas internas.
-4. Grave o firmware e ligue as metades com um cabo **direto**.
-
-> [!CAUTION]
-> O RJ45 do Lunet **não é Ethernet**. Nunca o ligue em roteador, switch ou tomada de rede.
-
-<details>
-<summary><b>Custo estimado</b></summary>
-
-Um teclado, no varejo brasileiro, em dezembro de 2026 (dólar a R$ 5,66):
-
-| Item | R$ |
-|---|---:|
-| Switches, 2 kits | 149,86 |
-| Keycaps XDA PBT | 61,76 |
-| Soquetes hotswap | 41,00 |
-| RP2040-Zero | 34,44 |
-| Encoder e knob | 20,00 |
-| Display OLED 0,49" | 30,00 |
-| Conectores, semicondutores, proteção, cabo e parafusos | 66,00 |
-| Filamento do case (~122 g) | 13,00 |
-| Fretes nacionais | 40,00 |
-| 5 placas, com frete e impostos | 177 a 283 |
-| **Total** | **633 a 739** |
-
-Cada teclado usa 2 placas: o lote de 5 atende a dois e sobra uma. A [lista de materiais](docs/bom.csv) separa o que foi pesquisado do que é estimativa.
-
-</details>
 
 ## Firmware
 
 ![Mapa de teclas](docs/img/keymap.svg)
 
 A coluna externa traz Tab, Ctrl e Shift na esquerda e `[`, `'` e Shift na direita. Com o sistema em ABNT2, `[`, `'` e `;` viram `´`, `~` e `ç`: a acentuação fica toda na camada base.
+
+**Home row mods.** Um toque em `A S D F` ou `J K L ;` digita a letra. Segurar vira modificador:
+
+| Teclas | `A` / `;` | `S` / `L` | `D` / `K` | `F` / `J` |
+|---|---|---|---|---|
+| Segurando | Win | Alt | Ctrl | Shift |
+
+Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da mesma mão, espere os 200 ms antes. No meio da digitação rápida, Win, Alt e Ctrl saem como letra: faça uma pausa curta (120 ms) antes de segurar. O Shift não precisa de pausa.
+
+**Camadas.** Segure uma tecla do polegar:
+
+| Segurando | Camada | O que tem |
+|---|---|---|
+| Space | NAV | setas, Home/End, página acima e abaixo, mídia, mouse, copiar e colar |
+| Enter | NUM | números na direita, símbolos na esquerda |
+| Win | FUN | F1 a F12, display, autodiagnóstico, modo de gravação e o LED do módulo |
 
 Cada compilação do [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml) publica os arquivos `.uf2`. Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
 
@@ -157,6 +141,51 @@ Os desenhos são texto puro em [`art.h`](firmware/qmk/lunet/art.h), um caractere
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
 qmk compile -kb lunet -km default
 ```
+
+## Placa
+
+| Face superior da metade esquerda | Face superior da metade direita |
+|---|---|
+| ![PCB, face F](docs/img/pcb-left.png) | ![PCB, face B](docs/img/pcb-right.png) |
+
+- [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2 camadas, 1,6 mm, máscara preta fosca
+- [Esquemático em PDF](docs/schematic.pdf)
+- [Gabarito 1:1 para imprimir](docs/layout-1-1.pdf)
+- [Arquivos do case (STL)](case/stl)
+
+## Montagem
+
+1. Imprima o gabarito em tamanho real e teste a posição das mãos.
+2. Peça as placas e reúna os componentes da [lista de materiais](docs/bom.csv).
+3. Siga o [guia de montagem](docs/assembly.pt-BR.md). A ordem importa: o RP2040-Zero fica embaixo das teclas internas.
+4. Grave o firmware e ligue as metades com um cabo **direto**.
+
+> [!CAUTION]
+> O RJ45 do Lunet **não é Ethernet**. Nunca o ligue em roteador, switch ou tomada de rede.
+
+<details>
+<summary><b>Custo estimado</b></summary>
+
+Preços do varejo brasileiro em dezembro de 2026, convertidos com o dólar a R$ 5,66. Um teclado:
+
+| Item | R$ | US$ |
+|---|---:|---:|
+| Switches, 2 kits | 149,86 | 26,48 |
+| Keycaps XDA PBT | 61,76 | 10,91 |
+| Soquetes hotswap | 41,00 | 7,24 |
+| RP2040-Zero | 34,44 | 6,08 |
+| Encoder e knob | 20,00 | 3,53 |
+| Display OLED 0,49" | 30,00 | 5,30 |
+| Conectores, semicondutores, proteção, cabo e parafusos | 66,00 | 11,66 |
+| Filamento do case (~122 g) | 13,00 | 2,30 |
+| Fretes nacionais | 40,00 | 7,07 |
+| 5 placas, com frete e impostos | 177 a 283 | 31 a 50 |
+| **Total, um teclado** | **633 a 739** | **112 a 131** |
+| **Por teclado, montando dois com o mesmo lote de placas** | **545 a 598** | **96 a 106** |
+
+Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para dois divide as placas ao meio e conta todo o resto, fretes incluídos, uma vez por teclado. A [lista de materiais](docs/bom.csv) separa o que foi pesquisado do que é estimativa.
+
+</details>
 
 ## Verificação
 
