@@ -18,7 +18,8 @@ void oled_clear(void){memset(px,0,sizeof px);} uint8_t oled_set_brightness(uint8
 void oled_write_pixel(uint8_t x,uint8_t y,bool on){assert(x<64&&y<32); px[y][x]=on;}
 void oled_set_cursor(uint8_t c,uint8_t l){cx=c*6;cy=l*8;}
 void oled_write_char(char c,bool inv){assert(cx+6<=64&&cy+8<=32);
-    for(int x=0;x<6;x++)for(int y=0;y<8;y++)px[cy+y][cx+x]=(font[(uint8_t)c*6+x]>>y&1)^inv; cx+=6;}
+    for(int x=0;x<6;x++)for(int y=0;y<8;y++)px[cy+y][cx+x]=(font[(uint8_t)c*6+x]>>y&1)^inv;
+    cx+=6;}
 void oled_write(const char*s,bool inv){while(*s)oled_write_char(*s++,inv);}
 uint16_t keycode_at_encodermap_location(uint8_t l,uint8_t e,bool cw){assert(!e&&cw); // same as the default keymap
     static const uint16_t m[]={KC_VOLU,MS_WHLD,C(KC_TAB),KC_BRIU}; return l<4?m[l]:0;}
@@ -26,7 +27,8 @@ static int lit(void){int n=0; for(int i=0;i<64*32;i++)n+=px[i/64][i%64]; return 
 static void show(const char*name){ oled_task_kb(); printf("%s\n",name);
     for(int y=0;y<32;y+=2){for(int x=0;x<64;x++)fputs(px[y][x]?px[y+1][x]?"#":"'":px[y+1][x]?".":" ",stdout);puts("|");}
     if(dir){char p[300];snprintf(p,300,"%s/%s.pbm",dir,name);FILE*f=fopen(p,"w");assert(f);fprintf(f,"P1\n64 32\n");
-        for(int i=0;i<64*32;i++)fprintf(f,"%d%c",px[i/64][i%64],i%64==63?'\n':' ');fclose(f);}}
+        for(int i=0;i<64*32;i++)fprintf(f,"%d%c",px[i/64][i%64],i%64==63?'\n':' ');
+        fclose(f);}}
 static void next(void){keyrecord_t r={{1}}; assert(!process_record_kb(DISP_NXT,&r)); r.event.pressed=0; assert(!process_record_kb(DISP_NXT,&r));}
 static uint8_t via(uint8_t cmd,uint8_t id,uint8_t v){uint8_t d[32]={cmd,id_custom_channel,id,v}; via_custom_value_command_kb(d,32); return d[0]==id_unhandled?0xFF:d[3];}
 int main(int n,char**a){ dir=n>1?a[1]:0;
