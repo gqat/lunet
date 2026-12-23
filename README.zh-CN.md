@@ -28,9 +28,9 @@
 | **固件** | QMK，支持 VIA |
 | **外壳** | 3D 打印，每侧通过 7 颗 M2 螺丝固定 |
 
-<p align="center"><img src="docs/img/hero.jpg" alt="Lunet，带旋钮编码器的 44 键分体机械键盘" width="100%"></p>
+<p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet，带旋钮编码器的 44 键分体机械键盘" width="100%"></p>
 
-<p align="center"><img src="docs/img/use.gif" alt="按键触发与旋钮编码器旋转演示" width="80%"></p>
+<p align="center"><img src="docs/img/render-use.gif" alt="按键触发与旋钮编码器旋转演示" width="80%"></p>
 
 ## 设计
 
@@ -55,7 +55,7 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 
 **为什么使用 74HC138？** 一根网线有 8 根芯线，而右手侧需要 7 列按键、3 行以及旋钮编码器。Lunet 用 3 根线选择列、3 根线回传行信号、2 根线给译码器供电；旋钮编码器直接占用第 8 列，无需额外芯线。显示屏在两次扫描之间借用其中两根选择线作为 SDA 与 SCL：扫描顺序每次只改变一根线，不会形成 I2C 命令。
 
-<p align="center"><img src="docs/img/explode.gif" alt="爆炸图：键帽、轴体、定位板、PCB 与底壳" width="80%"></p>
+<p align="center"><img src="docs/img/render-explode.gif" alt="爆炸图：键帽、轴体、定位板、PCB 与底壳" width="80%"></p>
 
 ## PCB
 

@@ -28,9 +28,9 @@
 | **Firmware** | QMK, com suporte a VIA |
 | **Case** | impresso em 3D, preso com 7 parafusos M2 por metade |
 
-<p align="center"><img src="docs/img/hero.jpg" alt="Lunet, teclado mecânico split de 44 teclas com encoder" width="100%"></p>
+<p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet, teclado mecânico split de 44 teclas com encoder" width="100%"></p>
 
-<p align="center"><img src="docs/img/use.gif" alt="Teclas sendo pressionadas e encoder girando" width="80%"></p>
+<p align="center"><img src="docs/img/render-use.gif" alt="Teclas sendo pressionadas e encoder girando" width="80%"></p>
 
 ## Projeto
 
@@ -55,7 +55,7 @@ O Lunet nasceu da comparação de 14 teclados split, com medidas tiradas dos arq
 
 **Por que um 74HC138?** Um cabo de rede tem 8 fios, e a metade direita precisa de 7 colunas de teclas, 3 linhas e o encoder. No Lunet, 3 fios escolhem a coluna, 3 trazem as linhas e 2 alimentam o decodificador. O encoder ocupa a oitava coluna, sem fio adicional. O display usa como SDA e SCL dois dos fios de seleção, nos intervalos entre as leituras: a ordem da varredura muda um fio por vez e nunca forma um comando I2C.
 
-<p align="center"><img src="docs/img/explode.gif" alt="Vista explodida: teclas, switches, placa superior, PCB e base" width="80%"></p>
+<p align="center"><img src="docs/img/render-explode.gif" alt="Vista explodida: teclas, switches, placa superior, PCB e base" width="80%"></p>
 
 ## Placa
 

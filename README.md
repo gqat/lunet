@@ -28,9 +28,9 @@
 | **Firmware** | QMK, with VIA support |
 | **Case** | 3D-printed, fastened with 7 M2 screws per half |
 
-<p align="center"><img src="docs/img/hero.jpg" alt="Lunet, a 44-key split mechanical keyboard with an encoder" width="100%"></p>
+<p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet, a 44-key split mechanical keyboard with an encoder" width="100%"></p>
 
-<p align="center"><img src="docs/img/use.gif" alt="Keys being pressed and encoder turning" width="80%"></p>
+<p align="center"><img src="docs/img/render-use.gif" alt="Keys being pressed and encoder turning" width="80%"></p>
 
 ## Design
 
@@ -55,7 +55,7 @@ Lunet grew out of comparing 14 split keyboards, with measurements taken from eac
 
 **Why a 74HC138?** A network cable has 8 wires, and the right half needs 7 key columns, 3 rows, and the encoder. On Lunet, 3 wires select the column, 3 return the rows, and 2 power the decoder. The encoder occupies the eighth column with no additional wire. The display uses two of the select wires as SDA and SCL between matrix scans: the scan order changes one wire at a time and never forms an I2C command.
 
-<p align="center"><img src="docs/img/explode.gif" alt="Exploded view: keycaps, switches, switch plate, PCB, and bottom case" width="80%"></p>
+<p align="center"><img src="docs/img/render-explode.gif" alt="Exploded view: keycaps, switches, switch plate, PCB, and bottom case" width="80%"></p>
 
 ## PCB
 
