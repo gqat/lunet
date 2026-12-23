@@ -1,19 +1,20 @@
-Item,Qtd,Onde,Obrigatorio,Preco_R$,Base
-PCB Lunet (lote de 5; usa 2),1 lote,,sim,177-283,estimado: US$ 12 placas + US$ 13 frete a 5.66 + impostos
-RP2040-Zero,1,U1 so esquerda,sim,34.44,Usinainfo (Pix)
-Switch MX 5 pinos,44,SW1-SW21 x2 + SW22-SW23 so esquerda,sim,149.86,Amazon: kit 35 Gateron G Pro 3.0 (104.96) + kit 10 Outemu (44.90)
-Keycaps XDA PBT 1u,44,,sim,61.76,Mercado Livre: conjunto de ~61 pecas
-Soquete hotswap Kailh MX,44,obrigatorio em SW22 e SW23; opcional nos demais,sim,41.00,estimado
-Encoder EC11 com botao (eixo 15 mm) + knob,1,ENC1 so direita,sim,20.00,estimado
-74HC138D SOIC-16,1,U2 so direita,sim,4.00,estimado
-RJ45 8P8C 90 graus THT,2,J1,sim,10.00,Multcomercial (5.00 cada)
-1N4148 DO-35,42,D1-D21 x2,sim,5.00,estimado
-1N4148W SOD-123,5,D22-D23 so esquerda; D22-D24 so direita,sim,2.00,estimado
-Resistor 10k 0805,3,R1-R3 so esquerda,sim,1.00,estimado
-Capacitor 100 nF 0805,1,C1 so direita,sim,1.00,estimado
-Barra de pinos 2.54 mm: 2x 1x9 + 1x 1x2,1 conjunto,U1,sim,6.00,estimado
-Cabo de rede direto 0.5 a 1 m,1,,sim,12.00,estimado
-Parafuso M2 x 8 autoatarraxante,14,H1-H7 x2,sim,9.00,estimado
-Pes de borracha 8 mm,8,,sim,4.00,estimado
-Fretes nacionais,1,,sim,40.00,estimado
-Case impresso em PLA (~122 g o par),1,case/stl,nao,13.00,estimado: so filamento a R$ 110/kg
+Item,Qty,Where,Required,Price_BRL,Basis
+Lunet PCB (batch of 5; uses 2),1 batch,,yes,177-283,estimate: US$ 12 boards + US$ 13 shipping at 5.66 + taxes
+RP2040-Zero,1,U1 left only,yes,34.44,Usinainfo (Pix)
+5-pin MX switch,44,SW1-SW21 x2 + SW22-SW23 left only,yes,149.86,Amazon: 35-pack Gateron G Pro 3.0 (104.96) + 10-pack Outemu (44.90)
+XDA PBT 1u keycaps,44,,yes,61.76,Mercado Livre: set of ~61 pieces
+Kailh MX hotswap socket,44,mandatory on SW22 and SW23; optional elsewhere,yes,41.00,estimate
+EC11 encoder with button (15 mm shaft) + knob,1,ENC1 right only,yes,20.00,estimate
+0.49 in 64x32 I2C OLED (GND VCC SCL SDA) + 1x4 pin header + 8.5 mm 1x4 female socket,1,DS1 right only,no,30.00,estimate
+74HC138D SOIC-16,1,U2 right only,yes,4.00,estimate
+RJ45 8P8C right-angle THT,2,J1,yes,10.00,Multcomercial (5.00 each)
+1N4148 DO-35,42,D1-D21 x2,yes,5.00,estimate
+1N4148W SOD-123,5,D22-D23 left; D22-D24 right,yes,2.00,estimate
+10k 0805 resistor,3,R1-R3 left only,yes,1.00,estimate
+100 nF 0805 capacitor,1,C1 right only,yes,1.00,estimate
+2.54 mm pin header: 2x 1x9 + 1x 1x2,1 set,U1,yes,6.00,estimate
+"Straight network cable, 0.5 to 1 m",1,,yes,12.00,estimate
+M2 x 8 self-tapping screw,14,H1-H7 x2,yes,9.00,estimate
+8 mm rubber feet,8,,yes,4.00,estimate
+Domestic shipping,1,,yes,40.00,estimate
+PLA printed case (~122 g per pair),1,case/stl,no,13.00,estimate: filament only at R$ 110/kg

@@ -1,6 +1,6 @@
 (footprint "Encoder_EC11_Switch"
   (version 20241229) (generator "design_py") (layer "F.Cu")
-  (descr "Encoder EC11 com botao, abas compactas para compartilhar a area com switches MX") (tags "rotary encoder EC11")
+  (descr "EC11 encoder with button, compact tabs to share the area with MX switches") (tags "rotary encoder EC11")
   (property "Reference" "REF**" (at 0 -9.3 0) (layer "F.SilkS") (uuid "3c7a55a4-4024-51d3-9f9f-646bb83873c2") (effects (font (size 1 1) (thickness 0.15))))
   (property "Value" "Encoder_EC11_Switch" (at 0 9 0) (layer "F.Fab") (uuid "6ce30400-2ad6-5df1-ba4c-064d6b57b943") (effects (font (size 1 1) (thickness 0.15))))
   (attr through_hole)

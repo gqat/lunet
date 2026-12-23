@@ -1,4 +1,4 @@
-// Executa o matrix.c real contra o circuito extraido do netlist (hw.h).
+// Runs the real matrix.c against the circuit extracted from the netlist (hw.h).
 #include <stdio.h>
 #include <assert.h>
 #include "quantum.h"
@@ -7,7 +7,7 @@
 #include "hw.h"
 void matrix_init_custom(void); bool matrix_scan_custom(matrix_row_t m[]);
 static bool out[32],lvl[32],pull[32]; static bool lk[23],rk[24]; static int cw,ccw;
-// display I2C escutando os mesmos fios: conta START/STOP e guarda os bytes recebidos
+// I2C display listening on the same wires: counts START/STOP and stores the received bytes
 static int starts,stops,bits,present=1; static bool psda=1,pscl=1,hold,sel_ok; static uint8_t sh,rx[600]; static int nrx;
 static void bus(void){
     bool c=out[SCL]?lvl[SCL]:1, d=out[SDA]?lvl[SDA]:!hold;
@@ -20,7 +20,7 @@ static void bus(void){
 void gpio_write_pin(pin_t p,bool v){lvl[p]=v;bus();} void gpio_set_pin_output(pin_t p){out[p]=1;bus();}
 void gpio_set_pin_input_high(pin_t p){pull[p]=1;out[p]=0;bus();} void wait_us(int us){(void)us;}
 bool encoder_queue_event(uint8_t i,bool c){assert(i==0); if(c)cw++;else ccw++; return true;}
-bool gpio_read_pin(pin_t p){ if(p==SDA){assert(!out[SDA]);return !hold;} // a linha cai se uma tecla fechada a leva a uma coluna em nivel baixo
+bool gpio_read_pin(pin_t p){ if(p==SDA){assert(!out[SDA]);return !hold;} // a row goes low when a closed key ties it to a low column
     assert(pull[p]&&!out[p]);
     int y=0; for(int i=0;i<3;i++){assert(out[SEL[i]]); y|=lvl[SEL[i]]<<i;}
     for(int k=0;k<23;k++)if(lk[k]&&LEFT[k][0]==p){assert(out[LEFT[k][1]]); if(!lvl[LEFT[k][1]])return 0;}
@@ -30,7 +30,7 @@ static void pos(int i,int*r,int*c){if(i<18){*r=i/6;*c=i%6;}else if(i<21){*r=i-18
 static void expect(matrix_row_t*e){int r,c; memset(e,0,6);
     for(int k=0;k<23;k++)if(lk[k]){pos(k,&r,&c);e[r]|=1<<c;}
     for(int k=0;k<24;k++)if(rk[k]&&k!=21&&k!=22){pos(k,&r,&c);e[r+3]|=1<<c;}}
-// 45 contatos do usuario: 23 esquerda + 21 direita + botao do encoder
+// 45 user contacts: 23 left + 21 right + encoder button
 static bool*sw(int i){return i<23?&lk[i]:i<44?&rk[i-23]:&rk[23];}
 static matrix_row_t m[6],e[6]; static int n;
 static void check(void){matrix_scan_custom(m);expect(e);assert(!memcmp(m,e,6));assert(!matrix_scan_custom(m));n++;}
@@ -41,7 +41,7 @@ int main(void){
         *sw(a)=*sw(b)=*sw(c)=*sw(d)=1;check();*sw(a)=*sw(b)=*sw(c)=*sw(d)=0;}
     for(int i=0;i<45;i++) { *sw(i)=1; }
     check(); assert(!cw&&!ccw);
-    // encoder com todas as teclas pressionadas e depois soltas
+    // encoder with every key pressed, then released
     for(int t=0;t<2;t++){
         for(int i=0;i<10;i++){phase(1,0);phase(1,1);phase(0,1);phase(0,0);}
         assert(cw==10*(t+1)&&ccw==10*t);
@@ -49,13 +49,13 @@ int main(void){
         assert(cw==10*(t+1)&&ccw==10*(t+1));
         for(int i=0;i<45;i++)*sw(i)=0;
     }
-    for(int i=0;i<50;i++){phase(1,0);phase(0,0);} assert(cw==20&&ccw==20); // repique nao gera evento
-    assert(!starts&&!stops);              // nenhuma varredura gerou START ou STOP
+    for(int i=0;i<50;i++){phase(1,0);phase(0,0);} assert(cw==20&&ccw==20); // bounce produces no event
+    assert(!starts&&!stops);              // no scan produced a START or STOP
     uint8_t cmd[]={0,0xAE,0xA8,31}, px[32]; for(int i=0;i<32;i++)px[i]=i*37^0x5A;
     oled_driver_init(); assert(!starts); stops=0;
-    for(int i=0;i<200;i++){               // display e varredura intercalados, com teclas pressionadas
+    for(int i=0;i<200;i++){               // display and scans interleaved, with keys pressed
         *sw(i%45)=1; check(); assert(starts==2*i&&stops==2*i);
         assert(oled_send_cmd(cmd,4)&&nrx==5&&rx[0]==0x78&&!memcmp(rx+1,cmd,4)); check();
         assert(oled_send_data(px,32)&&nrx==34&&rx[1]==0x40&&!memcmp(rx+2,px,32)); check(); *sw(i%45)=0;}
-    present=0; assert(!oled_send_cmd(cmd,4)); check();   // sem display: falha limpa e o teclado segue
-    printf("OK: %d leituras; todas as combinacoes de 1 a 4 entre 45 contatos, sem fantasma; encoder exato; display sem interferencia\n",n);return 0;}
+    present=0; assert(!oled_send_cmd(cmd,4)); check();   // no display: clean failure, the keyboard keeps working
+    printf("OK: %d scans; every combination of 1 to 4 out of 45 contacts, no ghosting; encoder exact; no display interference\n",n);return 0;}

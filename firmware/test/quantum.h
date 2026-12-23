@@ -1,4 +1,4 @@
-// Simulacao do hardware para testar matrix.c no PC
+// Hardware simulation to test matrix.c on a PC
 #pragma once
 #include <stdint.h>
 #include <stdbool.h>

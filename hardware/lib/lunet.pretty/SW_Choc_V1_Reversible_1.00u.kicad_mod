@@ -1,6 +1,6 @@
 (footprint "SW_Choc_V1_Reversible_1.00u"
   (version 20241229) (generator "design_py") (layer "F.Cu")
-  (descr "Kailh Choc V1 (PG1350) 1.00u, soldavel nas duas faces, passo 18x17 mm") (tags "keyboard switch choc PG1350 reversible")
+  (descr "Kailh Choc V1 (PG1350) 1.00u, solderable on both faces, 18x17 mm pitch") (tags "keyboard switch choc PG1350 reversible")
   (property "Reference" "REF**" (at 0 -8.4 0) (layer "F.SilkS") (uuid "acb7dd82-6954-5af1-80d4-b155636188b8") (effects (font (size 1 1) (thickness 0.15))))
   (property "Value" "SW_Choc_V1_Reversible_1.00u" (at 0 8.4 0) (layer "F.Fab") (uuid "7dd83e05-e650-5694-95a5-c5cae4942357") (effects (font (size 1 1) (thickness 0.15))))
   (attr through_hole)

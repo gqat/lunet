@@ -1,6 +1,6 @@
 (footprint "D_DO-35_P7.62mm_Reversible"
   (version 20241229) (generator "design_py") (layer "F.Cu")
-  (descr "1N4148 DO-35 passo 7.62 mm, polaridade nas duas faces") (tags "diode reversible")
+  (descr "1N4148 DO-35 7.62 mm pitch, polarity on both faces") (tags "diode reversible")
   (property "Reference" "REF**" (at 0 -2 0) (layer "F.SilkS") (uuid "7320fdb7-7f3e-5950-b12a-940ffc7421ff") (effects (font (size 1 1) (thickness 0.15))))
   (property "Value" "D_DO-35_P7.62mm_Reversible" (at 0 2 0) (layer "F.Fab") (uuid "1131b085-3ce6-5f78-9d0c-1585af8b9d0c") (effects (font (size 1 1) (thickness 0.15))))
   (attr through_hole)

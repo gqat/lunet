@@ -2,7 +2,7 @@
 #pragma once
 #include "quantum.h"
 
-// Os tres fios de selecao: A0 e A1 do 74HC138 tambem sao SDA e SCL do display.
+// The three select wires: A0 and A1 of the 74HC138 double as SDA and SCL of the display.
 #define LUNET_SDA_PIN GP3
 #define LUNET_SCL_PIN GP4
 #define LUNET_A2_PIN GP5

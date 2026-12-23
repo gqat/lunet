@@ -1,4 +1,4 @@
-"""Le o netlist do KiCad e gera a tabela do hardware (as duas metades + cabo direto)."""
+"""Reads the KiCad netlist and generates the hardware table (both halves + straight cable)."""
 import sys,pathlib
 R=pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0,str(R/"tools"))
 from sexpr import *
@@ -9,12 +9,12 @@ inv={}
 for (r,p),v in P.items(): inv.setdefault(v,[]).append((r,p))
 gpio=lambda net:[int(p) for r,p in inv[net] if r=="U1" and p.isdigit()]
 def one(l): assert len(l)==1,l; return l[0]
-keys=[]                                     # por chave: (rede da linha, rede da coluna)
+keys=[]                                     # per key: (row net, column net)
 for i in range(1,24):
     assert P[(f"D{i}","1")] in (P[(f"SW{i}","1")],P[(f"SW{i}","2")])
     col=P[(f"SW{i}","2")]; assert P[(f"D{i}","1")]==P[(f"SW{i}","1")]; keys.append((P[(f"D{i}","2")],col))
-# cabo: pino n esquerdo = pad n; pino n direito = pad 10-n (conector no verso)
-cable={P[("J1",str(10-k))]:P[("J1",str(k))] for k in range(1,9)}   # rede direita -> rede esquerda
+# cable: left pin n = pad n; right pin n = pad 10-n (connector on the back)
+cable={P[("J1",str(10-k))]:P[("J1",str(k))] for k in range(1,9)}   # right net -> left net
 assert cable["GND"]=="GND" and cable["+3V3"]=="+3V3"
 assert P[("U2","16")]=="+3V3"==P[("U2","6")] and P[("U2","8")]=="GND"==P[("U2","4")]==P[("U2","5")]
 jp={}
@@ -25,7 +25,7 @@ sel=[one(gpio(cable[P[("U2",p)]])) for p in ("1","2","3")]
 def diode_row(net): return one([P[(r,"2")] for r,p in inv[net] if r[0]=="D" and p=="1"])
 L=[(one(gpio(r)),one(gpio(c))) for r,c in keys]
 assert P[("ENC1","C")]==P[("ENC1","S2")]
-keys=keys[:21]+[(diode_row(P[("ENC1",n)]),P[("ENC1","C")]) for n in ("A","B","S1")]   # direita: A, B, botao
+keys=keys[:21]+[(diode_row(P[("ENC1",n)]),P[("ENC1","C")]) for n in ("A","B","S1")]   # right: A, B, button
 D=[(one(gpio(cable[jp[r]])),Y[c]) for r,c in keys]
 assert P[("DS1","1")]=="GND" and P[("DS1","2")]=="+3V3"
 print("static const int SCL=%d,SDA=%d;"%tuple(one(gpio(cable[P[("DS1",p)]])) for p in ("3","4")))

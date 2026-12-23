@@ -6,7 +6,7 @@ oled_rotation_t oled_init_kb(oled_rotation_t rotation) {
     return oled_init_user(LUNET_OLED_ROTATION);
 }
 
-// Lua crescente de 24x24 a esquerda: disco externo menos disco deslocado
+// 24x24 crescent moon on the left: outer disc minus a shifted disc
 static void draw_moon(void) {
     for (int8_t y = 0; y < 24; y++) {
         for (int8_t x = 0; x < 24; x++) {

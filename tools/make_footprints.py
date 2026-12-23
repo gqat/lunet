@@ -31,7 +31,7 @@ def keycap(f,u,px=19.05,py=19.05):
     f.rect(-px*u/2,-py/2,px*u/2,py/2,"Dwgs.User",.1)
 def mx(u):
     s=f"{u:.2f}u"
-    f=FP(f"SW_MX_Hotswap_Reversible_{s}",f"Cherry MX {s}, soldavel (3/5 pinos) ou soquete Kailh CPG151101S11 em qualquer face, placa reversivel","keyboard switch MX hotswap reversible")
+    f=FP(f"SW_MX_Hotswap_Reversible_{s}",f"Cherry MX {s}, solderable (3/5 pins) or Kailh CPG151101S11 socket on either face, reversible board","keyboard switch MX hotswap reversible")
     f.npth(0,0,3.9878); f.npth(-5.08,0,1.7018); f.npth(5.08,0,1.7018)
     for sg in (1,-1):                       # sg=1: chave normal vista de cima gira 180
         f.pth("1",-3.81,2.54*sg,2.2,1.5); f.pth("2",2.54,5.08*sg,2.2,1.5)
@@ -49,7 +49,7 @@ def mx(u):
     f.model(M3+"SW_Cherry_MX_PCB.stp"); f.save()
 def choc(u):
     s=f"{u:.2f}u"
-    f=FP(f"SW_Choc_V1_Reversible_{s}",f"Kailh Choc V1 (PG1350) {s}, soldavel nas duas faces, passo 18x17 mm","keyboard switch choc PG1350 reversible")
+    f=FP(f"SW_Choc_V1_Reversible_{s}",f"Kailh Choc V1 (PG1350) {s}, solderable on both faces, 18x17 mm pitch","keyboard switch choc PG1350 reversible")
     f.npth(0,0,3.43); f.npth(-5.5,0,1.7); f.npth(5.5,0,1.7)
     # 1 (0,±5.9) e 2 (±5,3.8): pinos padrao, espelhados em y
     for sg in (1,-1):
@@ -59,7 +59,7 @@ def choc(u):
     keycap(f,u,18,17); f.text("${REFERENCE}",0,0,"F.Fab"); f.save()
 def cap(kind,u,px,py,top):
     s=f"{u:.2f}u"
-    f=FP(f"Keycap_{kind}_{s}",f"Gabarito de keycap {kind} {s} (sem cobre): celula, saia e topo","keycap outline","board_only exclude_from_pos_files exclude_from_bom")
+    f=FP(f"Keycap_{kind}_{s}",f"{kind} {s} keycap template (no copper): cell, skirt, and top","keycap outline","board_only exclude_from_pos_files exclude_from_bom")
     w=px*u
     f.rect(-w/2,-py/2,w/2,py/2,"Dwgs.User",.1)
     f.rect(-w/2+.45,-py/2+.45,w/2-.45,py/2-.45,"F.SilkS",.15)
@@ -67,7 +67,7 @@ def cap(kind,u,px,py,top):
     f.line(-1.5,0,1.5,0,"Dwgs.User",.1); f.line(0,-1.5,0,1.5,"Dwgs.User",.1); f.save()
 def mx_single(u):
     s=f"{u:.2f}u"
-    f=FP(f"SW_MX_Hotswap_{s}",f"Cherry MX {s} com soquete Kailh CPG151101S11 no verso","keyboard switch MX hotswap")
+    f=FP(f"SW_MX_Hotswap_{s}",f"Cherry MX {s} with Kailh CPG151101S11 socket on the back","keyboard switch MX hotswap")
     f.npth(0,0,3.9878); f.npth(-5.08,0,1.7018); f.npth(5.08,0,1.7018); f.npth(-3.81,-2.54,3); f.npth(2.54,-5.08,3)
     for n,x,y in (("1",-7.085,-2.54),("2",5.842,-5.08)): f.pad(n,"smd","roundrect",x,y,2.55,2.5,'"B.Cu" "B.Mask" "B.Paste"',None," (roundrect_rratio 0.1)")
     f.line(-4.9,-6.2,-4.9,-4.3,"B.SilkS"); f.rect(-5.1,-6.9,4.6,-1,"B.Fab",.1)
@@ -79,7 +79,7 @@ for u in (1,1.25,1.5,2): mx(u); cap("MX_XDA",u,19.05,19.05,2.4)
 for u in (1,1.5): choc(u); cap("Choc_MBK",u,18,17,1.6)
 
 # RP2040-Zero em barra de pinos (USB para cima); laterais mais GP9 e GP10
-f=FP("RP2040_Zero_THT","Waveshare RP2040-Zero em soquete/barra 2.54 mm, laterais mais GP9 e GP10","RP2040 Zero")
+f=FP("RP2040_Zero_THT","Waveshare RP2040-Zero on 2.54 mm headers, side pins plus GP9 and GP10","RP2040 Zero")
 for i,n in enumerate(["5V","GND","3V3","29","28","27","26","15","14"]):
     f.pth(n,-7.62,-10.16+2.54*i,1.6,1,"rect" if i==0 else "circle")
     f.text(n,-5.4,-10.16+2.54*i,"F.Fab",.8)
@@ -90,7 +90,7 @@ f.line(-8.9,-11,-8.9,11.5,"F.SilkS"); f.line(8.9,-11,8.9,11.5,"F.SilkS")
 
 for s in (-1,1): f.rect(6.6*s,-11.3,9.25*s,11.3,"F.CrtYd",.05)
 f.save(13,14.5)
-f=FP("Encoder_EC11_Switch","Encoder EC11 com botao, abas compactas para compartilhar a area com switches MX","rotary encoder EC11")
+f=FP("Encoder_EC11_Switch","EC11 encoder with button, compact tabs to share the area with MX switches","rotary encoder EC11")
 for n,x in (("B",-2.5),("C",0),("A",2.5)): f.pth(n,x,-7.5,1.7,1)
 for n,x in (("S1",-2.5),("S2",2.5)): f.pth(n,x,7,1.7,1)
 for x in (-5.6,5.6): f.pad("MP","thru_hole","oval",x,0,1.9,3.2,'"*.Cu" "*.Mask"',"oval 1.4 2.7",' (remove_unused_layers no)')
@@ -98,7 +98,12 @@ f.rect(-5.85,-6.6,5.85,6,"F.Fab",.1);
 f.circle(0,0,3,"F.Fab",.1); 
 # sem courtyard: divide a area com SW23 e U1, que so existem na outra metade
 f.save(-9.3,9)
-f=FP("D_DO-35_P7.62mm_Reversible","1N4148 DO-35 passo 7.62 mm, polaridade nas duas faces","diode reversible")
+f=FP("OLED_0.49in_64x32_I2C","0.49 in 64x32 I2C OLED module, 14.85 x 16.6 mm, 4 pins at 2.54 mm: GND VCC SCL SDA","OLED SSD1306 display")
+for i in range(4): f.pth(str(i+1),-3.81+2.54*i,0,1.5,.9,"rect" if i==0 else "circle")
+f.rect(-7.425,-1.5,7.425,15.1,"F.Fab",.1); f.rect(-5.6,4,5.6,9.6,"F.Fab",.1)
+# sem courtyard: na outra metade a area e de SW22 e U1
+f.save(-3,17)
+f=FP("D_DO-35_P7.62mm_Reversible","1N4148 DO-35 7.62 mm pitch, polarity on both faces","diode reversible")
 f.pth("1",0,0,1.6,.8,"rect"); f.pth("2",7.62,0,1.6,.8)
 for L in "FB":
     f.rect(1.7,-1,5.9,1,f"{L}.SilkS"); f.rect(1.9,-.9,2.5,.9,f"{L}.SilkS",.3); f.rect(-1,-1.15,8.6,1.15,f"{L}.CrtYd",.05)
@@ -106,7 +111,7 @@ f.rect(1.8,-.95,5.8,.95,"F.Fab",.1)
 f.model("${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-35_SOD27_P7.62mm_Horizontal.step"); f.save(-2,2)
 
 # RJ45: 9 furos servem o conector na frente (pino n = furo n) e no verso (pino n = furo 10-n)
-f=FP("RJ45_8P8C_Reversible","RJ45 8P8C horizontal THT montavel nas duas faces; furos compartilhados; slots aceitam versao com ou sem blindagem","RJ45 8P8C reversible")
+f=FP("RJ45_8P8C_Reversible","Horizontal THT 8P8C RJ45, mountable on either face; shared holes; slots fit shielded and unshielded parts","RJ45 8P8C reversible")
 for k in range(9): f.pth(str(k+1),1.27*k,-2.54*(k%2),1.5,.9,"rect" if k in (0,8) else "circle")
 for x in (-.635,10.795): f.pad("","np_thru_hole","oval",x,6.35,4.52,3.25,'"*.Cu" "*.Mask"',"oval 4.52 3.25")
 for x in (-2.69,12.85): f.pad("SH","thru_hole","oval",x,9.4,3.7,2.1,'"*.Cu" "*.Mask"',"oval 2.87 1.6",' (remove_unused_layers no)')

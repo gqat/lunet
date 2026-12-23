@@ -1,6 +1,6 @@
 (footprint "SW_MX_Hotswap_1.00u"
   (version 20241229) (generator "design_py") (layer "F.Cu")
-  (descr "Cherry MX 1.00u com soquete Kailh CPG151101S11 no verso") (tags "keyboard switch MX hotswap")
+  (descr "Cherry MX 1.00u with Kailh CPG151101S11 socket on the back") (tags "keyboard switch MX hotswap")
   (property "Reference" "REF**" (at 0 -8.4 0) (layer "F.SilkS") (uuid "51e33d1e-27fd-53f9-9f5d-458b5ffcd920") (effects (font (size 1 1) (thickness 0.15))))
   (property "Value" "SW_MX_Hotswap_1.00u" (at 0 8.4 0) (layer "F.Fab") (uuid "79604b05-4bd6-5910-8e0c-30f6ec603cc2") (effects (font (size 1 1) (thickness 0.15))))
   (attr through_hole)

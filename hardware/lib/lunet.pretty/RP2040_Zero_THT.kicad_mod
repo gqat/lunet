@@ -1,6 +1,6 @@
 (footprint "RP2040_Zero_THT"
   (version 20241229) (generator "design_py") (layer "F.Cu")
-  (descr "Waveshare RP2040-Zero em soquete/barra 2.54 mm, laterais mais GP9 e GP10") (tags "RP2040 Zero")
+  (descr "Waveshare RP2040-Zero on 2.54 mm headers, side pins plus GP9 and GP10") (tags "RP2040 Zero")
   (property "Reference" "REF**" (at 0 13 0) (layer "F.SilkS") (uuid "5597e9c5-0a4d-52c0-89fa-3e25a282eb77") (effects (font (size 1 1) (thickness 0.15))))
   (property "Value" "RP2040_Zero_THT" (at 0 14.5 0) (layer "F.Fab") (uuid "c11a9cac-9d5d-5cc1-9511-796aaa8d5b98") (effects (font (size 1 1) (thickness 0.15))))
   (attr through_hole)

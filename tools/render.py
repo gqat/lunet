@@ -76,6 +76,7 @@ def moon2d(r):
     for i in range(65): q=(2*math.pi-ti)-(2*math.pi-2*ti)*i/64; P.append((d+ri*math.cos(q),ri*math.sin(q)))
     return P
 M["floor"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=.18
+M["glass"]=mat("glass",(.001,.001,.0015),.12,0,.5); M["glow"]=mat("glow",(1,1,1),.5); _g=M["glow"].node_tree.nodes["Principled BSDF"]; _g.inputs["Emission Color"].default_value=(.75,.86,1,1); _g.inputs["Emission Strength"].default_value=2.2
 M["black"]=mat("black",(.002,.002,.003),1); M["black"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=0
 def skin(o,left):
     """aplica o render da placa (build/skin-*.png, sem fundo) na face de cima"""
@@ -90,10 +91,10 @@ def skin(o,left):
                 c=me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv=((c.x-x0)/(x1-x0),(c.y-y0)/(y1-y0))
 def half(left,ex=0,press=None,turn=0):
     """ex: 0 montado, 1 explodido"""
-    side="esquerda" if left else "direita"; sg=1 if left else -1
+    side="left" if left else "right"; sg=1 if left else -1
     root=bpy.data.objects.new("half",None); C.objects.link(root); X=lambda x:sg*x
     stl(f"lunet_base_{side}.stl",M["case"],root)
-    pl=stl(f"lunet_placa_{side}.stl",M["plate"],root); pl.location.z=PLATE+ex*42
+    pl=stl(f"lunet_plate_{side}.stl",M["plate"],root); pl.location.z=PLATE+ex*42
     import json
     pts=json.load(open(ROOT/"build/outline.json")); b=bmesh.new()
     f=b.faces.new([b.verts.new((X(x),-y,0)) for x,y in pts]); r=bmesh.ops.extrude_face_region(b,geom=[f])
@@ -117,6 +118,18 @@ def half(left,ex=0,press=None,turn=0):
         e=rbox("enc",11.7,12.6,6.5,.4,M["metal"],root,3); e.location=(X(ENC[0]),-ENC[1],ZP+1.6+3.2+up)
         sh=cyl("shaft",3,12,M["metal"],root,.3); sh.location=(X(ENC[0]),-ENC[1],ZP+1.6+11+up)
         kn=part("knob",M["accent"],root); kn.location=(X(ENC[0]),-ENC[1],ZP+1.6+8.6+ex*78); kn.rotation_euler.z=-turn
+        # display OLED: modulo, vidro e o que o firmware mostra
+        ox,oy,oz=X(OLED[0]),-(OLED[1]-1.5+OLED_BOX[1]/2),ZP+1.6+OLED_UP+up
+        so=rbox("soq",10.2,2.5,OLED_UP,.1,M["dark"],root,1); so.location=(ox,-OLED[1],oz-OLED_UP/2)
+        o=rbox("oled",*OLED_BOX,1.2,.15,M["pcb"],root,2); o.location=(ox,oy,oz+.6)
+        o=rbox("vidro",14.4,11.5,1.4,.2,M["glass"],root,3); o.location=(ox,oy-.6,oz+1.9)
+        bb=bmesh.new(); bb.faces.new([bb.verts.new((px*math.cos(.5)-py*math.sin(.5),px*math.sin(.5)+py*math.cos(.5),0)) for px,py in moon2d(1.9)]); me=bpy.data.meshes.new("om"); bb.to_mesh(me)
+        for p in me.polygons:
+            if p.normal.z<0: p.flip()
+        o=obj("om",me,M["glow"],root); o.location=(ox-3.2,oy-.4,oz+2.63)
+        tc=bpy.data.curves.new("ot",'FONT'); tc.body="BASE"; tc.size=2.5; tc.materials.append(M["glow"]); tc.align_y='CENTER'
+        if FONT: tc.font=FONT
+        o=bpy.data.objects.new("ot",tc); C.objects.link(o); o.parent=root; o.location=(ox-.6,oy-.4,oz+2.63)
         mk=rbox("mark",1.1,4.2,.3,.12,M["black"],kn,2); mk.location=(0,4.4,11.2)
     elif ex>.02 or True:
         mc=rbox("mcu",18,23.5,1.0,.3,M["chip"],root,2); mc.location=(X(MCU[0]),-MCU[1],ZP-3+up*.5-ex*0)

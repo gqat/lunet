@@ -1,6 +1,6 @@
 (footprint "Keycap_Choc_MBK_1.00u"
   (version 20241229) (generator "design_py") (layer "F.Cu")
-  (descr "Gabarito de keycap Choc_MBK 1.00u (sem cobre): celula, saia e topo") (tags "keycap outline")
+  (descr "Choc_MBK 1.00u keycap template (no copper): cell, skirt, and top") (tags "keycap outline")
   (property "Reference" "REF**" (at 0 -8.4 0) (layer "F.SilkS") (uuid "0846712c-d57f-5821-ad17-99c44a6cb7b8") (effects (font (size 1 1) (thickness 0.15))))
   (property "Value" "Keycap_Choc_MBK_1.00u" (at 0 8.4 0) (layer "F.Fab") (uuid "46906e8b-ac1f-5d2c-9135-fb84ed4f6c57") (effects (font (size 1 1) (thickness 0.15))))
   (attr board_only exclude_from_pos_files exclude_from_bom)

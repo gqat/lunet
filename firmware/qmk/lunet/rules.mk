@@ -1,4 +1,4 @@
 SRC += matrix.c oled_link.c
 OLED_TRANSPORT = custom
-# o oled_driver.c do QMK deixa funcoes weak sem return quando o transporte e "custom"; oled_link.c substitui todas
+# QMK's oled_driver.c leaves weak functions without a return when the transport is "custom"; oled_link.c overrides them all
 EXTRAFLAGS += -Wno-error=return-type

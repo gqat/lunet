@@ -30,7 +30,10 @@ DIODE_DY = 9.5
 # zona interna: esquerda = 2 teclas em cima e MCU embaixo; direita = encoder
 ZX = 5*U                    # centro da zona, um passo depois da coluna interna
 ZY = STAGGER[5]             # alinhada com a coluna interna
-EXTRA = [("SW22", 0, 7, ZX, ZY, -90.0), ("SW23", 1, 7, ZX, ZY+U, -90.0)]
+EXTRA = [("SW22", 0, 7, ZX, ZY, 90.0), ("SW23", 1, 7, ZX, ZY+U, -90.0)]
+OLED = (ZX, ZY-8.6)         # fileira de 4 pinos do display de 0,49 pol; so na direita, acima do encoder
+OLED_BOX = (14.85, 16.6)    # modulo de 64x32; os pinos ficam a 1.5 mm da borda de cima
+OLED_UP = 11.0              # placa ate o modulo: soquete 1x4 de 8.5 mm + plastico da barra; assim o knob nao tapa a tela
 ENC = (ZX, ZY+16.6)         # unica faixa sem colisao de furos perto da linha de repouso
 MCU = (ZX, ZY+2.2)          # face B, USB na borda de cima
 RJ = (90.4, ZY+U+22.9)      # pino k=0; abertura para +x
@@ -49,4 +52,5 @@ for i, g in enumerate([0, 1, 2]): GPIO[g] = f"ROW{i}"
 for g, n in zip([3, 4, 5, 6, 7, 8], ["L2", "L3", "L4", "L6", "L7", "L8"]): GPIO[g] = n
 GPIO[9], GPIO[10] = "COL6", "COL7"
 # esquerda: A0=L2 A1=L3 A2=L4, linhas remotas R0=L8 R1=L7 R2=L6
+# display (direita): SDA=A0 e SCL=A1 do 74HC138, ou seja L2 e L3 vistos da esquerda
 # direita (placa virada) o pino n do cabo cai na rede L(10-n)

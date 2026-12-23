@@ -1,6 +1,6 @@
 (footprint "SW_MX_Hotswap_Reversible_1.25u"
   (version 20241229) (generator "design_py") (layer "F.Cu")
-  (descr "Cherry MX 1.25u, soldavel (3/5 pinos) ou soquete Kailh CPG151101S11 em qualquer face, placa reversivel") (tags "keyboard switch MX hotswap reversible")
+  (descr "Cherry MX 1.25u, solderable (3/5 pins) or Kailh CPG151101S11 socket on either face, reversible board") (tags "keyboard switch MX hotswap reversible")
   (property "Reference" "REF**" (at 0 -8.4 0) (layer "F.SilkS") (uuid "4470a9a5-3e11-5eb3-8b7c-5cd015618ae0") (effects (font (size 1 1) (thickness 0.15))))
   (property "Value" "SW_MX_Hotswap_Reversible_1.25u" (at 0 8.4 0) (layer "F.Fab") (uuid "7b3e17fe-52be-5685-a4b6-8ba62e54c691") (effects (font (size 1 1) (thickness 0.15))))
   (attr through_hole)

@@ -17,7 +17,7 @@ for i,(ref,r,c,x,y,a) in enumerate(KEYS):
     pos[ref]=(x,y,a,"F")
     dx,dy=rot(3.81,DIODE_DY,a); pos[f"D{i+1}"]=(x+dx,y+dy,a+180,"F")
 for ref,r,c,x,y,a in EXTRA: pos[ref]=(x,y,a,"F")
-pos["ENC1"]=(*ENC,180,"B"); pos["U1"]=(*MCU,180,"B"); pos["J1"]=(*RJ,90,"F")
+pos["ENC1"]=(*ENC,180,"B"); pos["DS1"]=(*OLED,180,"B"); pos["U1"]=(*MCU,180,"B"); pos["J1"]=(*RJ,90,"F")
 pos["U2"]=(96.2,SVC,90,"B"); pos["C1"]=(102.9,SVC,90,"B")
 for i in range(3): pos[f"R{i+1}"]=(RJ[0]+5.4+2.3*i,RJ[1]-5.08,90,"B")
 for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(91.9+4.75*i,SVC-2,0,"F")
@@ -78,6 +78,7 @@ def brand(l):
     left(f"{TITLE} R{REV}",2.5,-.7,1.0,.16)
     left(f"MADE BY {AUTHOR}",2.5,.85,.8,.12)
 for l in (FS,BS): brand(l)
+txt("GND",OLED[0]+4.6,OLED[1]+1.7,BS,.8)
 txt("RIGHT",102.1,SVC+1.6,FS,.8); txt("ONLY",102.1,SVC+2.9,FS,.8)
 b.SetCopperLayerCount(2)
 for l in (pn.F_Cu,pn.B_Cu):
@@ -88,7 +89,7 @@ for l in (pn.F_Cu,pn.B_Cu):
     xs=[p[0] for p in pts]; ys=[p[1] for p in pts]
     for q in ((min(xs),min(ys)),(max(xs),min(ys)),(max(xs),max(ys)),(min(xs),max(ys))): o.Append(V(*q))
     b.Add(z)
-b.GetTitleBlock().SetTitle(f"{TITLE} - teclado split 44 teclas + encoder"); b.GetTitleBlock().SetRevision(REV)
+b.GetTitleBlock().SetTitle(f"{TITLE} - 44-key split keyboard + encoder"); b.GetTitleBlock().SetRevision(REV)
 b.BuildListOfNets()
 pn.SaveBoard(str(HW/f"{NAME}.kicad_pcb"),b,True)
 # copia so para o roteador: borda recuada e slots do RJ45 maiores garantem 0.4 mm ate o recorte

@@ -1,6 +1,6 @@
 (footprint "Keycap_MX_XDA_1.50u"
   (version 20241229) (generator "design_py") (layer "F.Cu")
-  (descr "Gabarito de keycap MX_XDA 1.50u (sem cobre): celula, saia e topo") (tags "keycap outline")
+  (descr "MX_XDA 1.50u keycap template (no copper): cell, skirt, and top") (tags "keycap outline")
   (property "Reference" "REF**" (at 0 -8.4 0) (layer "F.SilkS") (uuid "223d5cc1-7fdc-5ce0-83ef-92df4af08c0a") (effects (font (size 1 1) (thickness 0.15))))
   (property "Value" "Keycap_MX_XDA_1.50u" (at 0 8.4 0) (layer "F.Fab") (uuid "eeb88259-f997-5085-8721-c13aebd479cb") (effects (font (size 1 1) (thickness 0.15))))
   (attr board_only exclude_from_pos_files exclude_from_bom)

@@ -7,7 +7,7 @@ enum layers { BASE, NAV, NUM, FUN };
 #define ENT_NUM LT(NUM, KC_ENT)
 #define WIN_FUN LT(FUN, KC_LGUI)
 
-// Linhas 1 e 2 da esquerda terminam nas teclas internas; a linha 2 da direita comeca no botao do encoder.
+// Left rows 1 and 2 end at the inner keys; right row 2 starts at the encoder button.
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [BASE] = LAYOUT(
         KC_TAB,  KC_Q,         KC_W,         KC_E,         KC_R,         KC_T, KC_MPLY,          KC_Y, KC_U,         KC_I,         KC_O,         KC_P,            KC_LBRC,
@@ -35,10 +35,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     )
 };
 
-// Encoder por camada: (anti-horario, horario)
+// Encoder per layer: (counterclockwise, clockwise)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [BASE] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},          // volume
-    [NAV]  = {ENCODER_CCW_CW(MS_WHLU, MS_WHLD)},          // rolagem da pagina
-    [NUM]  = {ENCODER_CCW_CW(C(S(KC_TAB)), C(KC_TAB))},   // troca de aba
-    [FUN]  = {ENCODER_CCW_CW(KC_BRID, KC_BRIU)}           // brilho da tela
+    [NAV]  = {ENCODER_CCW_CW(MS_WHLU, MS_WHLD)},          // page scroll
+    [NUM]  = {ENCODER_CCW_CW(C(S(KC_TAB)), C(KC_TAB))},   // switch tabs
+    [FUN]  = {ENCODER_CCW_CW(KC_BRID, KC_BRIU)}           // screen brightness
 };

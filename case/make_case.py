@@ -36,6 +36,12 @@ def plate(left):
     ks=KEYS+(EXTRA if left else [])
     for _,_,_,x,y,a in ks: p=p.cut(cq.Workplane("XY").transformed(offset=(x,-y,0),rotate=(0,0,a)).rect(14,14).extrude(1.5))
     if not left: p=p.cut(cq.Workplane("XY").center(ENC[0],-ENC[1]).rect(13.4,14.6).extrude(1.5))
+    if not left:      # janela do display, aberta ate a parede do case
+        p=p.cut(blk(OLED[0]-OLED_BOX[0]/2-.3,OLED[0]+OLED_BOX[0]/2+.3,OLED[1]-9,OLED[1]-1.5+OLED_BOX[1]+.3,0,2))
+        # moldura de tres lados em volta do display elevado; o lado do knob fica aberto
+        xi=OLED_BOX[0]/2+.3; y0=OLED[1]-1.75; y1=OLED[1]-1.5+OLED_BOX[1]; top=OLED_UP+2.6-3.5
+        for sx in (-1,1): p=p.union(blk(*sorted((OLED[0]+sx*xi,OLED[0]+sx*(xi+1))),y0,y1,0,top))
+        p=p.union(blk(OLED[0]-xi-1,OLED[0]+xi+1,y0-1.2,y0,1.6,top))
     for x,y in HOLES: p=p.cut(cq.Workplane("XY").center(x,-y).circle(2.1).extrude(1.5))
     return p
 def wedge(deg=10):
@@ -54,7 +60,7 @@ def wedge(deg=10):
 def export(o,n,left):
     v=o.val(); assert o.solids().size()==1 and v.isValid(),(n,o.solids().size())
     bb=v.BoundingBox(); print(f"{n} {'E' if left else 'D'}: {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm, {v.Volume()/1000*1.24:.0f} g PLA")
-    cq.exporters.export(o if left else o.mirror("YZ"),str(OUT/f"lunet_{n}_{'esquerda' if left else 'direita'}.stl"),tolerance=.05,angularTolerance=.2)
+    cq.exporters.export(o if left else o.mirror("YZ"),str(OUT/f"lunet_{n}_{'left' if left else 'right'}.stl"),tolerance=.05,angularTolerance=.2)
 if __name__=="__main__":
-    for left in (True,False): export(tray(left),"base",left); export(plate(left),"placa",left)
-    for left in (True,False): export(wedge(),"cunha10",left)
+    for left in (True,False): export(tray(left),"base",left); export(plate(left),"plate",left)
+    for left in (True,False): export(wedge(),"wedge10",left)

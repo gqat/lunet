@@ -1,10 +1,8 @@
-<p align="center"><img src="docs/img/hero.jpg" alt="Lunet，带旋钮编码器的 38 键分体机械键盘" width="100%"></p>
+<p align="center"><img src="docs/img/capa.png" alt="Lunet，带旋钮编码器的 44 键分体机械键盘" width="100%"></p>
 
-<h1 align="center">Lunet</h1>
+<p align="center">带旋钮编码器的 44 键分体机械键盘。单主控、一根网线互联，左右手共用同一块 PCB。</p>
 
-<p align="center">带旋钮编码器的 38 键分体机械键盘。单主控、一根网线互联，左右手共用同一块 PCB。</p>
-
-<p align="center"><a href="README.md">Português</a> · <a href="README.en.md">English</a> · <b>简体中文</b></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <b>简体中文</b></p>
 
 <p align="center">
   <a href="https://github.com/gqat/lunet/actions/workflows/firmware.yml"><img src="https://github.com/gqat/lunet/actions/workflows/firmware.yml/badge.svg" alt="固件构建"></a>
@@ -14,20 +12,23 @@
 </p>
 
 > [!IMPORTANT]
-> **rev 2.0 尚未打样制造。** 该设计已通过 ERC、DRC 及矩阵仿真，但目前还没有实物原型，页面中的图片均为渲染图。批量下单前请对照 PCB 核对元器件。
+> **rev 3.0 尚未打样制造。** 该设计已通过 ERC、DRC 及矩阵仿真，但目前还没有实物原型，页面中的图片均为渲染图。批量下单前请对照 PCB 核对元器件。
 
 ## 概览
 
 | | |
 |---|---|
-| **按键** | 38 键：每侧 3×5 加 3 颗拇指键，左手另有 2 颗内侧按键 |
+| **按键** | 44 键：每侧 3×6 加 3 颗拇指键，左手另有 2 颗内侧按键 |
 | **旋钮编码器** | 右手配备带按压开关的 EC11：默认控制音量与静音，支持按层自定义 |
+| **显示屏** | 旋钮上方的 0.49 英寸 OLED（64×32）：显示当前层、修饰键与 Caps Lock，可选装 |
 | **轴体** | MX 轴，19.05 mm 间距，热插拔 |
 | **主控** | 1 块 RP2040-Zero，仅左手 |
 | **互联方式** | 8 芯直通网线（RJ45） |
-| **PCB** | 正反通用，2 层板，115.1 × 100.2 mm |
+| **PCB** | 正反通用，2 层板，134.1 × 100.2 mm |
 | **固件** | QMK，支持 VIA |
-| **外壳** | 3D 打印，每侧通过 6 颗 M2 螺丝固定 |
+| **外壳** | 3D 打印，每侧通过 7 颗 M2 螺丝固定 |
+
+<p align="center"><img src="docs/img/hero.jpg" alt="Lunet，带旋钮编码器的 44 键分体机械键盘" width="100%"></p>
 
 <p align="center"><img src="docs/img/use.gif" alt="按键触发与旋钮编码器旋转演示" width="80%"></p>
 
@@ -45,14 +46,14 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 
 | | Corne v4.1 | Cheapino v2 | **Lunet** |
 |---|---|---|---|
-| 按键数 | 42 至 46 | 36 | **38 + 旋钮编码器** |
+| 按键数 | 42 至 46 | 36 | **44 + 旋钮编码器** |
 | 列错位，从小指列至内侧列（mm） | 7.2 / 2.4 / 0 / 2.4 / 4.8 | 16.4 / 6.4 / 0 / 6.4 / 8.9 | **15 / 6 / 0 / 6 / 9** |
 | 主控 | 2 块，直接焊接在板上 | 1 块 | **1 块** |
 | 互联接口 | TRRS | RJ45 | **RJ45** |
 | PCB | 左右分板 | 正反通用 | **正反通用** |
 | 右手扫描方案 | 独立主控 | 双工矩阵 | **74HC138 译码器，每个按键一颗二极管** |
 
-**为什么使用 74HC138？** 一根网线有 8 根芯线，而右手侧需要 6 列按键、3 行以及旋钮编码器。Lunet 用 3 根线选择列、3 根线回传行信号、2 根线给译码器供电；旋钮编码器直接占用第 7 列，无需额外芯线。
+**为什么使用 74HC138？** 一根网线有 8 根芯线，而右手侧需要 7 列按键、3 行以及旋钮编码器。Lunet 用 3 根线选择列、3 根线回传行信号、2 根线给译码器供电；旋钮编码器直接占用第 8 列，无需额外芯线。显示屏在两次扫描之间借用其中两根选择线作为 SDA 与 SCL：扫描顺序每次只改变一根线，不会形成 I2C 命令。
 
 <p align="center"><img src="docs/img/explode.gif" alt="爆炸图：键帽、轴体、定位板、PCB 与底壳" width="80%"></p>
 
@@ -60,10 +61,10 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 
 | 左手顶面 | 右手顶面 |
 |---|---|
-| ![PCB，F 面](docs/img/pcb-esquerda.png) | ![PCB，B 面](docs/img/pcb-direita.png) |
+| ![PCB，F 面](docs/img/pcb-left.png) | ![PCB，B 面](docs/img/pcb-right.png) |
 
 - [Gerber 文件](hardware/fabrication/lunet-gerbers.zip)：2 层板，1.6 mm 板厚，哑光黑阻焊
-- [原理图 PDF](docs/esquematico.pdf)
+- [原理图 PDF](docs/schematic.pdf)
 - [1:1 打印纸模](docs/layout-1-1.pdf)
 - [外壳文件（STL）](case/stl)
 
@@ -86,13 +87,14 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 |---|---:|
 | 轴体，2 套 | 149.86 |
 | XDA 高度 PBT 键帽 | 61.76 |
-| 热插拔轴座 | 35.00 |
+| 热插拔轴座 | 41.00 |
 | RP2040-Zero | 34.44 |
 | 旋钮编码器及旋钮帽 | 20.00 |
-| 接插件、半导体器件、网线及螺丝 | 53.00 |
+| 0.49 英寸 OLED 显示屏 | 30.00 |
+| 接插件、半导体器件、网线及螺丝 | 54.00 |
 | 巴西境内运费 | 40.00 |
-| 5 片 PCB，含运费与税费 | 156 至 249 |
-| **合计** | **550 至 643** |
+| 5 片 PCB，含运费与税费 | 177 至 283 |
+| **合计** | **608 至 714** |
 
 一批 5 片 PCB 足够组装两把键盘。[物料清单（BOM）](docs/bom.csv)中区分了实查价格与估算项。
 
@@ -101,6 +103,8 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 ## 固件
 
 ![键位图](docs/img/keymap.svg)
+
+外侧列左手为 Tab、Ctrl、Shift，右手为 `[`、`'`、Shift。
 
 每次 [GitHub Actions](https://github.com/gqat/lunet/actions/workflows/firmware.yml) 构建都会发布 `.uf2` 固件文件。烧录时按住 **BOOT** 键的同时插入 USB，再将文件复制到 `RPI-RP2` 磁盘即可。
 
@@ -123,7 +127,7 @@ qmk compile -kb lunet -km default
 ## 验证
 
 - ERC、DRC 以及原理图与 PCB 一致性检查均无报错、无悬空未连网络。
-- 测试程序直接解析 KiCad 网表，对左右两半、互联线缆和译码器进行仿真，并运行实际的 `matrix.c`：共完成 112,191 次扫描，覆盖 1 至 4 键同时触发的全部组合，无鬼键。
+- 测试程序直接解析 KiCad 网表，对左右两半、互联线缆和译码器进行仿真，并运行实际的 `matrix.c`：共完成 195,442 次扫描，覆盖 1 至 4 键同时触发的全部组合，无鬼键，扫描与显示屏互不干扰。
 - 每次变更都会自动触发固件编译。
 
 ## 仓库结构
