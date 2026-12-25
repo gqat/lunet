@@ -1,7 +1,5 @@
 # Comparison and origins
 
-**English** · [Português](comparison.pt-BR.md) · [简体中文](comparison.zh-CN.md)
-
 Lunet grew out of comparing 14 split keyboards, with measurements taken from each project's published files or, when none were available, from the [Split Keyboard Compare](https://github.com/jhelvy/splitKbCompare). Every decision has an origin:
 
 | Decision | Reference |

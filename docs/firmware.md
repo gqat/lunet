@@ -1,7 +1,5 @@
 # Firmware manual
 
-**English** · [Português](firmware.pt-BR.md) · [简体中文](firmware.zh-CN.md)
-
 ## Install and remap
 
 Download the `.uf2` file from the [latest release](https://github.com/gqat/lunet/releases/latest). To flash, hold **BOOT** while plugging in the USB cable and copy the file onto the `RPI-RP2` drive.

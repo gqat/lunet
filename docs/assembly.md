@@ -31,7 +31,7 @@ F1 is required: the cable is powered through it. D25 and D26 protect the cable l
 - **RJ45:** 8P8C, 90°, THT, Amphenol 54602 / Ninigi GE footprint: two rows of 4 pins at 2.54 mm pitch and two 3.2 mm locating pegs spaced 11.43 mm apart. Models with LEDs do not fit. Prefer the unshielded plastic version.
 - **Switches:** 5-pin.
 - **RP2040-Zero:** version without pre-soldered headers.
-- **Encoder:** push-button EC11, 5-pin, 15 mm shaft. Both 20 clicks/20 pulses and 30 clicks/15 pulses work; the second needs a setting (see the README).
+- **Encoder:** push-button EC11, 5-pin, 15 mm shaft. Both 20 clicks/20 pulses and 30 clicks/15 pulses work; the second needs a setting (see the [firmware manual](firmware.md#encoder)).
 - **Knob:** 14 mm in diameter at most, for a 6 mm shaft. A wider one rubs against the Print Screen keycap.
 
 ## Step by step

@@ -1,6 +1,6 @@
 # Contributing
 
-Issues and pull requests are welcome in English, Portuguese or Chinese.
+Issues and pull requests are welcome in English.
 
 **The most useful contribution is a [build report](https://github.com/gqat/lunet/issues/new?template=build-report.yml).** No Lunet has been confirmed working yet: which parts fit, what you measured and what confused you matter more than code.
 
@@ -32,7 +32,5 @@ KICAD_BIN=/usr/bin KICAD_PY=python3 PY=python3 bash tools/check.sh
 | `firmware/` | the commands of the `matrix-test` job in [`firmware.yml`](.github/workflows/firmware.yml): any C compiler, no keyboard needed |
 
 GitHub runs the same checks on every pull request. A firmware fix should come with a test that fails without it: the tests in `firmware/test/` run the real firmware against a simulated board.
-
-A change in the text of `docs/assembly.md` also goes in the `.pt-BR` and `.zh-CN` versions. If you do not write one of the languages, say so in the pull request.
 
 Contributions are published under the licenses of the project: [CERN-OHL-P v2](LICENSE) for hardware and documentation, [GPL-2.0-or-later](firmware/LICENSE) for firmware.
