@@ -14,7 +14,7 @@
 </p>
 
 > [!IMPORTANT]
-> **A rev 3.2 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
+> **A rev 3.3 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
 
 ## Visão geral
 
@@ -57,8 +57,8 @@ O Lunet nasceu da comparação de 14 teclados split, com medidas tiradas dos arq
 | Ligação | TRRS | RJ45 | **RJ45** |
 | Placa | uma por lado | reversível | **reversível** |
 | Leitura da metade direita | controlador próprio | matriz duplex | **decodificador 74HC138, um diodo por tecla** |
-| Solda | projetado para montagem de fábrica (arquivos JLCPCB publicados); à mão só os encoders e o display opcionais | à mão: diodos (SMD ou de furo), módulo, encoder, RJ45, jumpers e switches ou soquetes | **à mão, com SMD: diodos, resistores, fusível, ESD, decodificador, módulo, encoder, RJ45, jumpers e soquetes ou switches** |
-| Proteção das linhas do cabo | nenhuma (o ESD fica no USB) | nenhuma na placa | **fusível rearmável e arranjos ESD** |
+| Solda | projetado para montagem de fábrica (arquivos JLCPCB publicados); à mão só os encoders e o display opcionais | à mão: diodos (SMD ou de furo), módulo, encoder, RJ45, jumpers e switches ou soquetes | **você escolhe: todas as peças SMD, incluindo os diodos de tecla, na fábrica (arquivos JLCPCB publicados) ou à mão; módulo, encoder, RJ45, jumpers e soquetes ou switches à mão** |
+| Proteção das linhas do cabo | nenhuma (o ESD fica no USB) | nenhuma na placa | **fusível rearmável e supressores ESD** |
 | Achar erro de montagem | o guia de montagem não trata | apertar cada tecla no Vial | **autodiagnóstico diz a peça a conferir** |
 | Remapear sem compilar | VIA e Vial | Vial | **VIA (sem Vial)** |
 
@@ -90,15 +90,14 @@ Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da 
 |---|---|---|
 | Space | NAV | setas, Home/End, página acima e abaixo, mídia, mouse, copiar e colar |
 | Enter | NUM | números na direita, símbolos na esquerda |
-| Win | FUN | F1 a F12, display, autodiagnóstico, modo de gravação e o LED do módulo |
+| Win | FUN | F1 a F12, display, autodiagnóstico, e modo de gravação |
 
 Baixe o arquivo `.uf2` na [versão mais recente](https://github.com/gqat/lunet/releases/latest). Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
 
 | Variante | Para quem |
 |---|---|
 | `default` | computador em layout americano |
-| `via` | a mesma, editável no [VIA](https://usevia.app) |
-| `abnt2` | computador em Português (Brasil ABNT2): os símbolos da camada NUM e a `/` saem certos, e `"`, `'` e `;` ficam na coluna externa da NUM. Também editável no VIA |
+| `abnt2` | computador em Português (Brasil ABNT2): os símbolos da camada NUM e a `/` saem certos, e `"`, `'` e `;` ficam na coluna externa da NUM |
 
 Para entrar no modo de gravação pelo teclado, segure **Win + Q** por 2 segundos. Um toque rápido não faz nada.
 
@@ -113,7 +112,7 @@ Para entrar no modo de gravação pelo teclado, segure **Win + Q** por 2 segundo
 
 Existem dois tipos de EC11. Se o volume só mudar a cada dois cliques, escolha *30 (15 pulses)* no menu *Encoder* do VIA, ou mude `LUNET_ENCODER_30` para `1` no `config.h`.
 
-Para mudar qualquer tecla ou o encoder sem recompilar, grave a variante `via` ou `abnt2`, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
+Para mudar qualquer tecla ou o encoder sem recompilar, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
 
 **Display**
 
@@ -125,7 +124,7 @@ Um gatinho dorme no display enquanto você digita. Ele acorda quando você:
 - **segura uma tecla de camada** (Space, Enter ou Win): cada camada tem a sua animação;
 - **aperta de F1 a F12:** a tecla apertada aparece na tela.
 
-Para mudar o que aparece em repouso, segure **Win** e aperte **G**: gatinho, lua ou display desligado. Na variante `via`, o menu *Display* do VIA também ajusta o brilho. A escolha fica salva no teclado. O display apaga depois de 5 minutos sem digitar (`LUNET_DISPLAY_TIMEOUT`, no `config.h`).
+Para mudar o que aparece em repouso, segure **Win** e aperte **G**: gatinho, lua ou display desligado. O menu *Display* do VIA também ajusta o brilho. A escolha fica salva no teclado. O display apaga depois de 5 minutos sem digitar (`LUNET_DISPLAY_TIMEOUT`, no `config.h`).
 
 **Autodiagnóstico**
 
@@ -149,7 +148,8 @@ qmk compile -kb lunet -km default
 | ![PCB, face F](docs/img/pcb-left.png) | ![PCB, face B](docs/img/pcb-right.png) |
 
 - [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2 camadas, 1,6 mm, máscara preta fosca
-- [Lista e posição das peças SMD](hardware/fabrication) de cada metade, para montagem de fábrica (ainda não testadas num pedido)
+- [Lista e posição das peças SMD](hardware/fabrication) de cada metade, para montagem de fábrica: peças já escolhidas, todas em uma face (ainda não testadas num pedido)
+- Veja a placa no navegador, sem instalar nada: [kicanvas.org](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
 - [Esquemático em PDF](docs/schematic.pdf)
 - [Gabarito 1:1 para imprimir](docs/layout-1-1.pdf)
 - [Arquivos do case (STL)](case/stl)
@@ -192,9 +192,9 @@ Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para 
 
 - ERC, DRC e paridade entre esquemático e placa sem violações e sem conexões pendentes.
 - O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.630 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma e sem interferência entre a varredura e o display.
-- O autodiagnóstico é conferido contra 32 defeitos de montagem simulados: cada um precisa apontar a peça certa.
+- O autodiagnóstico é conferido contra 33 defeitos de montagem simulados: cada um precisa apontar a peça certa.
 - `tools/check_fit.py` procura, em cada metade, pads nus sob corpos metálicos, solda sob os switches e postes do case encostando em solda, o que o DRC não enxerga numa placa compartilhada.
-- O firmware é compilado a cada mudança.
+- O GitHub repete essas verificações a cada mudança no hardware, e compila e testa o firmware a cada mudança nele.
 
 ## Estrutura do repositório
 
@@ -204,6 +204,8 @@ Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para 
 | [`firmware/`](firmware) | teclado QMK, definição VIA e teste da matriz |
 | [`case/`](case) | modelo paramétrico e STLs |
 | [`docs/`](docs) | montagem, lista de materiais, esquemático e gabarito |
+| [`CHANGELOG.md`](CHANGELOG.md) | o que mudou em cada versão (em inglês) |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | como relatar uma montagem ou mudar o projeto (em inglês) |
 | [`tools/`](tools) | scripts que geram tudo a partir de [`design.py`](tools/design.py) |
 
 A biblioteca [`lunet.pretty`](hardware/lib/lunet.pretty) pode ser usada em outros teclados: switches MX reversíveis com hotswap, Choc V1, gabaritos de keycap, encoder, display, RP2040-Zero e RJ45 reversível.

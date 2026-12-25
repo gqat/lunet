@@ -2,6 +2,27 @@
 
 The first two numbers follow the PCB revision printed on the board; the third changes with the firmware, files or documentation only.
 
+## 3.3.0
+
+New PCB, routed again. Do not mix its files with those of 3.2. The case is the same.
+
+### Changed
+
+- Each key diode position takes either a 1N4148 with leads or an SMD 1N4148W. A factory can now fit every diode, and hand builders keep the easy part.
+- All SMD parts are on one face, so factory assembly needs only one side.
+- The fused power wire of the cable now has ESD protection too, on a channel of D25 that was unused.
+- C1 is fitted on both halves, next to the ESD parts.
+- Firmware variants went from three to two: `default` (US) and `abnt2`, both editable in VIA. `default` is what `via` was.
+
+### Fixed
+
+- Factory assembly: U2, D25 and D26 had a rotation that JLCPCB reads differently from KiCad, and the solder paste layers were missing from the Gerbers.
+- Assembly guide: list of tools, direction of every SMD part, how to test the inner sockets, and the first power-on without a display.
+
+### Removed
+
+- Control of the LED on the RP2040-Zero: it faces the bottom of the case and nobody sees it.
+
 ## 3.2.1
 
 The PCB is the same as 3.2: boards and Gerbers of 3.2 remain valid.

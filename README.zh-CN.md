@@ -2,7 +2,7 @@
 
 <p align="center"><b>44 键、带旋钮和显示屏的分体键盘，只用一块主控和一根网线。</b></p>
 
-<p align="center">自检功能会指出需要检查的元件。线缆信号由自恢复保险丝和 ESD 器件保护。另有巴西 ABNT2 版本。</p>
+<p align="center">自检功能会指出需要检查的元件。互联线缆由自恢复保险丝和 ESD 器件保护。另有巴西 ABNT2 版本。</p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <b>简体中文</b></p>
 
@@ -14,7 +14,7 @@
 </p>
 
 > [!IMPORTANT]
-> **rev 3.2 尚未打样制造。** 该设计已通过 ERC、DRC 及矩阵仿真，但目前还没有实物原型，页面中的图片均为渲染图。批量下单前请对照 PCB 核对元器件。
+> **rev 3.3 尚未打样制造。** 该设计已通过 ERC、DRC 及矩阵仿真，但目前还没有实物原型，页面中的图片均为渲染图。批量下单前请对照 PCB 核对元器件。
 
 ## 概览
 
@@ -57,8 +57,8 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 | 互联接口 | TRRS | RJ45 | **RJ45** |
 | PCB | 左右分板 | 正反通用 | **正反通用** |
 | 右手扫描方案 | 独立主控 | 双工矩阵 | **74HC138 译码器，每个按键一颗二极管** |
-| 焊接 | 按工厂贴装设计（仓库提供 JLCPCB 文件）；手工只需焊可选的旋钮和显示屏 | 手工：二极管（贴片或直插）、主控模块、旋钮、RJ45、跳线，以及轴体或轴座 | **手工，含贴片：二极管、电阻、保险丝、ESD、译码器、主控模块、旋钮、RJ45、跳线，以及轴座或轴体** |
-| 线缆信号保护 | 无（ESD 器件在 USB 上） | 板上没有 | **自恢复保险丝与 ESD 阵列** |
+| 焊接 | 按工厂贴装设计（仓库提供 JLCPCB 文件）；手工只需焊可选的旋钮和显示屏 | 手工：二极管（贴片或直插）、主控模块、旋钮、RJ45、跳线，以及轴体或轴座 | **任选：全部贴片元件（含按键二极管）可由工厂贴装（提供 JLCPCB 文件）或手工焊接；主控模块、旋钮、RJ45、跳线，以及轴座或轴体需手工焊接** |
+| 互联线缆保护 | 无（ESD 器件在 USB 上） | 板上没有 | **自恢复保险丝与 ESD 阵列** |
 | 查找装配故障 | 组装指南未涉及 | 在 Vial 中逐键测试 | **自检指出需要检查的元件** |
 | 免编译改键 | VIA 与 Vial | Vial | **VIA（不支持 Vial）** |
 
@@ -90,15 +90,14 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 |---|---|---|
 | Space | NAV | 方向键、Home/End、翻页、媒体、鼠标、复制与粘贴 |
 | Enter | NUM | 右手数字，左手符号 |
-| Win | FUN | F1 至 F12、显示屏、自检、刷机模式和模块上的 LED |
+| Win | FUN | F1 至 F12、显示屏、自检和刷机模式 |
 
 请从[最新版本](https://github.com/gqat/lunet/releases/latest)下载 `.uf2` 固件文件。烧录时按住 **BOOT** 键的同时插入 USB，再将文件复制到 `RPI-RP2` 磁盘即可。
 
 | 版本 | 适用 |
 |---|---|
 | `default` | 电脑使用美式布局 |
-| `via` | 同上，可在 [VIA](https://usevia.app) 中编辑 |
-| `abnt2` | 电脑使用葡萄牙语（巴西 ABNT2）布局：NUM 层符号与 `/` 输出正确，`"`、`'` 和 `;` 位于 NUM 层外侧列。同样可在 VIA 中编辑 |
+| `abnt2` | 电脑使用葡萄牙语（巴西 ABNT2）布局：NUM 层符号与 `/` 输出正确，`"`、`'` 和 `;` 位于 NUM 层外侧列 |
 
 从键盘进入刷机模式：按住 **Win + Q** 2 秒。短按无效。
 
@@ -113,7 +112,7 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 
 EC11 有两种类型。如果音量每两格才变化一次，请在 VIA 的 *Encoder* 菜单中选择 *30 (15 pulses)*，或在 `config.h` 中将 `LUNET_ENCODER_30` 设为 `1`。
 
-如需免编译修改任意键位或旋钮功能，请烧录 `via` 或 `abnt2` 版本固件，打开 [VIA](https://usevia.app)，并在 *Design* 选项卡中加载 [`lunet-via.json`](firmware/lunet-via.json)。
+如需免编译修改任意键位或旋钮功能，请打开 [VIA](https://usevia.app)，并在 *Design* 选项卡中加载 [`lunet-via.json`](firmware/lunet-via.json)。
 
 **显示屏**
 
@@ -125,7 +124,7 @@ EC11 有两种类型。如果音量每两格才变化一次，请在 VIA 的 *En
 - **按住层切换键**（Space、Enter 或 Win）：每一层都有自己的动画；
 - **按下 F1 至 F12**：屏幕上弹出所按的键。
 
-更改待机画面：按住 **Win** 再按 **G**，可选小猫、月亮或关闭显示屏。使用 `via` 版本固件时，也可在 VIA 的 *Display* 菜单中调节亮度。设置会保存在键盘中。5 分钟无操作后显示屏自动关闭（`config.h` 中的 `LUNET_DISPLAY_TIMEOUT`）。
+更改待机画面：按住 **Win** 再按 **G**，可选小猫、月亮或关闭显示屏。也可在 VIA 的 *Display* 菜单中调节亮度。设置会保存在键盘中。5 分钟无操作后显示屏自动关闭（`config.h` 中的 `LUNET_DISPLAY_TIMEOUT`）。
 
 **自检**
 
@@ -149,7 +148,8 @@ qmk compile -kb lunet -km default
 | ![PCB，F 面](docs/img/pcb-left.png) | ![PCB，B 面](docs/img/pcb-right.png) |
 
 - [Gerber 文件](hardware/fabrication/lunet-gerbers.zip)：2 层板，1.6 mm 板厚，哑光黑阻焊
-- [贴片物料清单与坐标文件](hardware/fabrication)：左右各一份，用于工厂贴片（尚未实际下单验证）
+- [贴片物料清单与坐标文件](hardware/fabrication)：左右各一份，用于工厂贴片，元件已选定且全部位于同一面（尚未实际下单验证）
+- 在浏览器中直接查看 PCB，无需安装软件：[kicanvas.org](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
 - [原理图 PDF](docs/schematic.pdf)
 - [1:1 打印纸模](docs/layout-1-1.pdf)
 - [外壳文件（STL）](case/stl)
@@ -191,10 +191,10 @@ qmk compile -kb lunet -km default
 ## 验证
 
 - ERC、DRC 以及原理图与 PCB 一致性检查均无报错、无悬空未连网络。
-- 测试程序直接解析 KiCad 网表，对左右两半、互联线缆和译码器进行仿真，并运行实际的 `matrix.c`：共完成 195,630 次扫描，覆盖 1 至 4 键同时触发的全部组合，无鬼键，扫描与显示屏互不干扰。
-- 自检功能通过 32 种模拟装配故障验证，每一种都必须指出正确的元件。
+- 测试程序直接解析 KiCad 网表，对左右两半、互联线缆和译码器进行仿真，并运行实际的 `matrix.c`：共完成 195,630 次扫描，覆盖 1 至 4 个触点同时触发的全部组合，无鬼键，扫描与显示屏互不干扰。
+- 自检功能通过 33 种模拟装配故障验证，每一种都必须指出正确的元件。
 - `tools/check_fit.py` 检查每一半是否有裸露焊盘位于金属外壳下方，焊点位于轴体下方，或外壳螺柱碰到焊点；共用 PCB 时 DRC 无法发现这些问题。
-- 每次变更都会自动触发固件编译。
+- 每次修改硬件，GitHub 都会重复上述检查；每次修改固件，都会重新编译并测试。
 
 ## 仓库结构
 
@@ -204,6 +204,8 @@ qmk compile -kb lunet -km default
 | [`firmware/`](firmware) | QMK 键盘、VIA 定义与矩阵测试 |
 | [`case/`](case) | 参数化外壳模型与 STL 文件 |
 | [`docs/`](docs) | 组装指南、物料清单、原理图与 1:1 纸模 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 各版本的变更（英文） |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 如何提交组装报告或参与改进（英文） |
 | [`tools/`](tools) | 基于 [`design.py`](tools/design.py) 生成全部文件的脚本 |
 
 [`lunet.pretty`](hardware/lib/lunet.pretty) 封装库可直接复用于其他键盘项目，包含正反通用热插拔 MX 轴体封装、Choc V1、键帽参考框、旋钮编码器、显示屏、RP2040-Zero 及正反通用 RJ45 封装。

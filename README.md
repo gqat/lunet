@@ -14,7 +14,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Rev 3.2 has not been fabricated yet.** The design passes ERC, DRC, and matrix simulation, but no physical prototype exists. The images are renders. Verify components against the PCB before ordering in quantity.
+> **Rev 3.3 has not been fabricated yet.** The design passes ERC, DRC, and matrix simulation, but no physical prototype exists. The images are renders. Verify components against the PCB before ordering in quantity.
 
 ## Overview
 
@@ -57,14 +57,14 @@ Lunet grew out of comparing 14 split keyboards, with measurements taken from eac
 | Interconnect | TRRS | RJ45 | **RJ45** |
 | PCB | one per side | reversible | **reversible** |
 | Right-half scanning | its own controller | duplex matrix | **74HC138 decoder, one diode per key** |
-| Soldering | meant for factory assembly (JLCPCB files published); by hand only the optional encoders and display | by hand: diodes (SMD or through-hole), module, encoder, RJ45, jumpers, and switches or sockets | **by hand, SMD included: diodes, resistors, fuse, ESD, decoder, module, encoder, RJ45, jumpers, and sockets or switches** |
+| Soldering | meant for factory assembly (JLCPCB files published); by hand only the optional encoders and display | by hand: diodes (SMD or through-hole), module, encoder, RJ45, jumpers, and switches or sockets | **your choice: every SMD part, key diodes included, at the factory (JLCPCB files published) or by hand; the module, encoder, RJ45, jumpers, and sockets or switches by hand** |
 | Protection on the cable lines | none (the ESD array is on USB) | none on the PCB | **resettable fuse and ESD arrays** |
 | Finding build faults | not covered by the build guide | press every key in Vial | **self-test names the part to check** |
 | Remapping without compiling | VIA and Vial | Vial | **VIA (no Vial)** |
 
 Competitor data comes from the Corne [repository](https://github.com/foostan/crkbd), [v4 build guide](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) and [firmware page](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md), and from the Cheapino [repository](https://github.com/tompi/cheapino) and [v2 build guide](https://tompi.github.io/cheapino/doc/buildguide_v2.html), read in December 2026. Display, protection and stagger were read from their KiCad board files.
 
-Choose another keyboard if you do not want to solder SMD parts, want a design already proven in use (Lunet has no prototype yet), want low profile (Corne has a [Choc version](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)), or need wireless (Lunet is wired only).
+Choose another keyboard if you want a keyboard that needs no soldering, want a design already proven in use (Lunet has no prototype yet), want low profile (Corne has a [Choc version](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)), or need wireless (Lunet is wired only).
 
 **Why a 74HC138?** A network cable has 8 wires, and the right half needs 7 key columns, 3 rows, and the encoder. On Lunet, 3 wires select the column, 3 return the rows, and 2 power the decoder. The encoder occupies the eighth column with no additional wire. The display uses two of the select wires as SDA and SCL between matrix scans: the scan order changes one wire at a time and never forms an I2C command.
 
@@ -90,15 +90,14 @@ Hold for 200 ms, or hold and tap a key on the other hand. For a key on the same 
 |---|---|---|
 | Space | NAV | arrows, Home/End, page up/down, media, mouse, copy and paste |
 | Enter | NUM | numbers on the right, symbols on the left |
-| Win | FUN | F1 to F12, display, self-test, bootloader, and the module LED |
+| Win | FUN | F1 to F12, display, self-test, and bootloader |
 
 Download the `.uf2` file from the [latest release](https://github.com/gqat/lunet/releases/latest). To flash, hold **BOOT** while plugging in USB and copy the file onto the `RPI-RP2` drive.
 
 | Variant | For |
 |---|---|
 | `default` | computer set to a US layout |
-| `via` | the same, editable in [VIA](https://usevia.app) |
-| `abnt2` | computer set to Portuguese (Brazil ABNT2): the NUM symbols and `/` match the keycaps, and `"`, `'`, and `;` move to the outer column of NUM. Also editable in VIA |
+| `abnt2` | computer set to Portuguese (Brazil ABNT2): the NUM symbols and `/` come out right, and `"`, `'`, and `;` move to the outer column of NUM |
 
 To enter the bootloader from the keyboard, hold **Win + Q** for 2 seconds. A quick tap does nothing.
 
@@ -113,7 +112,7 @@ To enter the bootloader from the keyboard, hold **Win + Q** for 2 seconds. A qui
 
 EC11 encoders come in two types. If the volume only changes every second click, choose *30 (15 pulses)* in the *Encoder* menu in VIA, or set `LUNET_ENCODER_30` to `1` in `config.h`.
 
-To remap any key or the encoder without recompiling, flash the `via` or `abnt2` variant, open [VIA](https://usevia.app), and load [`lunet-via.json`](firmware/lunet-via.json) in the *Design* tab.
+To remap any key or the encoder without recompiling, open [VIA](https://usevia.app), and load [`lunet-via.json`](firmware/lunet-via.json) in the *Design* tab.
 
 **Display**
 
@@ -125,7 +124,7 @@ A cat sleeps on the display while you type. It wakes up when you:
 - **hold a layer key** (Space, Enter, or Win): each layer has its own animation;
 - **press F1 to F12:** the key you pressed pops up.
 
-To change what shows at rest, hold **Win** and press **G**: cat, moon, or display off. With the `via` variant, the *Display* menu in VIA also sets the brightness. The choice is saved on the keyboard. The display turns off after 5 minutes without typing (`LUNET_DISPLAY_TIMEOUT` in `config.h`).
+To change what shows at rest, hold **Win** and press **G**: cat, moon, or display off. The *Display* menu in VIA also sets the brightness. The choice is saved on the keyboard. The display turns off after 5 minutes without typing (`LUNET_DISPLAY_TIMEOUT` in `config.h`).
 
 **Self-test**
 
@@ -149,7 +148,8 @@ qmk compile -kb lunet -km default
 | ![PCB, F side](docs/img/pcb-left.png) | ![PCB, B side](docs/img/pcb-right.png) |
 
 - [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2-layer, 1.6 mm, matte black solder mask
-- [SMD parts and placement files](hardware/fabrication) for each half, for factory assembly (not tried in an order yet)
+- [SMD parts and placement files](hardware/fabrication) for each half, for factory assembly: parts already chosen, all on one face (not tried in an order yet)
+- See the board in the browser, without installing anything: [kicanvas.org](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
 - [Schematic PDF](docs/schematic.pdf)
 - [1:1 printable layout template](docs/layout-1-1.pdf)
 - [Case files (STL)](case/stl)
@@ -192,9 +192,9 @@ A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare.
 
 - ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
 - The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,630 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
-- The self-test is checked against 32 simulated build faults: each one must name the right part.
+- The self-test is checked against 33 simulated build faults: each one must name the right part.
 - `tools/check_fit.py` checks each half for bare pads under metal bodies, solder under the switches, and case standoffs touching solder, which DRC cannot see on a shared PCB.
-- The firmware is compiled on every change.
+- GitHub repeats these checks on every change to the hardware, and compiles and tests the firmware on every change to it.
 
 ## Repository structure
 
@@ -204,6 +204,8 @@ A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare.
 | [`firmware/`](firmware) | QMK keyboard, VIA definition, and matrix test |
 | [`case/`](case) | parametric model and STLs |
 | [`docs/`](docs) | assembly guide, bill of materials, schematic, and layout template |
+| [`CHANGELOG.md`](CHANGELOG.md) | what changed in each version |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | how to report a build or change the project |
 | [`tools/`](tools) | scripts that generate everything from [`design.py`](tools/design.py) |
 
 The [`lunet.pretty`](hardware/lib/lunet.pretty) library can be reused in other keyboards: reversible hotswap MX switches, Choc V1, keycap templates, encoder, display, RP2040-Zero, and reversible RJ45.
