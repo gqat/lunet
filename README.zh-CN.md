@@ -16,6 +16,14 @@
 > [!IMPORTANT]
 > **rev 3.3 尚未打样制造。** 该设计已通过 ERC、DRC 及矩阵仿真，但目前还没有实物原型，页面中的图片均为渲染图。批量下单前请对照 PCB 核对元器件。
 
+## 为什么选择 Lunet
+
+- **会告诉你哪里有问题。** 每个按键按一次：显示屏会指出需要检查的元件，没有显示屏时键盘会打字报告。
+- **焊多少由你决定。** 可以让工厂贴好所有贴片元件和二极管，也可以用普通直插二极管全部手工焊接。
+- **一块主控，一根普通网线。** 只需烧录一次固件，插头带锁扣，线缆带保险丝和 ESD 保护。
+- **先试再买。** 打印[纸模](docs/layout-1-1.pdf)，把手放上去试试。
+- **一切公开。** 每个元件都有[理由](docs/design-decisions.md)（英文），每次修改都要通过模拟左右两半的测试。
+
 ## 概览
 
 | | |
@@ -60,7 +68,7 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 | 焊接 | 按工厂贴装设计（仓库提供 JLCPCB 文件）；手工只需焊可选的旋钮和显示屏 | 手工：二极管（贴片或直插）、主控模块、旋钮、RJ45、跳线，以及轴体或轴座 | **任选：全部贴片元件（含按键二极管）可由工厂贴装（提供 JLCPCB 文件）或手工焊接；主控模块、旋钮、RJ45、跳线，以及轴座或轴体需手工焊接** |
 | 互联线缆保护 | 无（ESD 器件在 USB 上） | 板上没有 | **自恢复保险丝与 ESD 阵列** |
 | 查找装配故障 | 组装指南未涉及 | 在 Vial 中逐键测试 | **自检指出需要检查的元件** |
-| 免编译改键 | VIA 与 Vial | Vial | **VIA（不支持 Vial）** |
+| 免编译改键 | VIA 与 Vial | Vial | **VIA 或 Vial** |
 
 其他项目的数据来自 Corne 的[仓库](https://github.com/foostan/crkbd)、[v4 组装指南](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md)和[固件页面](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md)，以及 Cheapino 的[仓库](https://github.com/tompi/cheapino)和 [v2 组装指南](https://tompi.github.io/cheapino/doc/buildguide_v2.html)（2026 年 12 月查阅）。显示屏、保护器件和列错位读自各项目的 KiCad PCB 文件。
 
@@ -90,14 +98,15 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 |---|---|---|
 | Space | NAV | 方向键、Home/End、翻页、媒体、鼠标、复制与粘贴 |
 | Enter | NUM | 右手数字，左手符号 |
-| Win | FUN | F1 至 F12、显示屏、自检和刷机模式 |
+| Win | FUN | F1 至 F12、显示屏、自检、旋钮类型和刷机模式 |
 
 请从[最新版本](https://github.com/gqat/lunet/releases/latest)下载 `.uf2` 固件文件。烧录时按住 **BOOT** 键的同时插入 USB，再将文件复制到 `RPI-RP2` 磁盘即可。
 
 | 版本 | 适用 |
 |---|---|
-| `default` | 电脑使用美式布局 |
-| `abnt2` | 电脑使用葡萄牙语（巴西 ABNT2）布局：NUM 层符号与 `/` 输出正确，`"`、`'` 和 `;` 位于 NUM 层外侧列 |
+| `default` | 电脑使用美式布局，可在 [VIA](https://usevia.app) 中编辑 |
+| `vial` | 同上，可在 [Vial](https://get.vial.today) 中编辑，无需额外文件 |
+| `abnt2` | 电脑使用葡萄牙语（巴西 ABNT2）布局：NUM 层符号与 `/` 输出正确，`"`、`'` 和 `;` 位于 NUM 层外侧列。可在 VIA 中编辑 |
 
 从键盘进入刷机模式：按住 **Win + Q** 2 秒。短按无效。
 
@@ -110,9 +119,9 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 | NUM | 切换标签页 | 静音 |
 | FUN | 屏幕亮度 | 静音 |
 
-EC11 有两种类型。如果音量每两格才变化一次，请在 VIA 的 *Encoder* 菜单中选择 *30 (15 pulses)*，或在 `config.h` 中将 `LUNET_ENCODER_30` 设为 `1`。
+EC11 有两种类型。如果音量每两格才变化一次，请在 VIA 的 *Encoder* 菜单中选择 *30 (15 pulses)*，或按住 **Win** 再按 **T**，或在 `config.h` 中将 `LUNET_ENCODER_30` 设为 `1`。
 
-如需免编译修改任意键位或旋钮功能，请打开 [VIA](https://usevia.app)，并在 *Design* 选项卡中加载 [`lunet-via.json`](firmware/lunet-via.json)。
+如需免编译修改任意键位或旋钮功能，请使用 `vial` 版本配合 Vial；另外两个版本请打开 [VIA](https://usevia.app)，并在 *Design* 选项卡中加载 [`lunet-via.json`](firmware/lunet-via.json)。
 
 **显示屏**
 

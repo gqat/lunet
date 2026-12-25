@@ -16,6 +16,14 @@
 > [!IMPORTANT]
 > **Rev 3.3 has not been fabricated yet.** The design passes ERC, DRC, and matrix simulation, but no physical prototype exists. The images are renders. Verify components against the PCB before ordering in quantity.
 
+## Why Lunet
+
+- **It tells you what is wrong.** Press every key once: the display names the part to check, or the keyboard types it.
+- **You solder as much as you want.** Order the SMD parts and every diode already fitted, or do it all by hand with ordinary diodes.
+- **One controller, one common cable.** One firmware to flash, a plug that locks, and a fuse and ESD protection on the cable.
+- **Try before you buy.** Print the [paper template](docs/layout-1-1.pdf) and put your hands on it.
+- **Nothing hidden.** Every part has a [reason](docs/design-decisions.md), and every change is checked by tests that simulate both halves.
+
 ## Overview
 
 | | |
@@ -60,7 +68,7 @@ Lunet grew out of comparing 14 split keyboards, with measurements taken from eac
 | Soldering | meant for factory assembly (JLCPCB files published); by hand only the optional encoders and display | by hand: diodes (SMD or through-hole), module, encoder, RJ45, jumpers, and switches or sockets | **your choice: every SMD part, key diodes included, at the factory (JLCPCB files published) or by hand; the module, encoder, RJ45, jumpers, and sockets or switches by hand** |
 | Protection on the cable lines | none (the ESD array is on USB) | none on the PCB | **resettable fuse and ESD arrays** |
 | Finding build faults | not covered by the build guide | press every key in Vial | **self-test names the part to check** |
-| Remapping without compiling | VIA and Vial | Vial | **VIA (no Vial)** |
+| Remapping without compiling | VIA and Vial | Vial | **VIA or Vial** |
 
 Competitor data comes from the Corne [repository](https://github.com/foostan/crkbd), [v4 build guide](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) and [firmware page](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md), and from the Cheapino [repository](https://github.com/tompi/cheapino) and [v2 build guide](https://tompi.github.io/cheapino/doc/buildguide_v2.html), read in December 2026. Display, protection and stagger were read from their KiCad board files.
 
@@ -90,14 +98,15 @@ Hold for 200 ms, or hold and tap a key on the other hand. For a key on the same 
 |---|---|---|
 | Space | NAV | arrows, Home/End, page up/down, media, mouse, copy and paste |
 | Enter | NUM | numbers on the right, symbols on the left |
-| Win | FUN | F1 to F12, display, self-test, and bootloader |
+| Win | FUN | F1 to F12, display, self-test, encoder type, and bootloader |
 
 Download the `.uf2` file from the [latest release](https://github.com/gqat/lunet/releases/latest). To flash, hold **BOOT** while plugging in USB and copy the file onto the `RPI-RP2` drive.
 
 | Variant | For |
 |---|---|
-| `default` | computer set to a US layout |
-| `abnt2` | computer set to Portuguese (Brazil ABNT2): the NUM symbols and `/` come out right, and `"`, `'`, and `;` move to the outer column of NUM |
+| `default` | computer set to a US layout, editable in [VIA](https://usevia.app) |
+| `vial` | the same, editable in [Vial](https://get.vial.today), which needs no extra file |
+| `abnt2` | computer set to Portuguese (Brazil ABNT2): the NUM symbols and `/` come out right, and `"`, `'`, and `;` move to the outer column of NUM. Editable in VIA |
 
 To enter the bootloader from the keyboard, hold **Win + Q** for 2 seconds. A quick tap does nothing.
 
@@ -110,9 +119,9 @@ To enter the bootloader from the keyboard, hold **Win + Q** for 2 seconds. A qui
 | NUM | switch tab | mute |
 | FUN | screen brightness | mute |
 
-EC11 encoders come in two types. If the volume only changes every second click, choose *30 (15 pulses)* in the *Encoder* menu in VIA, or set `LUNET_ENCODER_30` to `1` in `config.h`.
+EC11 encoders come in two types. If the volume only changes every second click, choose *30 (15 pulses)* in the *Encoder* menu in VIA, hold **Win** and press **T**, or set `LUNET_ENCODER_30` to `1` in `config.h`.
 
-To remap any key or the encoder without recompiling, open [VIA](https://usevia.app), and load [`lunet-via.json`](firmware/lunet-via.json) in the *Design* tab.
+To remap any key or the encoder without recompiling, use the `vial` variant with Vial. With the other two, open [VIA](https://usevia.app), and load [`lunet-via.json`](firmware/lunet-via.json) in the *Design* tab.
 
 **Display**
 

@@ -16,6 +16,14 @@
 > [!IMPORTANT]
 > **A rev 3.3 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
 
+## Por que o Lunet
+
+- **Ele diz o que está errado.** Aperte cada tecla uma vez: o display mostra a peça a conferir, ou o teclado digita.
+- **Você solda o quanto quiser.** Peça as peças SMD e todos os diodos já montados, ou faça tudo à mão com diodos comuns.
+- **Um controlador, um cabo comum.** Um só firmware para gravar, conector com trava, fusível e proteção ESD no cabo.
+- **Experimente antes de comprar.** Imprima o [gabarito em papel](docs/layout-1-1.pdf) e ponha as mãos nele.
+- **Nada escondido.** Cada peça tem um [motivo](docs/design-decisions.md) (em inglês), e cada mudança passa por testes que simulam as duas metades.
+
 ## Visão geral
 
 | | |
@@ -60,7 +68,7 @@ O Lunet nasceu da comparação de 14 teclados split, com medidas tiradas dos arq
 | Solda | projetado para montagem de fábrica (arquivos JLCPCB publicados); à mão só os encoders e o display opcionais | à mão: diodos (SMD ou de furo), módulo, encoder, RJ45, jumpers e switches ou soquetes | **você escolhe: todas as peças SMD, incluindo os diodos de tecla, na fábrica (arquivos JLCPCB publicados) ou à mão; módulo, encoder, RJ45, jumpers e soquetes ou switches à mão** |
 | Proteção das linhas do cabo | nenhuma (o ESD fica no USB) | nenhuma na placa | **fusível rearmável e supressores ESD** |
 | Achar erro de montagem | o guia de montagem não trata | apertar cada tecla no Vial | **autodiagnóstico diz a peça a conferir** |
-| Remapear sem compilar | VIA e Vial | Vial | **VIA (sem Vial)** |
+| Remapear sem compilar | VIA e Vial | Vial | **VIA ou Vial** |
 
 Os dados dos outros vêm do [repositório](https://github.com/foostan/crkbd), do [guia do v4](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) e da [página de firmware](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md) do Corne, e do [repositório](https://github.com/tompi/cheapino) e do [guia do v2](https://tompi.github.io/cheapino/doc/buildguide_v2.html) do Cheapino, lidos em dezembro de 2026. Display, proteção e stagger foram lidos nos arquivos de placa do KiCad de cada um.
 
@@ -90,14 +98,15 @@ Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da 
 |---|---|---|
 | Space | NAV | setas, Home/End, página acima e abaixo, mídia, mouse, copiar e colar |
 | Enter | NUM | números na direita, símbolos na esquerda |
-| Win | FUN | F1 a F12, display, autodiagnóstico, e modo de gravação |
+| Win | FUN | F1 a F12, display, autodiagnóstico, tipo de encoder e modo de gravação |
 
 Baixe o arquivo `.uf2` na [versão mais recente](https://github.com/gqat/lunet/releases/latest). Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
 
 | Variante | Para quem |
 |---|---|
-| `default` | computador em layout americano |
-| `abnt2` | computador em Português (Brasil ABNT2): os símbolos da camada NUM e a `/` saem certos, e `"`, `'` e `;` ficam na coluna externa da NUM |
+| `default` | computador em layout americano, editável no [VIA](https://usevia.app) |
+| `vial` | a mesma, editável no [Vial](https://get.vial.today), que não pede arquivo extra |
+| `abnt2` | computador em Português (Brasil ABNT2): os símbolos da camada NUM e a `/` saem certos, e `"`, `'` e `;` ficam na coluna externa da NUM. Editável no VIA |
 
 Para entrar no modo de gravação pelo teclado, segure **Win + Q** por 2 segundos. Um toque rápido não faz nada.
 
@@ -110,9 +119,9 @@ Para entrar no modo de gravação pelo teclado, segure **Win + Q** por 2 segundo
 | NUM | troca de aba | mudo |
 | FUN | brilho da tela | mudo |
 
-Existem dois tipos de EC11. Se o volume só mudar a cada dois cliques, escolha *30 (15 pulses)* no menu *Encoder* do VIA, ou mude `LUNET_ENCODER_30` para `1` no `config.h`.
+Existem dois tipos de EC11. Se o volume só mudar a cada dois cliques, escolha *30 (15 pulses)* no menu *Encoder* do VIA, segure **Win** e aperte **T**, ou mude `LUNET_ENCODER_30` para `1` no `config.h`.
 
-Para mudar qualquer tecla ou o encoder sem recompilar, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
+Para mudar qualquer tecla ou o encoder sem recompilar, use a variante `vial` com o Vial. Nas outras duas, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
 
 **Display**
 
