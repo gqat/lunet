@@ -13,7 +13,7 @@ A split keyboard with 44 keys, a knob and a small display. One RP2040-Zero, on t
 
 ## Layout
 
-![Top view. Each half is 140 mm wide and 107 mm deep. From the pinky to the inner index column, the keys sit 15, 15, 6, 0, 6 and 9 mm below the middle finger. Key pitch 19.05 mm](docs/img/layout.jpg)
+![Top view. Each half is 140 mm wide and 107 mm deep. From the outer column to the inner index column, the keys sit 15, 15, 6, 0, 6 and 9 mm below the middle finger. Key pitch 19.05 mm](docs/img/layout.jpg)
 
 Each half measures 140 × 107 mm and has three rows of six and three thumb keys. The left half has two more keys on the inside, and the right half has the knob and the display there. The columns follow the length of the fingers: the middle finger sits 15 mm above the pinky.
 

@@ -13,7 +13,7 @@ Um teclado split de 44 teclas, com um botão giratório e um display pequeno. Um
 
 ## Layout
 
-![Vista de cima. Cada metade tem 140 mm de largura e 107 mm de profundidade. Do mindinho à coluna interna do indicador, as teclas ficam 15, 15, 6, 0, 6 e 9 mm abaixo do dedo médio. Passo das teclas de 19,05 mm](docs/img/layout.jpg)
+![Vista de cima. Cada metade tem 140 mm de largura e 107 mm de profundidade. Da coluna externa à coluna interna do indicador, as teclas ficam 15, 15, 6, 0, 6 e 9 mm abaixo do dedo médio. Passo das teclas de 19,05 mm](docs/img/layout.jpg)
 
 Cada metade mede 140 × 107 mm e tem três fileiras de seis teclas e três teclas de polegar. A esquerda tem mais duas teclas na parte de dentro, e a direita tem ali o botão giratório e o display. As colunas acompanham o comprimento dos dedos: a do dedo médio fica 15 mm acima da do mindinho.
 
