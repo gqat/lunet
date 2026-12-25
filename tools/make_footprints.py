@@ -36,7 +36,7 @@ def mx(u):
     for sg in (1,-1):                       # sg=1: normal switch seen from above rotates 180
         f.pth("1",-3.81,2.54*sg,2.2,1.5); f.pth("2",2.54,5.08*sg,2.2,1.5)
         f.npth(3.81,2.54*sg,3); f.npth(-2.54,5.08*sg,3)
-        L="B" if sg==1 else "F"; ls=f'"{L}.Cu" "{L}.Mask" "{L}.Paste"'
+        L="B" if sg==1 else "F"; ls=f'"{L}.Cu" "{L}.Mask"'  # no paste: sockets are soldered by hand, and on the other half this face is under the switch
         f.pad("2","smd","roundrect",7.085,2.54*sg,2.55,2.5,ls,None," (roundrect_rratio 0.1)")
         f.pad("1","smd","roundrect",-5.842,5.08*sg,2.55,2.5,ls,None," (roundrect_rratio 0.1)")
         k=f"{L}.SilkS"                      # socket outline
@@ -69,7 +69,7 @@ def mx_single(u):
     s=f"{u:.2f}u"
     f=FP(f"SW_MX_Hotswap_{s}",f"Cherry MX {s} with Kailh CPG151101S11 socket on the back","keyboard switch MX hotswap")
     f.npth(0,0,3.9878); f.npth(-5.08,0,1.7018); f.npth(5.08,0,1.7018); f.npth(-3.81,-2.54,3); f.npth(2.54,-5.08,3)
-    for n,x,y in (("1",-7.085,-2.54),("2",5.842,-5.08)): f.pad(n,"smd","roundrect",x,y,2.55,2.5,'"B.Cu" "B.Mask" "B.Paste"',None," (roundrect_rratio 0.1)")
+    for n,x,y in (("1",-7.085,-2.54),("2",5.842,-5.08)): f.pad(n,"smd","roundrect",x,y,2.55,2.5,'"B.Cu" "B.Mask"',None," (roundrect_rratio 0.1)")
     f.line(-4.9,-6.2,-4.9,-4.3,"B.SilkS"); f.rect(-5.1,-6.9,4.6,-1,"B.Fab",.1)
     f.rect(-7,-7,7,7,"F.Fab",.1); keycap(f,u)   # no courtyard: on the other half the area is the encoder's
     f.text("${REFERENCE}",0,0,"F.Fab")
