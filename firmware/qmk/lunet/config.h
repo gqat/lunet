@@ -23,26 +23,6 @@
 #    define LUNET_ENCODER_30 0
 #endif
 
-// 0.49 in display on the right half (optional). Use OLED_ROTATION_180 if the image is upside down
-#define OLED_DISPLAY_64X32
-#ifndef LUNET_OLED_ROTATION
-#    define LUNET_OLED_ROTATION OLED_ROTATION_0
-#endif
-
-// Display settings of a keyboard that never saved its own (enum lunet_screens in lunet.h)
-#ifndef LUNET_DISPLAY_SCREEN
-#    define LUNET_DISPLAY_SCREEN SCREEN_CAT
-#endif
-#ifndef LUNET_DISPLAY_BRIGHTNESS
-#    define LUNET_DISPLAY_BRIGHTNESS 255
-#endif
-// Turns the display off after this long without a key press, in ms (0: never)
-#ifndef LUNET_DISPLAY_TIMEOUT
-#    define LUNET_DISPLAY_TIMEOUT 300000
-#endif
-#define OLED_TIMEOUT 0 // replaced by the one above
-#define OLED_UPDATE_INTERVAL 50
-
 // Double-tap RESET on the RP2040-Zero to enter the bootloader
 #define RP2040_BOOTLOADER_DOUBLE_TAP_RESET
 #define RP2040_BOOTLOADER_DOUBLE_TAP_RESET_TIMEOUT 500U

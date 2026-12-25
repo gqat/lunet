@@ -16,16 +16,16 @@
 
 如需免编译修改任意键位或旋钮功能，请使用 `vial` 版本配合 Vial；另外两个版本请打开 [VIA](https://usevia.app)，并在 *Design* 选项卡中加载 [`lunet-via.json`](../firmware/lunet-via.json)。
 
-<p align="center"><img src="img/vial.png" alt="键盘在 Vial 中的显示效果（根据固件内的定义绘制）" width="90%"><br><sub>键盘在 Vial 中的显示效果（根据固件内的定义绘制）</sub></p>
+[README](../README.zh-CN.md#没有键盘也能试) 介绍了没有键盘时如何在 Vial 中试用。
 
 ## 按键与层
 
 ![键位图](img/keymap.svg)
 
 ```text
-Tab    Q  W  E  R  T  Play  |  Y  U  I  O  P  [
-Ctrl   A  S  D  F  G  Esc   |  H  J  K  L  ;  '
-Shift  Z  X  C  V  B        |  N  M  ,  .  /  Shift
+Tab    Q  W  E  R  T  Play  |  PrtSc  Y  U  I  O  P  [
+Ctrl   A  S  D  F  G  Esc   |  knob   H  J  K  L  ;  '
+Shift  Z  X  C  V  B        |         N  M  ,  .  /  Shift
           Del  Space  Win   |  Alt  Enter  Backspace
 ```
 
@@ -43,9 +43,9 @@ Shift  Z  X  C  V  B        |  N  M  ,  .  /  Shift
 
 | 按住 | 层 | 内容 |
 |---|---|---|
-| Space | NAV | 方向键、Home/End、翻页、媒体、鼠标、复制与粘贴 |
+| Space | NAV | 方向键、Home/End、翻页、媒体、鼠标、复制、粘贴与重做 |
 | Enter | NUM | 数字在右，符号在左 |
-| Win | FUN | F1 至 F12、显示屏、自检、旋钮类型和刷机模式 |
+| Win | FUN | F1 至 F12、按键测试、旋钮类型和刷机模式 |
 
 ![NAV、NUM 与 FUN 层](img/layers.svg)
 
@@ -60,27 +60,13 @@ Shift  Z  X  C  V  B        |  N  M  ,  .  /  Shift
 
 EC11 有两种类型。如果音量每两格才变化一次，请在 VIA 的 *Encoder* 菜单中选择 *30 (15 pulses)*，或按住 **Win** 再按 **T**，或在 `config.h` 中将 `LUNET_ENCODER_30` 设为 `1`。
 
-## 显示屏
+## 测试按键
 
-<p align="center"><img src="img/display.gif" alt="显示屏动画：睡觉的小猫、Caps Lock、NAV 层与 F5" width="100%"></p>
+打开文本编辑器，按住 **Win** 再按 **B**。每个按键按一次（包括 Print Screen），并向两个方向转动旋钮。然后按住任意键 2 秒：键盘会打出缺失的触点和需要检查的元件，例如 `SW5 L - CHECK D5`。这是有力的线索，但并非定论：该通路上任何一处虚焊都会产生相同现象。
 
-打字时，小猫会在显示屏上睡觉。以下操作会叫醒它：
+## Print Screen
 
-- **开启 Caps Lock**：小猫喵喵叫，Caps Lock 箭头跳动；
-- **按住层切换键**（Space、Enter 或 Win）：每一层都有自己的动画；
-- **按下 F1 至 F12**：屏幕上弹出所按的键。
-
-更改待机画面：按住 **Win** 再按 **G**，可选小猫、月亮或关闭显示屏。也可在 VIA 的 *Display* 菜单中调节亮度。设置会保存在键盘中。5 分钟无操作后显示屏自动关闭（`config.h` 中的 `LUNET_DISPLAY_TIMEOUT`）。
-
-图案以纯文本形式保存在 [`art.h`](../firmware/qmk/lunet/art.h) 中，一个字符对应一个像素，可以换成你自己的宠物。
-
-## 自检
-
-<p align="center"><img src="img/selftest.svg" alt="显示屏自检：测试中的触点示意图，以及需要检查的元件" width="100%"></p>
-
-键盘首次带显示屏通电时，会显示所有触点的示意图。每个按键按一次并转动旋钮，对应触点会被填满。停下后，显示屏会指出故障和需要检查的元件，例如 `SW5 L / CHECK D5`、`RIGHT ROW2 / JP2` 或 `SHORT LEFT / SW2 SW3`。这是有力的线索，但并非定论：该通路上任何一处虚焊都会产生相同现象。
-
-全部正常时自检会自动结束。提前退出：按住任意键 2 秒。再次运行：按住 **Win** 再按 **B**。没有显示屏时，请先打开文本编辑器，键盘会把结果打出来。
+旋钮上方的按键没有专用芯线：它把整整一行接到 GND，由固件识别这个特征。按住它时，右手最下面一行、内侧拇指键和旋钮按键保持原来的状态。
 
 ## 自行编译
 

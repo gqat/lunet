@@ -1,13 +1,15 @@
 # Lunet
 
-Um teclado split de 44 teclas, com um botão giratório e um display pequeno. Um só RP2040-Zero, na metade esquerda, comanda as duas metades por um cabo de rede.
+Um teclado split de 45 teclas, com um botão giratório. Um só RP2040-Zero, na metade esquerda, comanda as duas metades por um cabo de rede.
+
+Sem tela, sem bateria, sem luzinhas. Só digita.
 
 [English](README.md) · **Português** · [简体中文](README.zh-CN.md)
 
 ![As duas metades do Lunet sobre um fundo cinza, ligadas por um cabo de rede amarelo](docs/img/hero.jpg)
 
 > [!IMPORTANT]
-> Ninguém montou um Lunet ainda. A revisão 3.3 passa nas verificações elétricas, mecânicas e de firmware, e as imagens desta página são renders dos arquivos CAD reais. Se você pedir as placas agora, vai montar as primeiras. [Conte como foi](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
+> Ninguém montou um Lunet ainda. A revisão 4.0 passa nas verificações elétricas, mecânicas e de firmware, e as imagens desta página são renders dos arquivos CAD reais. Se você pedir as placas agora, vai montar as primeiras. [Conte como foi](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
 
 [Guia de montagem](docs/assembly.pt-BR.md) · [Gerbers](hardware/fabrication/lunet-gerbers.zip) · [Lista de peças](docs/bom.csv) · [Firmware](https://github.com/gqat/lunet/releases/latest) · [Case](case/stl) · [Esquemático](docs/schematic.pdf) · [Placa no navegador](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
 
@@ -15,30 +17,21 @@ Um teclado split de 44 teclas, com um botão giratório e um display pequeno. Um
 
 ![Vista de cima. Cada metade tem 140 mm de largura e 107 mm de profundidade. Da coluna externa à coluna interna do indicador, as teclas ficam 15, 15, 6, 0, 6 e 9 mm abaixo do dedo médio. Passo das teclas de 19,05 mm](docs/img/layout.jpg)
 
-Cada metade mede 140 × 107 mm e tem três fileiras de seis teclas e três teclas de polegar. A esquerda tem mais duas teclas na parte de dentro, e a direita tem ali o botão giratório e o display. As colunas acompanham o comprimento dos dedos: a do dedo médio fica 15 mm acima da do mindinho.
+Cada metade mede 140 × 107 mm e tem três fileiras de seis teclas e três teclas de polegar. A esquerda tem mais duas teclas na parte de dentro, e a direita tem ali o Print Screen e o botão giratório. As colunas acompanham o comprimento dos dedos: a do dedo médio fica 15 mm acima da do mindinho.
 
 Para sentir o layout antes de comprar qualquer coisa, imprima o [gabarito em papel](docs/layout-1-1.pdf) em 100% e ponha as mãos nele.
 
 | | |
 |---|---|
 | Switches | MX, em soquetes hotswap, a 19,05 mm um do outro |
-| Display | OLED de 0,49", 64 × 32. Opcional |
-| Botão giratório | encoder EC11 que também aperta |
+| Botão giratório | encoder EC11 que também aperta: volume e mudo, até você mudar. Até 14 mm de largura |
 | Case | impresso em 3D, 7 parafusos M2 por metade. Calços opcionais de 10° inclinam as metades para fora, e um rebaixo recebe um anel tipo MagSafe de 56 mm, para prendê-las num suporte magnético de celular |
 | Firmware | QMK, com VIA ou Vial |
-| Custo | cerca de R$ 633 a 739 para um, soldado à mão, com switches e keycaps, a preços do varejo brasileiro em dezembro de 2026 ([detalhes](docs/assembly.pt-BR.md#custo-estimado)) |
+| Custo | cerca de R$ 604 a 710 para um, soldado à mão, com switches e keycaps, a preços do varejo brasileiro em dezembro de 2026 ([detalhes](docs/assembly.pt-BR.md#custo-estimado)) |
 
-![O display, o botão giratório e o cabo na metade direita](docs/img/corner.jpg)
+![O Print Screen, o botão giratório e o cabo na metade direita](docs/img/corner.jpg)
 
-O display mostra um gato que dorme enquanto você digita. Ele acorda com o Caps Lock e com as teclas de camada.
-
-## Achar uma solda ruim
-
-![O display mostra RIGHT ROW3, JP3, e uma linha leva ao jumper JP3 na placa](docs/img/selftest.svg)
-
-O teste começa na primeira vez que você conecta um teclado com display. Aperte cada tecla uma vez e gire o botão. Se faltar algo, o display diz qual peça conferir. Sem display, o teclado digita a resposta num editor de texto: abra um, segure Win e toque em B. Uma solda fria em outro ponto do mesmo caminho dá o mesmo sintoma, então trate como uma pista forte.
-
-O JP3 é um jumper de solda: dois contatos que você une com um pingo de solda. Os três jumpers ligam as fileiras de teclas ao cabo. Una-os na metade direita, em que eles ficam na face de baixo, e deixe-os abertos na esquerda.
+Já houve um display em cima do botão. Depois de umas semanas ninguém olha mais para ele, então o melhor lugar ficou com uma tecla.
 
 ## Uma placa para as duas metades
 
@@ -60,7 +53,21 @@ Um toque no `A` escreve A. Segurado, ele vira Win. As teclas de polegar abrem tr
 | `lunet_vial.uf2` | layout US. Mude as teclas com o [Vial](https://get.vial.today) |
 | `lunet_default.uf2` | layout US. Mude as teclas com o VIA |
 
-O [manual do firmware](docs/firmware.pt-BR.md) explica as camadas, o botão giratório, o display e o autodiagnóstico.
+O [manual do firmware](docs/firmware.pt-BR.md) explica as camadas, o botão giratório e o teste das teclas.
+
+## Experimente sem ter um
+
+![O Lunet aberto no Vial: as teclas em cima, as funções embaixo](docs/img/vial.png)
+
+Este é o Lunet no Vial, e dá para abrir igual aí, sem teclado nenhum:
+
+1. Instale o [Vial](https://get.vial.today) e baixe [`vial.json`](firmware/qmk/lunet/keymaps/vial/vial.json) e [`lunet.vil`](firmware/lunet.vil).
+2. Em **File → Load dummy JSON...**, abra o `vial.json`. Aparece o desenho do teclado, com o nome genérico *[Dummy Keyboard]*.
+3. Em **File → Load saved layout...**, abra o `lunet.vil`. Aparecem as teclas de fábrica.
+4. Clique numa tecla e escolha a nova função embaixo. Os números no alto são as camadas.
+5. Gostou? **File → Save current layout...** guarda tudo num arquivo, pronto para carregar no teclado de verdade.
+
+Com um Lunet de verdade e o firmware `vial`, os passos 2, 3 e 5 somem: ele aparece sozinho, e cada mudança vale na hora.
 
 ## Montar um
 
@@ -75,11 +82,23 @@ O [manual do firmware](docs/firmware.pt-BR.md) explica as camadas, o botão gira
 > [!CAUTION]
 > O conector é o mesmo da Ethernet, mas isto não é Ethernet. Nunca ligue uma metade em roteador, switch ou tomada de rede.
 
+## Por que um cabo de rede
+
+Porque ele resolve sem complicação. As alternativas foram levadas a sério:
+
+| Cabo | A favor | Contra |
+|---|---|---|
+| **Rede (RJ45)** | 8 fios, trava no lugar, barato, fácil de soldar. Basta um decodificador na metade direita | conector grande, e parece Ethernet sem ser |
+| **Fone de ouvido (TRRS)** | pequeno e comum em teclados split | 4 fios, então precisa de mais eletrônica na direita. Os contatos se tocam ao encaixar: plugar com o teclado ligado pode [queimar alguma coisa](https://docs.splitkb.com/hc/en-us/articles/360013290200) |
+| **USB-C** | pequeno, bonito, e todo mundo tem um cabo | também precisa de mais eletrônica na direita, tem pinos a 0,5 mm e convida a plugar a metade errada num carregador |
+
+Se a placa saísse só montada de fábrica, USB-C seria uma boa escolha. Para soldar em casa, o cabo de rede ganha. Ligue e desligue o cabo com o USB fora da tomada, por garantia.
+
 ## Lunet, Corne ou Cheapino
 
 | | Corne v4.1 | Cheapino v2 | Lunet |
 |---|---|---|---|
-| Teclas | 42 a 46 | 36 | 44 |
+| Teclas | 42 a 46 | 36 | 45 |
 | Dedo médio acima do mindinho | 7,2 mm | 16,4 mm | 15 mm |
 | Controladores | 2 | 1 | 1 |
 | Cabo | TRRS | RJ45 | RJ45, com fusível e proteção ESD |
@@ -93,7 +112,7 @@ Escolha um Corne se você quer algo já provado, de perfil baixo ou quase sem so
 | | |
 |---|---|
 | [`hardware`](hardware) | projeto KiCad 10, Gerbers, arquivos de fábrica e uma [biblioteca de footprints](hardware/lib/lunet.pretty) que você pode reaproveitar |
-| [`firmware`](firmware) | teclado QMK e seus testes, que simulam as duas metades, o cabo e 33 defeitos de montagem |
+| [`firmware`](firmware) | teclado QMK e seus testes, que simulam as duas metades, o cabo e mais de 30 defeitos de montagem |
 | [`case`](case) | modelo paramétrico e arquivos STL |
 | [`tools`](tools) | os scripts que geram a placa, o case e estas imagens a partir do [`design.py`](tools/design.py) |
 

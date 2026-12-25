@@ -2,10 +2,28 @@
 
 The first two numbers follow the PCB revision printed on the board; the third changes with the firmware, files or documentation only.
 
-## Unreleased
+## 4.0.0
 
+New PCB, routed again. Do not mix its files with those of 3.3. The case bases are the same; the right switch plate is new.
+
+### Added
+
+- **Print Screen** has a key of its own, above the encoder (SW24, right half): 45 keys in total. It needs no extra wire, diode or chip.
+- `firmware/lunet.vil`: the default keymap as a Vial layout, to see and change the keys in Vial without owning the keyboard.
+- **Redo** (Ctrl + Y) on the NAV layer, next to Paste.
+- Comparison of network, headphone and USB-C cables in the [design decisions](docs/design-decisions.md).
+
+### Changed
+
+- The knob can be 14 mm wide at most: a wider one rubs against the new key.
+- The self-test types its result, and names the new key.
 - Shorter README. The firmware manual, the full comparison and the cost table are now separate pages in `docs/`.
 - New pictures, all made from the CAD files.
+- The right switch plate is flat: it prints faster and without the display frame.
+
+### Removed
+
+- The display, with its connector, drawings, settings and layer animations.
 
 ## 3.3.0
 

@@ -10,18 +10,14 @@ on:
 permissions:
   contents: read
 env:
-  QMK_REF: 0.35.2 # QMK release used for the firmware and for the font of the display test
+  QMK_REF: 0.35.2
 jobs:
   matrix-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: gcc -Wall -Werror -O2 -Ifirmware/test -Ifirmware/qmk/lunet firmware/test/test_matrix.c firmware/qmk/lunet/matrix.c firmware/qmk/lunet/oled_link.c -o t && ./t
+      - run: gcc -Wall -Werror -O2 -Ifirmware/test -Ifirmware/qmk/lunet firmware/test/test_matrix.c firmware/qmk/lunet/matrix.c -o t && ./t
       - run: gcc -Wall -Werror -O2 -Ifirmware/test -Ifirmware/qmk/lunet firmware/test/test_selftest.c firmware/qmk/lunet/selftest.c -o s && ./s
-      - name: display animations
-        run: |
-          mkdir qmk-font && curl -sSfL "https://raw.githubusercontent.com/qmk/qmk_firmware/$QMK_REF/drivers/oled/glcdfont.c" -o qmk-font/glcdfont.c && touch qmk-font/progmem.h
-          gcc -Wall -Werror -O2 -DOLED_ENABLE -DVIA_ENABLE -include firmware/test/display_stubs.h -include firmware/qmk/lunet/config.h -Ifirmware/test -Ifirmware/qmk/lunet -isystem qmk-font firmware/test/test_display.c firmware/qmk/lunet/lunet.c firmware/qmk/lunet/selftest.c -o d && ./d
   qmk:
     runs-on: ubuntu-latest
     container: ghcr.io/qmk/qmk_cli

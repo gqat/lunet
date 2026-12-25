@@ -29,7 +29,7 @@ L=[(one(gpio(r)),one(gpio(c))) for r,c in keys]
 assert P[("ENC1","C")]==P[("ENC1","S2")]
 keys=keys[:21]+[(diode_row(P[("ENC1",n)]),P[("ENC1","C")]) for n in ("A","B","S1")]   # right: A, B, button
 D=[(one(gpio(cable[jp[r]])),Y[c]) for r,c in keys]
-assert P[("DS1","1")]=="GND" and P[("DS1","2")]=="+3V3"
-print("static const int SCL=%d,SDA=%d;"%tuple(one(gpio(cable[P[("DS1",p)]])) for p in ("3","4")))
+tie=one([P[("SW24",p)] for p in "12" if P[("SW24",p)]!="GND"]); assert "GND" in (P[("SW24","1")],P[("SW24","2")])   # SW24: a row to GND
+print("static const int TIE=%d;"%one(gpio(cable[jp[tie]])))
 print("static const int SEL[3]={%s};"%",".join(map(str,sel)))
 for nm,t in (("LEFT",L),("RIGHT",D)): print("static const int %s[%d][2]={%s};"%(nm,len(t),",".join("{%d,%d}"%x for x in t)))

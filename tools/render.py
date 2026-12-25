@@ -80,7 +80,6 @@ def stl(name,m,par):
 def part(n,m,par=None):
     bpy.ops.wm.stl_import(filepath=str(ROOT/f"build/{n}.stl")); o=bpy.context.selected_objects[0]; o.data.materials.clear(); o.data.materials.append(m); o.parent=par; smooth(o,32); return o
 M["floor"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=.18
-M["glass"]=mat("glass",(.001,.001,.0015),.12,0,.5); M["glow"]=mat("glow",(1,1,1),.5); _g=M["glow"].node_tree.nodes["Principled BSDF"]; _g.inputs["Emission Color"].default_value=(.75,.86,1,1); _g.inputs["Emission Strength"].default_value=2.2
 M["clear"]=mat("clear",(.9,.93,.95),.12); M["clear"].node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value=.9
 M["black"]=mat("black",(.002,.002,.003),1); M["black"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=0
 M["gold"]=mat("gold",srgb("D9A441"),.3,1)
@@ -96,13 +95,6 @@ def skin(o,left,kind="skin"):
             p.material_index=1
             for li in p.loop_indices:
                 c=me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv=((c.x-x0)/(x1-x0),(c.y-y0)/(y1-y0))
-def oledmesh(f):
-    """lit pixels of a screen drawn by the firmware itself (firmware/test/test_display.c); active area 11.2 x 5.6 mm"""
-    v=[int(c) for c in f.read_text().split()[1:]]; w,h=v[:2]; d=11.2/w; b=bmesh.new()
-    for i,on in enumerate(v[2:]):
-        if on:
-            x,y=(i%w-w/2)*d,(h/2-i//w)*d; b.faces.new([b.verts.new((x+a*d,y+c*d,0)) for a,c in ((.04,-.96),(.96,-.96),(.96,-.04),(.04,-.04))])
-    me=bpy.data.meshes.new("tela"); b.to_mesh(me); return me
 def parts(root,up):
     """board diodes and resistors, exported from KiCad by make_parts_glb.sh"""
     n=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(ROOT/"build/parts_left.glb"))
@@ -134,7 +126,7 @@ def half(left,ex=0,press=None,turn=0):
     f=b.faces.new([b.verts.new((X(x),-y,0)) for x,y in pts]); r=bmesh.ops.extrude_face_region(b,geom=[f])
     bmesh.ops.translate(b,vec=(0,0,1.6),verts=[v for v in r["geom"] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(b,faces=b.faces)
     me=bpy.data.meshes.new("pcb"); b.to_mesh(me); pc=obj("pcb",me,M["pcb"],root); skin(pc,left); up=ex*UPC; pc.location.z=ZP+up
-    for i,(ref,rr,c,x,y,a) in enumerate(KEYS+(EXTRA if left else [])):
+    for i,(ref,rr,c,x,y,a) in enumerate(KEYS+(EXTRA if left else [("SW24",0,7,*PRT,0)])):
         down=3.4*(press.get(ref,0) if press else 0)
         k=bpy.data.objects.new("cap",CAP); C.objects.link(k); k.parent=root
         k.data=CAP if CAP.materials else CAP
@@ -150,13 +142,7 @@ def half(left,ex=0,press=None,turn=0):
         e=rbox("enc",11.7,12.6,6.5,.4,M["metal"],root,3); e.location=(X(ENC[0]),-ENC[1],ZP+1.6+3.2+up)
         sh=cyl("shaft",3,12,M["metal"],root,.3); sh.location=(X(ENC[0]),-ENC[1],ZP+1.6+11+up)
         kn=part("knob",M["knob"],root); kn.location=(X(ENC[0]),-ENC[1],ZP+1.6+8.6+ex*UCAP); kn.rotation_euler.z=-turn
-        # OLED display: module, glass and what the firmware shows
-        ox,oy,oz=X(OLED[0]),-(OLED[1]-1.5+OLED_BOX[1]/2),ZP+1.6+OLED_UP+up
-        so=rbox("soq",10.2,2.5,OLED_UP,.1,M["dark"],root,1); so.location=(ox,-OLED[1],oz-OLED_UP/2)
-        o=rbox("oled",*OLED_BOX,1.2,.15,M["pcb"],root,2); o.location=(ox,oy,oz+.6)
-        o=rbox("vidro",14.4,11.5,1.4,.2,M["glass"],root,3); o.location=(ox,oy-.6,oz+1.9)
-        o=obj("tela",oledmesh(ROOT/f"build/oled/cat-02.pbm"),M["glow"],root); o.location=(ox,oy-.4,oz+2.63)
-        mk=rbox("mark",1.1,4.2,.3,.12,M["mark"],kn,2); mk.location=(0,4.4,11.2)
+        mk=rbox("mark",1,3.4,.3,.12,M["mark"],kn,2); mk.location=(0,KNOB_D/2-3.6,11.2)
     else: mcu(root,ex); parts(root,up)
     return root
 def stage(tgt,dist,elev,yaw=0,lens=85,ortho=0,fs=0):

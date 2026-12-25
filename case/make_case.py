@@ -44,20 +44,9 @@ def tray(left):
 def plate(left):
     p=solid(shape(GAP-.25),1.5)
     p=p.cut(blk(RJ[0]-4.6,130,RJY[0]-.6,RJY[1]+.6,0,2))
-    ks=KEYS+(EXTRA if left else [])
+    ks=KEYS+(EXTRA if left else [("SW24",0,7,*PRT,0)])
     for _,_,_,x,y,a in ks: p=p.cut(cq.Workplane("XY").transformed(offset=(x,-y,0),rotate=(0,0,a)).rect(14,14).extrude(1.5))
     if not left: p=p.cut(cq.Workplane("XY").center(ENC[0],-ENC[1]).rect(13.4,14.6).extrude(1.5))
-    if not left:      # display window, open up to the case wall
-        p=p.cut(blk(OLED[0]-OLED_BOX[0]/2-.3,OLED[0]+OLED_BOX[0]/2+.3,OLED[1]-9,OLED[1]-1.5+OLED_BOX[1]+.3,0,2))
-        # three-sided frame around the raised display; the knob side stays open
-        xi=OLED_BOX[0]/2+.3; y0=OLED[1]-1.75; y1=OLED[1]-1.5+OLED_BOX[1]; top=OLED_UP+2.6-3.5
-        for sx in (-1,1): p=p.union(blk(*sorted((OLED[0]+sx*xi,OLED[0]+sx*(xi+1))),y0,y1,0,top))
-        # back wall starts on the table (z=0) inside the board outline (clears the base wall and the 1x4 socket) and opens at 45 degrees above the base
-        yo=MCU[1]-11.5-(GAP-.25); yi=OLED[1]-1.45; bw=2*(xi+1)
-        back=(cq.Workplane("YZ").workplane(offset=OLED[0]-xi-1)
-              .polyline([(-yo,0),(-yi,0),(-yi,1.6),(-y0,1.6+(yi-y0)),(-y0,top),(-(y0-1.2),top),(-(y0-1.2),1.6+(yo-(y0-1.2))),(-yo,1.6)])
-              .close().extrude(bw))
-        p=p.union(back)
     for x,y in HOLES: p=p.cut(cq.Workplane("XY").center(x,-y).circle(1.75 if (x,y) in CLAMP else 2.1).extrude(1.5))
     return p
 def clamp():

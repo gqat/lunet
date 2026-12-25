@@ -1,4 +1,4 @@
-"""Drawings of the README and the manual, from the real geometry: docs/img/keymap.svg, layers.svg, selftest.svg and layout.jpg.
+"""Drawings of the README and the manual, from the real geometry: docs/img/keymap.svg, layers.svg and layout.jpg.
 Lettering is converted to outlines, so it looks the same on every computer. layout.jpg needs build/top.png (tools/make_media.sh)."""
 import json, sys, urllib.request
 from fontTools.ttLib import TTFont
@@ -6,11 +6,11 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from design import *
 KM=["Tab Q W E R T Ctrl A S D F G Shift Z X C V B Del Space Win".split(),"[ P O I U Y ' ; L K J H Shift / . , M N Back Enter Alt".split()]
-NAV=[["","Vol−","Vol+","Mute","Prev","Next","","Win","Alt","Ctrl","Shift","Caps","","Undo","Cut","Copy","Paste","PrtSc","","",""],["","Del","End","PgUp","PgDn","Home","","]","→","↑","↓","←","","`","M→","M↑","M↓","M←","","Clk1","Clk2"]]
+NAV=[["","Vol−","Vol+","Mute","Prev","Next","","Win","Alt","Ctrl","Shift","Caps","","Undo","Cut","Copy","Paste","Redo","","",""],["","Del","End","PgUp","PgDn","Home","","]","→","↑","↓","←","","`","M→","M↑","M↓","M←","","Clk1","Clk2"]]
 NUM=[["","!","@","#","$","%","","{","[","(","−","=","","}","]",")","_","\\",",","0","."],["","*","9","8","7","^","","+","6","5","4","&","","/","3","2","1","|","","",""]]
 # hold on the home row (home row mods) and the FUN layer (hold Win), from firmware/qmk/lunet/layers.h; same order as KM
 HOLD={"A":"Win","S":"Alt","D":"Ctrl","F":"Shift","J":"Shift","K":"Ctrl","L":"Alt",";":"Win","Space":"NAV","Enter":"NUM","Win":"FUN"}
-_FUN=[{"Q":"Boot","T":"Knob","G":"Display","B":"Test"},{"Y":"F12","U":"F7","I":"F8","O":"F9","H":"F11","J":"F4","K":"F5","L":"F6","N":"F10","M":"F1",",":"F2",".":"F3"}]
+_FUN=[{"Q":"Boot","T":"Knob","B":"Test"},{"Y":"F12","U":"F7","I":"F8","O":"F9","H":"F11","J":"F4","K":"F5","L":"F6","N":"F10","M":"F1",",":"F2",".":"F3"}]
 FUN=[[_FUN[h].get(k,"") for k in KM[h]] for h in (0,1)]
 PAPER,INK,LIGHT,MOD,GREY,CABLE,LEAD="#eceeec","#24272a","#ffffff","#4a5054","#5f6669","#e3b51e","#9a7400"
 def font(name):
@@ -27,20 +27,6 @@ def text(x,y,t,size,fill=INK,face="PlexSans-Regular",anchor="middle"):
     for n in g: gs[n].draw(TransformPen(p,(k,0,0,-k,x,y))); x+=hm[n][0]*k
     return f'<path fill="{fill}" d="{p.getCommands()}"/>'
 B="PlexSans-SemiBold"
-def bits(name): return (ROOT/f"build/oled/{name}.pbm").read_text().split()[3:]
-def pixels(v):
-    d=""
-    for y in range(32):
-        x=0
-        while x<64:
-            k=x
-            while k<64 and v[y*64+k]=="1": k+=1
-            if k>x: d+=f"M{x} {y}h{k-x}v1h{x-k}z"
-            x=k+1
-    return d
-def screen(n=8):
-    """sleeping cat: n frames taking turns, as the firmware draws them"""
-    return "".join(f'<path d="{pixels(bits(f"cat-{i*32//n:02d}"))}" opacity="{int(i==0)}"><animate attributeName="opacity" values="{";".join("1" if j==i else "0" for j in range(n))}" dur="2.4s" calcMode="discrete" repeatCount="indefinite"/></path>' for i in range(n))
 OUT=json.load(open(ROOT/"build/outline.json"))
 def outline(X,Y,m=0): return "M"+"L".join(f"{X(x):.1f} {Y(y):.1f}" for x,y in OUT)+"z"
 s=4.45
@@ -61,9 +47,8 @@ def board(side,ox,oy,L,layer=None,held=()):
     if side==0:
         for (ref,r,c,x,y,a),t in zip(EXTRA,("Play","Esc")): o.append(cap(X(x),Y(y),0,"" if layer else t,True,on=None if not layer else "x"))
     else:
-        x,y,w,h=X(OLED[0]),Y(OLED[1]-1.5+OLED_BOX[1]/2),OLED_BOX[0]*s,OLED_BOX[1]*s-8
-        o.append(f'<g transform="translate({x:.1f} {y-4:.1f})"><rect x="{-w/2:.1f}" y="{-h/2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="4" fill="#000"/><g transform="translate(-32 -16)" fill="#e8eefc">{screen() if not layer else ""}</g></g>')
-        x,y=X(ENC[0]),Y(ENC[1]); o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="38" fill="{MOD}"/><path d="M{x:.1f} {y-30:.1f}v13" stroke="#fff" stroke-width="4"/>')
+        o.append(cap(X(PRT[0]),Y(PRT[1]),0,"" if layer else "PrtSc",True,on=None if not layer else "x"))
+        x,y=X(ENC[0]),Y(ENC[1]); o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{KNOB_D/2*s:.0f}" fill="{MOD}"/><path d="M{x:.1f} {y-24:.1f}v11" stroke="#fff" stroke-width="4"/>')
     for r in (RJ,): o.append(f'<rect x="{X(r[0]+5.3)-36:.1f}" y="{Y(r[1]-5)-34:.1f}" width="72" height="68" rx="3" fill="#0f1112"/>')
     return "".join(o)
 W=1370
@@ -75,20 +60,6 @@ b=""; y=0
 for nm,key,L,enc in (("NAV","Space",NAV,"knob: page scroll, press for middle click"),("NUM","Enter",NUM,"knob: switch tab, press for mute"),("FUN","Win",FUN,"knob: screen brightness, press for mute")):
     b+=text(44,y+58,nm,34,INK,B,"start")+text(128,y+58,f"while {key} is held",22,GREY,anchor="start")+text(W-44,y+58,enc,22,GREY,anchor="end")+pair(L,y+190,layer=nm,held=(key,)); y+=640
 svg("layers.svg",y+10,b,"Layers NAV, NUM and FUN")
-# self-test: the message on the display and the part it names, on the face of the right half that gets soldered
-k=4; ox,oy=796,128; X=lambda x:ox+x*k; Y=lambda v:oy+v*k; P=8; dx,dy=86,136
-b=f'<rect x="60" y="{dy-26}" width="{64*P+52}" height="{32*P+52}" rx="6" fill="#0b0c0d"/><g transform="translate({dx} {dy}) scale({P})" fill="#e8eefc" shape-rendering="crispEdges"><path d="{pixels(bits("test-01"))}"/></g>'
-b+=f'<path d="{outline(X,Y)}" fill="{INK}"/>'
-for ref,r,c,x,y,a in KEYS+EXTRA: b+=f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="{2*k:.1f}" fill="{PAPER}"/>'
-J=json.load(open(ROOT/"build/jumpers.json")); pads=lambda cx,cy,q,f:"".join(f'<rect x="{cx-1.05*q:.1f}" y="{cy+d*q-.65*q:.1f}" width="{2.1*q:.1f}" height="{1.3*q:.1f}" fill="{f}"/>' for d in (-.8,.8))
-hue=lambda n:CABLE if n=="JP3" else "#8d9396"
-for n,(x,y) in J.items(): b+=pads(X(x),Y(y),k,hue(n))
-jx,jy=X(J["JP2"][0]),Y(J["JP2"][1]); lx,ly,lw,lh,q=700,460,300,132,20      # the three jumpers, enlarged
-line=f'fill="none" stroke="{LEAD}" stroke-width="4"'
-b+=f'<rect x="{jx-20:.1f}" y="{jy-13:.1f}" width="40" height="26" rx="4" {line}/><path d="M{jx+14:.1f} {jy+13:.1f}V{ly+lh-24}H{lx+lw}M{dx+19.5*P:.0f} {dy+28.5*P:.0f}H650V{ly+lh/2:.0f}H{lx}" {line}/><rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="6" fill="{INK}" stroke="{LEAD}" stroke-width="4"/>'
-for i,n in enumerate(sorted(J,key=lambda n:J[n][0])): cx=lx+66+i*84; b+=pads(cx,ly+48,q,hue(n))+text(cx,ly+112,n,22,"#fff",B)
-b+=text(60,56,"The display, enlarged",24,GREY,anchor="start")+text(X(-29),56,"Right half, seen from below",24,GREY,anchor="start")+text(lx,ly+lh+38,"JP3 is open: close it with solder",24,INK,B,"start")
-svg("selftest.svg",676,b,"The display reads RIGHT ROW3, JP3, and a line leads to jumper JP3 on the right half, seen from below")
 # renders: dimensions on the top view, names on the exploded view
 from PIL import Image, ImageDraw, ImageFont
 def lettering(im,z): f=ImageFont.truetype(str(font("PlexSans-Regular")),z); return ImageDraw.Draw(im),f

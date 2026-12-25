@@ -16,16 +16,16 @@ Para entrar no modo de gravação pelo teclado, segure **Win + Q** por 2 segundo
 
 Para mudar qualquer tecla ou o encoder sem recompilar, use a variante `vial` com o Vial. Nas outras duas, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](../firmware/lunet-via.json) na aba *Design*.
 
-<p align="center"><img src="img/vial.png" alt="Como o teclado aparece no Vial (desenho feito a partir da definição que vai no firmware)" width="90%"><br><sub>Como o teclado aparece no Vial (desenho feito a partir da definição que vai no firmware)</sub></p>
+O [README](../README.pt-BR.md#experimente-sem-ter-um) mostra como mexer nas teclas no Vial sem ter o teclado.
 
 ## Teclas e camadas
 
 ![Mapa de teclas](img/keymap.svg)
 
 ```text
-Tab    Q  W  E  R  T  Play  |  Y  U  I  O  P  [
-Ctrl   A  S  D  F  G  Esc   |  H  J  K  L  ;  '
-Shift  Z  X  C  V  B        |  N  M  ,  .  /  Shift
+Tab    Q  W  E  R  T  Play  |  PrtSc  Y  U  I  O  P  [
+Ctrl   A  S  D  F  G  Esc   |  knob   H  J  K  L  ;  '
+Shift  Z  X  C  V  B        |         N  M  ,  .  /  Shift
           Del  Space  Win   |  Alt  Enter  Backspace
 ```
 
@@ -43,9 +43,9 @@ Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da 
 
 | Segurando | Camada | O que tem |
 |---|---|---|
-| Space | NAV | setas, Home/End, página acima e abaixo, mídia, mouse, copiar e colar |
+| Space | NAV | setas, Home/End, página acima e abaixo, mídia, mouse, copiar, colar e refazer |
 | Enter | NUM | números na direita, símbolos na esquerda |
-| Win | FUN | F1 a F12, display, autodiagnóstico, tipo de encoder e modo de gravação |
+| Win | FUN | F1 a F12, teste das teclas, tipo de encoder e modo de gravação |
 
 ![Camadas NAV, NUM e FUN](img/layers.svg)
 
@@ -60,27 +60,13 @@ Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da 
 
 Existem dois tipos de EC11. Se o volume só mudar a cada dois cliques, escolha *30 (15 pulses)* no menu *Encoder* do VIA, segure **Win** e aperte **T**, ou mude `LUNET_ENCODER_30` para `1` no `config.h`.
 
-## Display
+## Testar as teclas
 
-<p align="center"><img src="img/display.gif" alt="Animações do display: gatinho dormindo, Caps Lock, camada NAV e F5" width="100%"></p>
+Abra um editor de texto, segure **Win** e aperte **B**. Aperte cada tecla uma vez, inclusive o Print Screen, e gire o botão para os dois lados. Depois segure qualquer tecla por 2 segundos: o teclado digita o que faltou e a peça a conferir, como `SW5 L - CHECK D5`. É uma boa pista, não uma certeza: uma solda fria em qualquer ponto daquele caminho dá o mesmo sintoma.
 
-Um gatinho dorme no display enquanto você digita. Ele acorda quando você:
+## Print Screen
 
-- **ativa o Caps Lock:** ele mia e a seta do Caps Lock pula;
-- **segura uma tecla de camada** (Space, Enter ou Win): cada camada tem a sua animação;
-- **aperta de F1 a F12:** a tecla apertada aparece na tela.
-
-Para mudar o que aparece em repouso, segure **Win** e aperte **G**: gatinho, lua ou display desligado. O menu *Display* do VIA também ajusta o brilho. A escolha fica salva no teclado. O display apaga depois de 5 minutos sem digitar (`LUNET_DISPLAY_TIMEOUT`, no `config.h`).
-
-Os desenhos são texto puro em [`art.h`](../firmware/qmk/lunet/art.h), um caractere por pixel: dá para trocar pelo seu próprio bichinho.
-
-## Autodiagnóstico
-
-<p align="center"><img src="img/selftest.svg" alt="Autodiagnóstico no display: mapa dos contatos durante o teste e a peça a conferir" width="100%"></p>
-
-Na primeira vez que o teclado liga com o display, aparece um mapa de todos os contatos. Aperte cada tecla uma vez e gire o encoder: cada contato se preenche. Quando você para, o display mostra o defeito e a peça a conferir, como `SW5 L / CHECK D5`, `RIGHT ROW2 / JP2` ou `SHORT LEFT / SW2 SW3`. É uma boa pista, não uma certeza: uma solda fria em qualquer ponto daquele caminho dá o mesmo sintoma.
-
-O teste termina sozinho quando tudo funciona. Para sair antes, segure qualquer tecla por 2 segundos. Para repetir, segure **Win** e aperte **B**. Sem display, abra antes um editor de texto: o teclado digita o resultado.
+A tecla acima do botão giratório não tem fio próprio: ela liga uma linha inteira ao GND, e o firmware reconhece o padrão. Enquanto ela está apertada, a fileira de baixo da direita, o polegar interno e o botão do encoder ficam como estavam.
 
 ## Compilar
 

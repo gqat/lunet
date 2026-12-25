@@ -9,13 +9,8 @@
  },
  "customKeycodes": [
   {
-   "name": "Display\nnext",
-   "title": "Next display animation",
-   "shortName": "Disp"
-  },
-  {
    "name": "Self\ntest",
-   "title": "Press every key and see what to check",
+   "title": "Press every key; it types what to check",
    "shortName": "Test"
   },
   {
@@ -73,6 +68,13 @@
      "y": -1.0
     },
     "0,7"
+   ],
+   [
+    {
+     "x": 12.5,
+     "y": -1.0
+    },
+    "2,7"
    ],
    [
     {
@@ -306,14 +308,14 @@
    ],
    [
     {
-     "x": 11.4,
-     "y": -4.22
+     "x": 10.4,
+     "y": -3.13
     },
     "0,0\n\n\n\n\n\n\n\n\ne"
    ],
    [
     {
-     "x": 12.4,
+     "x": 11.4,
      "y": -1.0
     },
     "0,1\n\n\n\n\n\n\n\n\ne"

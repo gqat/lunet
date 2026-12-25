@@ -14,9 +14,9 @@ Lunet grew out of comparing 14 split keyboards, with measurements taken from eac
 
 | | Corne v4.1 (Cherry) | Cheapino v2 | **Lunet** |
 |---|---|---|---|
-| Keys | 42, up to 46 | 36 | **44** |
+| Keys | 42, up to 46 | 36 | **45** |
 | Encoder | optional, up to 4 | 1 | **1** |
-| Display | optional OLED on each half | none on the PCB | **optional 0.49" OLED on the right** |
+| Display | optional OLED on each half | none on the PCB | **none** |
 | Column stagger, pinky to inner column (mm) | 7.2 / 2.4 / 0 / 2.4 / 4.8 | 16.4 / 6.4 / 0 / 6.4 / 8.9 | **15 / 6 / 0 / 6 / 9** |
 | Controllers | 2 RP2040, on the PCB | 1 RP2040-Zero | **1 RP2040-Zero** |
 | Interconnect | TRRS | RJ45 | **RJ45** |
@@ -31,12 +31,14 @@ Competitor data comes from the Corne [repository](https://github.com/foostan/crk
 
 Choose another keyboard if you want a keyboard that needs no soldering, want a design already proven in use (Lunet has no prototype yet), want low profile (Corne has a [Choc version](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)), or need wireless (Lunet is wired only).
 
-**Why a 74HC138?** A network cable has 8 wires, and the right half needs 7 key columns, 3 rows, and the encoder. On Lunet, 3 wires select the column, 3 return the rows, and 2 power the decoder. The encoder occupies the eighth column with no additional wire. The display uses two of the select wires as SDA and SCL between matrix scans: the scan order changes one wire at a time and never forms an I2C command.
+**Why a 74HC138?** A network cable has 8 wires, and the right half needs 7 key columns, 3 rows, and the encoder. On Lunet, 3 wires select the column, 3 return the rows, and 2 power the decoder. The encoder occupies the eighth column with no additional wire.
+
+The key above the encoder did not need a wire either: it ties a whole row to GND, and the firmware recognizes the pattern. The price is small: while it is held, the bottom row of the right half, its inner thumb key and the encoder button stay as they were.
 
 ## What the tests cover
 
 - ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
-- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,631 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
-- The self-test is checked against 33 simulated build faults: each one must name the right part.
+- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,488 situations covering all combinations of 1 to 4 contacts, plus Print Screen with every other key, with zero ghosting.
+- The self-test is checked against more than 30 simulated build faults: each one must name the right part.
 - `tools/check_fit.py` checks each half for bare pads under metal bodies, solder under the switches, and case standoffs touching solder, which DRC cannot see on a shared PCB.
 - GitHub runs the board checks on every hardware change, and compiles and tests the firmware on every firmware change.

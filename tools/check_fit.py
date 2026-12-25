@@ -53,7 +53,9 @@ for half,top,mask,bot,bmask,bfab in (("left",pn.F_Cu,pn.F_Mask,pn.B_Cu,pn.B_Mask
             if ref.startswith("SW"):
                 fpn=str(f.GetFPID().GetLibItemName())
                 sg=1 if bot==pn.B_Cu else -1
-                sb=placed(rect(-4.6,1*sg,5.1,6.9*sg),f) if "Reversible" in fpn else (placed(rect(-5.1,-6.9,4.6,-1),f) if bot==pn.B_Cu else None)
+                if "Reversible" in fpn: sb=placed(rect(-4.6,1*sg,5.1,6.9*sg),f)
+                elif "Back" in fpn: sb=placed(rect(-4.6,-6.9,5.1,-1),f)       # right half only, socket on side F
+                else: sb=placed(rect(-5.1,-6.9,4.6,-1),f) if bot==pn.B_Cu else None
                 if sb is not None:
                     cl=sb.Distance(hc)/1e6-r_post
                     if cl<best[0]: best=(cl,f"H{hi} x {ref} socket")

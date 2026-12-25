@@ -58,19 +58,13 @@ for q in b.FindFootprintByReference('J1').Pads():
     if q.GetNumber() =='1': q.SetThermalSpokeAngleDegrees(45)
 for t in tracks():
     if t.GetWidth()<200000: t.SetWidth(200000)
-# touch-up of this routing around U2: clearance of pin 15 and the GND of pin 8, which ended up surrounded
+# touch-up of this routing: a GND stub too close to D25, and the GND track that stops short of pin 1 of J1
 def at(x,y): return round((OX+x)*1e6),round((OY+y)*1e6)
 def near(p,q): return math.hypot(p.x-q[0],p.y-q[1])<3000
-def redo(net,old,new):
-    for a,c in old:
-        hit=[t for t in tracks() if t.GetNetname()==net and ((near(t.GetStart(),at(*a)) and near(t.GetEnd(),at(*c))) or (near(t.GetStart(),at(*c)) and near(t.GetEnd(),at(*a))))]
-        assert len(hit)==1,("the routing changed: redo the touch-up",net,a,c); ref=(hit[0].GetWidth(),hit[0].GetLayer(),hit[0].GetNet()); b.Remove(hit[0])
-    for a,c in zip(new,new[1:]):
-        n=pn.PCB_TRACK(b); n.SetStart(pn.VECTOR2I(*at(*a))); n.SetEnd(pn.VECTOR2I(*at(*c))); n.SetWidth(ref[0]); n.SetLayer(ref[1]); n.SetNet(ref[2]); b.Add(n)
-redo("GND",[((98.773,58.869),(98.773,56.531)),((98.773,56.531),(98.744,56.502)),((98.744,56.502),(98.744,56.455)),((98.744,56.455),(98.823,56.376)),((98.823,56.376),(98.823,56.313)),((98.823,56.313),(99.344,55.792))],
-    [(98.773,58.869),(98.74,58.836),(98.74,56.32),(98.83,56.23),(98.83,56.07),(99.108,55.792),(99.344,55.792)])
-for a,c in (((90.988,63.825),(91.755,63.058)),((91.755,63.058),(91.755,62.325))):
-    n=pn.PCB_TRACK(b); n.SetStart(pn.VECTOR2I(*at(*a))); n.SetEnd(pn.VECTOR2I(*at(*c))); n.SetWidth(200000); n.SetLayer(pn.B_Cu); n.SetNet(b.FindNet("GND")); b.Add(n)
+for a,c in (((83.925, 63.8479),(84.2138, 63.8479)),((84.2138, 63.8479),(84.3064, 63.9405)),((84.3064, 63.9405),(84.4526, 64.0867)),((84.4526, 64.0867),(85.016, 64.0867))):
+    hit=[t for t in tracks() if t.GetNetname()=="GND" and ((near(t.GetStart(),at(*a)) and near(t.GetEnd(),at(*c))) or (near(t.GetStart(),at(*c)) and near(t.GetEnd(),at(*a))))]
+    assert len(hit)==1,("the routing changed: redo the touch-up",a,c); b.Remove(hit[0])
+n=pn.PCB_TRACK(b); n.SetStart(pn.VECTOR2I(*at(90.4, 52.0017))); n.SetEnd(pn.VECTOR2I(*at(90.4, 51.2))); n.SetWidth(200000); n.SetLayer(pn.B_Cu); n.SetNet(b.FindNet("GND")); b.Add(n)
 # GND stitching: vias in a grid where both planes exist, so side F does not end up with loose copper
 Z=list(b.Zones())
 for z in Z: z.SetIslandRemovalMode(pn.ISLAND_REMOVAL_MODE_NEVER)

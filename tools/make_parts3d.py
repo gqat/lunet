@@ -2,10 +2,10 @@
 import cadquery as cq
 from design import *
 out=lambda o,n,t=.02,a=.12: cq.exporters.export(o,str(ROOT/f"build/{n}.stl"),tolerance=t,angularTolerance=a)
-k=cq.Workplane("XY").circle(8.6).extrude(11.5).faces(">Z").edges().fillet(.9)
-g=cq.Workplane("XY").polarArray(8.75,0,360,40).circle(.36).extrude(9.6)
-k=k.cut(g).faces(">Z").workplane().circle(6.9).cutBlind(-.35)
-k=k.cut(cq.Workplane("XY").box(.9,3.6,.5).translate((0,4.6,11.15)).edges("|Z").fillet(.4))
+k=cq.Workplane("XY").circle(KNOB_D/2).extrude(11.5).faces(">Z").edges().fillet(.9)
+g=cq.Workplane("XY").polarArray(KNOB_D/2+.15,0,360,34).circle(.36).extrude(9.6)
+k=k.cut(g).faces(">Z").workplane().circle(KNOB_D/2-1.7).cutBlind(-.35)
+k=k.cut(cq.Workplane("XY").box(.9,3.6,.5).translate((0,KNOB_D/2-3.6,11.15)).edges("|Z").fillet(.4))
 out(k,"knob")
 # RJ45 plug: moulded boot with strain-relief slots and the hood over the latch (plug), clear body and latch (plugc)
 b=cq.Workplane("YZ").rect(11.8,8.8).extrude(8).edges("|X").fillet(1.4).faces("<X").edges().chamfer(.3)
