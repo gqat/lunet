@@ -1,7 +1,7 @@
-"""Keycap 1u de perfil uniforme (tipo XDA) para os renders: build/keycap.stl"""
+"""1u keycap with a uniform profile (XDA type) for the renders: build/keycap.stl"""
 import cadquery as cq
 from design import *
-H,RS=9.3,48.0        # altura e raio da concavidade esferica
+H,RS=9.3,48.0        # height and radius of the spherical dish
 def sec(w,h,r): return cq.Sketch().rect(w,w).vertices().fillet(r)
 def cap():
     b=cq.Workplane("XY").placeSketch(sec(18.1,0,1.3),sec(17.3,0,1.9).moved(cq.Location(cq.Vector(0,0,4.2))),sec(14.6,0,2.6).moved(cq.Location(cq.Vector(0,0,H)))).loft()

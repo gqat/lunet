@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regera tudo: simbolos, footprints, esquematico, placa, (roteamento com ROUTE=1) e verificacoes.
+# Rebuild everything: symbols, footprints, schematic, board, (routing with ROUTE=1) and checks.
 set -e; cd "$(dirname "$0")/.."; mkdir -p build
 KB="${KICAD_BIN:-/c/Program Files/KiCad/10.0/bin}"; PY="${PY:-python}"
 "$PY" tools/make_footprints.py; "$PY" tools/make_schematic.py; "$PY" tools/make_outline.py

@@ -1,4 +1,4 @@
-"""Gera o esquematico (fios na matriz, rotulos entre blocos) e a biblioteca de simbolos."""
+"""Generates the schematic (wires in the matrix, labels between blocks) and the symbol library."""
 import uuid, re, json
 from design import *
 from sexpr import *
@@ -40,7 +40,7 @@ def pinpos(lid):
     out={}
     s=parse(LIBS[lid])
     for sub in all_(s,"symbol"):
-        if not sub[1].endswith("_1"): continue      # estilo de corpo normal
+        if not sub[1].endswith("_1"): continue      # normal body style
         for p in all_(sub,"pin"): a=get(p,"at"); out[get(p,"number")[1]]=(float(a[1]),float(a[2]))
     return out
 O=[];NP=[0]
@@ -89,7 +89,7 @@ for c in range(7):
     label(f"COL{c}",x,ys[-1],0)
 def stub(p,n,d,L=5.08):
     q=(p[0]+d*L,p[1]); wire(p,q); label(n,q[0],q[1],0 if d>0 else 180)
-# --- zona interna: SW22/SW23 na esquerda, encoder na direita, mesmos diodos
+# --- inner zone: SW22/SW23 on the left, encoder on the right, same diodes
 x=X0+7*DX+7.62; text("INNER ZONE",x-2.54,Y0-12.7)
 SOD="Diode_SMD:D_SOD-123"
 e=sym(f"{LIB}:Encoder_EC11","ENC1","EC11 (right only)",x+43.18,Y0+DY+7.62,0,f"{LIB}:Encoder_EC11_Switch",rp=(-7,-11),vp=(-7,11.5))
@@ -140,14 +140,14 @@ c=sym("Device:C","C1","100nF",cx,uy,0,"Capacitor_SMD:C_0805_2012Metric_Pad1.18x1
 pwr("+3V3",*c["1"]); pwr("GND",*c["2"])
 c=sym("Device:C","C2","10uF",cx+15.24,uy,0,"Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",rp=(3,-1.3),vp=(3,1.5))
 pwr("+3V3",*c["1"]); pwr("GND",*c["2"])
-# --- display: divide A0 (SDA) e A1 (SCL) com a selecao de coluna
+# --- display: splits A0 (SDA) and A1 (SCL) with the column select
 dx,dy=ux+99.06,uy
 text("DISPLAY - RIGHT only (optional)",dx-27.94,uy-25.4)
 p=sym(f"{LIB}:OLED_I2C","DS1","OLED 64x32",dx,dy,0,f"{LIB}:OLED_0.49in_64x32_I2C",rp=(-7,-8.5),vp=(-7,8.5))
 stub(p["3"],"L7",-1); stub(p["4"],"L8",-1)
 wire(p["2"],(p["2"][0]-15.24,p["2"][1])); pwr("+3V3",p["2"][0]-15.24,p["2"][1])
 wire(p["1"],(p["1"][0]-5.08,p["1"][1]),(p["1"][0]-5.08,p["1"][1]-7.62),(p["1"][0]-20.32,p["1"][1]-7.62),(p["1"][0]-20.32,p["1"][1]+12.7)); pwr("GND",p["1"][0]-20.32,p["1"][1]+12.7)
-# --- pull-ups do link
+# --- link pull-ups
 rx,ry=287.02,50.8
 RX=0
 text("LINK PULL-UPS - both halves",rx-10.16,ry-17.78)
@@ -155,7 +155,7 @@ for i,n in enumerate(["L8","L7","L6"]):
     x=rx+i*15.24
     r=sym("Device:R",f"R{i+1}","10k",x,ry,0,"Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder",rp=(2,-1),vp=(2,1.5))
     pwr("+3V3",*r["1"]); e=(x,r["2"][1]+5.08); wire(r["2"],e); label(n,*e,0)
-# --- protecao do cabo: fusivel rearmavel na alimentacao e supressores nas seis linhas, nas duas metades
+# --- cable protection: resettable fuse on the power and suppressors on the six lines, on both halves
 sx,sy=370.84,50.8
 text("LINK PROTECTION - both halves",sx-25.4,ry-17.78)
 q=sym("Device:Polyfuse","F1","200mA",sx,sy,90,"Fuse:Fuse_0805_2012Metric_Pad1.15x1.40mm_HandSolder",rp=(-1.3,-3),vp=(-3,3.5))
@@ -173,7 +173,7 @@ for i,(a,b) in enumerate((("ROW0","L2"),("ROW1","L3"),("ROW2","L4"))):
     y=ry+38.1+i*10.16
     j=sym("Jumper:SolderJumper_2_Open",f"JP{i+1}","Right",rx+15.24,y,0,"Jumper:SolderJumper-2_P1.3mm_Open_TrianglePad1.0x1.5mm",rp=(-2,-3),vp=(0,3),bom=False,hideval=True)
     stub(j["1"],a,-1); stub(j["2"],b,1)
-# --- furos
+# --- holes
 for i in range(len(HOLES)):
     sym("Mechanical:MountingHole",f"H{i+1}","M2",30.48+i*15.24,180.34,0,"MountingHole:MountingHole_2.2mm_M2",rp=(2.6,-1),vp=(2.6,1),bom=False)
 note("Right half = same board flipped. Cable pin n lands on net L(10-n):\\nS0 L2>L8, S1 L3>L7, S2 L4>L6 | R0 L2>L8, R1 L3>L7, R2 L4>L6 | 3V3 on pin 5 (after F1), GND on pin 1.",38.1,187.96)

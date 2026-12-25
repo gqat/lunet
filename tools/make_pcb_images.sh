@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Imagens da placa sem componentes: docs/img/pcb-*.png e as texturas usadas por render.py.
+# Board images without components: docs/img/pcb-*.png and the textures used by render.py.
 set -e; cd "$(dirname "$0")/.."; KB="${KICAD_BIN:-/c/Program Files/KiCad/10.0/bin}"
 "${PY:-python}" - <<'P'
 s=open('hardware/lunet.kicad_pcb',encoding='utf8').read(); o=[]; i=0

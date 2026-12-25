@@ -1,4 +1,4 @@
-"""Molde de papel 1:1 (A4 paisagem): imprima a 100% e teste o alcance dos dedos antes de fabricar."""
+"""1:1 paper template (A4 landscape): print at 100% and test the finger reach before building."""
 from design import *
 K=72/25.4; W,H=297,210; o=["0.6 w 0.2 G"]
 def poly(p): o.append(" ".join(f"{x*K:.2f} {y*K:.2f} {'m' if i==0 else 'l'}" for i,(x,y) in enumerate(p))+" h S")

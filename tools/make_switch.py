@@ -1,4 +1,4 @@
-"""Separa o switch MX da kiswitch (CC BY-SA 4.0) em pecas para os renders: build/sw_*.stl"""
+"""Splits the MX switch from kiswitch (CC BY-SA 4.0) into parts for the renders: build/sw_*.stl"""
 import cadquery as cq
 from design import *
 v=cq.importers.importStep(str(HW/"lib/3dmodels/SW_Cherry_MX_PCB.stp")).solids().vals()

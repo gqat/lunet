@@ -1,4 +1,4 @@
-"""Autodiagnostico em docs/img/selftest.png: mapa em andamento e aviso. Entrada: build/oled/test-*.pbm, de firmware/test/test_display.c."""
+"""Self-test in docs/img/selftest.png: map in progress and warning. Input: build/oled/test-*.pbm, from firmware/test/test_display.c."""
 from PIL import Image, ImageDraw
 from design import ROOT
 K,G=7,40; w,h=64*K,32*K; im=Image.new("RGB",(2*w+3*G,h+2*G),"#0e0f13"); d=ImageDraw.Draw(im)

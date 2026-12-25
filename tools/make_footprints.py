@@ -1,4 +1,4 @@
-"""Gera a biblioteca de footprints (switches, keycaps, MCU, RJ45 reversivel)."""
+"""Generates the footprint library (switches, keycaps, MCU, reversible RJ45)."""
 import uuid
 from design import *
 P = HW/"lib"/f"{LIB}.pretty"; P.mkdir(parents=True, exist_ok=True)
@@ -33,13 +33,13 @@ def mx(u):
     s=f"{u:.2f}u"
     f=FP(f"SW_MX_Hotswap_Reversible_{s}",f"Cherry MX {s}, solderable (3/5 pins) or Kailh CPG151101S11 socket on either face, reversible board","keyboard switch MX hotswap reversible")
     f.npth(0,0,3.9878); f.npth(-5.08,0,1.7018); f.npth(5.08,0,1.7018)
-    for sg in (1,-1):                       # sg=1: chave normal vista de cima gira 180
+    for sg in (1,-1):                       # sg=1: normal switch seen from above rotates 180
         f.pth("1",-3.81,2.54*sg,2.2,1.5); f.pth("2",2.54,5.08*sg,2.2,1.5)
         f.npth(3.81,2.54*sg,3); f.npth(-2.54,5.08*sg,3)
         L="B" if sg==1 else "F"; ls=f'"{L}.Cu" "{L}.Mask" "{L}.Paste"'
         f.pad("2","smd","roundrect",7.085,2.54*sg,2.55,2.5,ls,None," (roundrect_rratio 0.1)")
         f.pad("1","smd","roundrect",-5.842,5.08*sg,2.55,2.5,ls,None," (roundrect_rratio 0.1)")
-        k=f"{L}.SilkS"                      # contorno do soquete
+        k=f"{L}.SilkS"                      # socket outline
         f.line(-4.2,6.85*sg,4.9,6.85*sg,k); f.line(4.9,6.85*sg,4.9,4.3*sg,k)
         f.line(-4.2,6.85*sg,-4.2,6.55*sg,k)
         f.rect(-4.6,1*sg,5.1,6.9*sg,f"{L}.Fab",.1)
@@ -51,7 +51,7 @@ def choc(u):
     s=f"{u:.2f}u"
     f=FP(f"SW_Choc_V1_Reversible_{s}",f"Kailh Choc V1 (PG1350) {s}, solderable on both faces, 18x17 mm pitch","keyboard switch choc PG1350 reversible")
     f.npth(0,0,3.43); f.npth(-5.5,0,1.7); f.npth(5.5,0,1.7)
-    # 1 (0,±5.9) e 2 (±5,3.8): pinos padrao, espelhados em y
+    # 1 (0,±5.9) and 2 (±5,3.8): standard pins, mirrored in y
     for sg in (1,-1):
         f.pth("1",0,5.9*sg,2.2,1.27); f.pth("2",-5,3.8*sg,2.2,1.27)
     f.rect(-7.5,-7.5,7.5,7.5,"F.Fab",.1)
@@ -71,23 +71,23 @@ def mx_single(u):
     f.npth(0,0,3.9878); f.npth(-5.08,0,1.7018); f.npth(5.08,0,1.7018); f.npth(-3.81,-2.54,3); f.npth(2.54,-5.08,3)
     for n,x,y in (("1",-7.085,-2.54),("2",5.842,-5.08)): f.pad(n,"smd","roundrect",x,y,2.55,2.5,'"B.Cu" "B.Mask" "B.Paste"',None," (roundrect_rratio 0.1)")
     f.line(-4.9,-6.2,-4.9,-4.3,"B.SilkS"); f.rect(-5.1,-6.9,4.6,-1,"B.Fab",.1)
-    f.rect(-7,-7,7,7,"F.Fab",.1); keycap(f,u)   # sem courtyard: na outra metade a area e do encoder
+    f.rect(-7,-7,7,7,"F.Fab",.1); keycap(f,u)   # no courtyard: on the other half the area is the encoder's
     f.text("${REFERENCE}",0,0,"F.Fab")
     f.model(M3+"SW_Cherry_MX_PCB.stp"); f.save()
 mx_single(1)
 for u in (1,1.25,1.5,2): mx(u); cap("MX_XDA",u,19.05,19.05,2.4)
 for u in (1,1.5): choc(u); cap("Choc_MBK",u,18,17,1.6)
 
-# RP2040-Zero em barra de pinos (USB para cima); laterais mais GP9 e GP10
+# RP2040-Zero on a pin header (USB up); sides plus GP9 and GP10
 f=FP("RP2040_Zero_THT","Waveshare RP2040-Zero on 2.54 mm headers, side pins plus GP9 and GP10","RP2040 Zero")
-def side(n,x,y,shape="oval"):               # 1.4 mm de largura: a solda nao entra sob o corpo de SW22
+def side(n,x,y,shape="oval"):               # 1.4 mm wide: solder does not get under the body of SW22
     f.pad(n,"thru_hole",shape,x,y,1.4,1.7,'"*.Cu" "*.Mask"',"1",' (remove_unused_layers no)')
 for i,n in enumerate(["5V","GND","3V3","29","28","27","26","15","14"]):
     side(n,-7.62,-10.16+2.54*i,"rect" if i==0 else "oval")
     f.text(n,-5.4,-10.16+2.54*i,"F.Fab",.8)
 for i in range(9):
     side(str(i),7.62,-10.16+2.54*i); f.text(str(i),5.6,-10.16+2.54*i,"F.Fab",.8)
-# GP9 e GP10: mascara fechada na face do modulo, que na outra metade fica sob o corpo do encoder
+# GP9 and GP10: mask closed on the module side, which on the other half sits under the encoder body
 for n,x in (("9",5.08),("10",2.54)): f.pad(n,"thru_hole","circle",x,10.16,1.6,1.6,'"*.Cu" "B.Mask"',"1",' (remove_unused_layers no)')
 f.rect(-9,-12.1,9,11.4,"F.Fab",.1); f.rect(-4.5,-13.2,4.5,-6,"F.Fab",.1)
 f.line(-8.9,-11,-8.9,11.5,"F.SilkS"); f.line(8.9,-11,8.9,11.5,"F.SilkS")
@@ -100,27 +100,27 @@ for n,x in (("S1",-2.5),("S2",2.5)): f.pth(n,x,7,1.7,1)
 for x in (-5.6,5.6): f.pad("MP","thru_hole","oval",x,0,1.9,3.2,'"*.Cu" "*.Mask"',"oval 1.4 2.7",' (remove_unused_layers no)')
 f.rect(-5.85,-6.6,5.85,6,"F.Fab",.1); 
 f.circle(0,0,3,"F.Fab",.1); 
-# sem courtyard: divide a area com SW23 e U1, que so existem na outra metade
+# no courtyard: shares the area with SW23 and U1, which only exist on the other half
 f.save(-9.3,9)
 f=FP("OLED_0.49in_64x32_I2C","0.49 in 64x32 I2C OLED module, 14.85 x 16.6 mm, 4 pins at 2.54 mm: GND VCC SCL SDA","OLED SSD1306 display")
 for i in range(4): f.pth(str(i+1),-3.81+2.54*i,0,1.5,.9,"rect" if i==0 else "circle")
 f.rect(-7.425,-1.5,7.425,15.1,"F.Fab",.1); f.rect(-5.6,4,5.6,9.6,"F.Fab",.1)
-# sem courtyard: na outra metade a area e de SW22 e U1
+# no courtyard: on the other half the area belongs to SW22 and U1
 f.save(-3,17)
-# diodo de tecla: 1N4148 de furo (qualquer face) OU 1N4148W SMD (face B), no mesmo lugar; origem no centro, como a fabrica espera
+# key diode: 1N4148 through-hole (either side) OR 1N4148W SMD (side B), same spot; origin at the center, as the factory expects
 f=FP("D_DO-35_or_SOD-123_Reversible","One diode, two options: 1N4148 DO-35 (7.62 mm pitch, either face) or 1N4148W SOD-123 on the back","diode reversible DO-35 SOD-123")
 f.pth("1",-3.81,0,1.6,.8,"rect"); f.pth("2",3.81,0,1.6,.8)
 for n,s in (("1",-1),("2",1)):
     f.pad(n,"smd","rect",1.65*s,0,.9,1.2,'"B.Cu" "B.Mask" "B.Paste"')
-    f.pad(n,"smd","rect",2.6*s,0,1.6,.5,'"B.Cu"')         # liga o pad SMD ao furo, coberto pela mascara
+    f.pad(n,"smd","rect",2.6*s,0,1.6,.5,'"B.Cu"')         # connects the SMD pad to the hole, covered by the mask
 for L in "FB": f.rect(-4.8,-1.15,4.8,1.15,f"{L}.CrtYd",.05)
 f.rect(-2.1,-1,2.1,1,"F.SilkS"); f.rect(-1.9,-.9,-1.3,.9,"F.SilkS",.3)
 for y in (-1,1): f.line(-2.1,y,2.1,y,"B.SilkS")
-f.line(-2.56,-.85,-2.56,.85,"B.SilkS",.3)                  # catodo na face B: entre o furo e o pad SMD
+f.line(-2.56,-.85,-2.56,.85,"B.SilkS",.3)                  # cathode on side B: between the hole and the SMD pad
 f.rect(-2,-.95,2,.95,"F.Fab",.1); f.rect(-1.4,-.9,1.4,.9,"B.Fab",.1)
 f.model("${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-35_SOD27_P7.62mm_Horizontal.step",(-3.81,0,0)); f.save(-2,2)
 
-# RJ45: 9 furos servem o conector na frente (pino n = furo n) e no verso (pino n = furo 10-n)
+# RJ45: 9 holes serve the connector at the front (pin n = hole n) and at the back (pin n = hole 10-n)
 f=FP("RJ45_8P8C_Reversible","Horizontal THT 8P8C RJ45, mountable on either face; shared holes; slots fit shielded and unshielded parts","RJ45 8P8C reversible")
 for k in range(9): f.pth(str(k+1),1.27*k,-2.54*(k%2),1.5,.9,"rect" if k in (0,8) else "circle")
 for x in (-.635,10.795): f.pad("","np_thru_hole","oval",x,6.35,4.52,3.25,'"*.Cu" "*.Mask"',"oval 4.52 3.25")
@@ -132,4 +132,4 @@ for L,d in (("F",0),("B",1.27)):
     f.rect(-4.95,-4.27,15.1,14.47,f"{L}.CrtYd",.05)
 f.text("1",0,1.6,"F.SilkS",.8); f.text("1",10.16,1.6,"B.SilkS",.8)
 f.save(-5,16)
-print(len(list(P.glob("*.kicad_mod"))),"footprints em",P)
+print(len(list(P.glob("*.kicad_mod"))),"footprints in",P)

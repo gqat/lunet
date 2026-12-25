@@ -1,4 +1,4 @@
-"""Grava o empilhamento no .kicad_pcb: 2 camadas, 1.6 mm, mascara preta fosca, serigrafia branca, ENIG."""
+"""Writes the stackup into the .kicad_pcb: 2 layers, 1.6 mm, matte black mask, white silkscreen, ENIG."""
 import re
 from design import *
 p=HW/f"{NAME}.kicad_pcb"; s=p.read_text(encoding="utf8")

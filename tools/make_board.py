@@ -1,4 +1,4 @@
-"""Monta a placa a partir do netlist (rodar com o Python do KiCad)."""
+"""Builds the board from the netlist (run with KiCad's Python)."""
 import pcbnew as pn, json, sys, os, math
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from design import *
@@ -20,8 +20,8 @@ for ref,r,c,x,y,a in EXTRA: pos[ref]=(x,y,a,"F")
 pos["ENC1"]=(*ENC,180,"B"); pos["DS1"]=(*OLED,180,"B"); pos["U1"]=(*MCU,180,"B"); pos["J1"]=(*RJ,90,"F")
 pos["U2"]=(96.2,SVC,90,"B"); pos["C1"]=(102.9,SVC,90,"B")
 pos["C2"]=(102.9,SVC+5.2,90,"B"); pos["F1"]=(96.2,SVC+6.2,0,"B"); pos["D25"]=(83.4,SVC+1.6,90,"B"); pos["D26"]=(88.2,SVC+4.6,0,"B")
-for i in range(3): pos[f"R{i+1}"]=(99.4,ZY+3.6-3.6*i,180,"B")   # sob o modulo na esquerda, sob o display elevado na direita
-for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(86.0,23.7+4.75*i,90,"B")   # toda peca SMD fica na face B
+for i in range(3): pos[f"R{i+1}"]=(99.4,ZY+3.6-3.6*i,180,"B")   # under the module on the left, under the raised display on the right
+for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(86.0,23.7+4.75*i,90,"B")   # every SMD part sits on side B
 for i,h in enumerate(HOLES): pos[f"H{i+1}"]=(*h,0,"F")
 for c in all_(get(net,"components"),"comp"):
     ref=get(c,"ref")[1]; lib,fpn=get(c,"footprint")[1].split(":")
@@ -60,7 +60,7 @@ def txt(t,x,y,l,sz=1,a=0,th=None):
 FS,BS=pn.F_SilkS,pn.B_SilkS
 for t,x,y,a in LATE: txt(t,x,y,BS,.8,a)
 def moon(x,y,r,l,ang=-28):
-    """lua crescente: arco externo + arco interno deslocado"""
+    """crescent moon: outer arc + offset inner arc"""
     P=[]; d=.42*r; ri=.86*r
     cx=(d*d+r*r-ri*ri)/(2*d); t=math.acos(cx/r); ti=math.atan2(r*math.sin(t),cx-d)
     n=40
@@ -79,14 +79,14 @@ def brand(l):
     left(f"{TITLE} R{REV}",2.5,-.7,1.0,.16)
     left(f"MADE BY {AUTHOR}",2.5,.85,.8,.12)
 for l in (FS,BS): brand(l)
-# nome de cada peca SMD na face em que ela entra
+# name of each SMD part on the side it sits on
 for i in range(3):
     txt(f"D{22+i}",88.1,23.7+4.75*i,BS,.8,90); txt(f"JP{i+1}",92.7+2.7*i,SVC+4.5,FS,.8)
     txt(f"R{i+1}",96.2 if i==2 else 99.4,5.5 if i==2 else ZY+1.9-3.6*i,BS,.8)
 for t,x,y in (("U2",96.2,SVC),("C1",102.9,SVC-2.8),("C2",102.9,SVC+8),("F1",99.2,SVC+6.2),("D25",83.4,SVC+4.9),("D26",88.2,SVC+7.2)): txt(t,x,y,BS,.8)
 txt("ENC1: TAPE",94.5,34.95,BS,.8)
 for l in (FS,BS): txt("NOT ETHERNET",92.4,36.1,l,.9)
-# orientacao do RP2040-Zero na face B (componentes voltados para fora; GND tambem marca o pino 1 do display)
+# orientation of the RP2040-Zero on side B (components facing out; GND also marks pin 1 of the display)
 for t,x,y in (("5V",101.0,-.26),("GND",100.3,2.28),("3V3",100.4,3.95),("GP0",84.5,-.26),("USB",95.25,-.95),("PARTS",98.1,14.6),("FACE OUT",98.1,16.0)): txt(t,x,y,BS,.8)
 txt("RIGHT",102.1,SVC+1.6,FS,.8); txt("ONLY",102.1,SVC+2.9,FS,.8)
 b.SetCopperLayerCount(2)
@@ -101,7 +101,7 @@ for l in (pn.F_Cu,pn.B_Cu):
 b.GetTitleBlock().SetTitle(f"{TITLE} - 44-key split keyboard + encoder"); b.GetTitleBlock().SetRevision(REV)
 b.BuildListOfNets()
 pn.SaveBoard(str(HW/f"{NAME}.kicad_pcb"),b,True)
-# copia so para o roteador: borda recuada e slots do RJ45 maiores garantem 0.4 mm ate o recorte
+# copy for the router only: pulled-back edge and larger RJ45 slots guarantee 0.4 mm to the cutout
 for s in [d for d in b.GetDrawings() if d.GetLayer()==pn.Edge_Cuts]: b.Remove(s)
 edge(json.load(open(ROOT/"build/outline_route.json")))
 for p in b.FindFootprintByReference("J1").Pads():
