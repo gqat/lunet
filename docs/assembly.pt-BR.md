@@ -2,6 +2,10 @@
 
 As duas metades usam a **mesma placa**. Na esquerda, a face de cima é a `F` (jumpers com o texto *RIGHT ONLY*). Na direita, vire a placa: a face de cima é a `B` (74HC138 e contorno do RP2040-Zero).
 
+![As duas faces da mesma placa: metade esquerda e metade direita](img/boards.jpg)
+
+![A metade esquerda desmontada: keycaps, switches, placa de switches, PCB, controlador e case](img/exploded.jpg)
+
 ## O que vai em cada metade
 
 | Peça | Esquerda | Direita |
@@ -92,3 +96,23 @@ Use cabo **direto** (as duas pontas com a mesma ordem de cores). Cabo crossover 
 | Só a Print Screen não responde | O soquete dela: essa tecla não tem diodo |
 | A Print Screen dispara sozinha e a fileira de baixo da direita não responde | Essa linha está em curto com o GND |
 | O encoder não gira, mas o botão funciona | D22 ou D23 invertido na direita |
+
+## Custo estimado
+
+Preços do varejo brasileiro em dezembro de 2026, convertidos com o dólar a R$ 5,66. Um teclado:
+
+| Item | R$ | US$ |
+|---|---:|---:|
+| Switches, 2 kits | 149,86 | 26,48 |
+| Keycaps XDA PBT | 61,76 | 10,91 |
+| Soquetes hotswap | 42,00 | 7,42 |
+| RP2040-Zero | 34,44 | 6,08 |
+| Encoder e knob de até 14 mm | 20,00 | 3,53 |
+| Conectores, semicondutores, proteção, cabo e parafusos | 66,00 | 11,66 |
+| Filamento do case (~122 g) | 13,00 | 2,30 |
+| Fretes nacionais | 40,00 | 7,07 |
+| 5 placas, com frete e impostos | 177 a 283 | 31 a 50 |
+| **Total, um teclado** | **604 a 710** | **107 a 125** |
+| **Por teclado, montando dois com o mesmo lote de placas** | **516 a 569** | **91 a 101** |
+
+Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para dois divide as placas ao meio e conta todo o resto, fretes incluídos, uma vez por teclado. Tudo isso é para montagem à mão: a montagem na fábrica é um pedido para cada metade, com placas e taxas próprias. A [lista de materiais](bom.csv) separa o que foi pesquisado do que é estimativa.

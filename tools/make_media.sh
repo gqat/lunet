@@ -1,12 +1,7 @@
 #!/usr/bin/env bash
-# Images and GIFs for the README. Usage: BPY=python-with-bpy tools/make_media.sh [hero|use|explode]
-set -e; cd "$(dirname "$0")/.."; W="$(cygpath -m "$PWD" 2>/dev/null || pwd)"; BPY="${BPY:-python}"; mkdir -p build/f
-# first run: tools/make_parts_glb.sh (components)
-if [ "$1" = hero ]; then
-  "$BPY" tools/render.py hero "$W/build/hero.png" 0 1800x820x96 >/dev/null 2>&1
-  ffmpeg -v error -y -i build/hero.png -q:v 2 docs/img/render-hero.jpg
-else
-  N=${N:-32}
-  for i in $(seq 0 $((N-1))); do f=build/f/$1-$(printf %03d $i).png; [ -s $f ] || "$BPY" tools/render.py $1 "$W/$f" $(awk "BEGIN{print $i/$N}") 720x${3:-400}x${2:-20} >/dev/null 2>&1; done
-  ffmpeg -v error -y -framerate 14 -i build/f/$1-%03d.png -vf "split[a][b];[a]palettegen=max_colors=160:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" docs/img/render-$1.gif
-fi
+# Pictures of the README. Usage: BPY=python-with-bpy PY=python-with-pillow-and-fonttools tools/make_media.sh [scene...]
+# First run: tools/make_outline.py, make_keycap.py, make_switch.py, make_parts3d.py, make_parts_glb.sh and make_pcb_images.sh. IBM Plex is downloaded to build/fonts.
+set -e; cd "$(dirname "$0")/.."; W="$(cygpath -m "$PWD" 2>/dev/null || pwd)"
+declare -A Q=([hero]=2200x1100x72 [top]=2200x1048x64 [corner]=1500x1000x72 [explode]=1800x1575x64 [pcb]=2200x1000x48)
+for s in ${@:-hero top corner explode pcb}; do "${BPY:-python}" tools/render.py $s "$W/build/$s.png" 0 ${Q[$s]} >"$W/build/$s.log" 2>&1 || { tail "$W/build/$s.log"; exit 1; }; done
+"${PY:-python}" tools/make_images.py

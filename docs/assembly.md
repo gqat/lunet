@@ -2,6 +2,10 @@
 
 Both halves use the **same PCB**. On the left half, the top face is `F` (jumpers labeled *RIGHT ONLY*). On the right half, flip the board over: the top face is `B` (74HC138 and the RP2040-Zero outline).
 
+![The two faces of the same board: left half and right half](img/boards.jpg)
+
+![The left half taken apart: keycaps, switches, switch plate, board, controller and case](img/exploded.jpg)
+
 ## What goes on each half
 
 | Part | Left | Right |
@@ -92,3 +96,23 @@ Use a **straight-through** cable (both ends wired in the same color order). A cr
 | Print Screen does not respond, the other keys do | Its socket: it has no diode |
 | Print Screen repeats by itself and the bottom right row is dead | That row is shorted to GND |
 | Encoder does not turn, but push button works | D22 or D23 reversed on the right half |
+
+## Estimated cost
+
+Brazilian retail prices in December 2026, converted at USD 1 = R$ 5.66. One keyboard:
+
+| Item | R$ | US$ |
+|---|---:|---:|
+| Switches, 2 kits | 149.86 | 26.48 |
+| XDA PBT keycaps | 61.76 | 10.91 |
+| Hotswap sockets | 42.00 | 7.42 |
+| RP2040-Zero | 34.44 | 6.08 |
+| Encoder and knob, 14 mm at most | 20.00 | 3.53 |
+| Connectors, semiconductors, protection, cable, and screws | 66.00 | 11.66 |
+| Case filament (~122 g) | 13.00 | 2.30 |
+| Domestic shipping | 40.00 | 7.07 |
+| 5 PCBs, including shipping and taxes | 177 to 283 | 31 to 50 |
+| **Total, one keyboard** | **604 to 710** | **107 to 125** |
+| **Per keyboard, building two from the same batch of boards** | **516 to 569** | **91 to 101** |
+
+A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare. The two-keyboard figure splits the PCB cost in half and counts everything else, shipping included, once per keyboard. All of this is for soldering by hand: factory assembly is a separate order for each half, with its own boards and fees. The [bill of materials](bom.csv) separates researched prices from estimates.

@@ -1,140 +1,63 @@
-<p align="center"><img src="docs/img/capa.png" alt="Lunet, teclado mecânico split de 45 teclas com encoder" width="100%"></p>
+# Lunet
 
-<p align="center"><b>Um teclado dividido em dois: 45 teclas, um encoder, um microcontrolador e um cabo de rede no meio.</b></p>
+Um teclado split de 45 teclas, com um botão giratório. Um só RP2040-Zero, na metade esquerda, comanda as duas metades por um cabo de rede.
 
-<p align="center">Sem tela, sem bateria, sem luzinhas. Só um teclado bom, aberto e fácil de remapear, com variante para ABNT2.</p>
+Sem tela, sem bateria, sem luzinhas. Só digita.
 
-<p align="center"><a href="README.md">English</a> · <b>Português</b> · <a href="README.zh-CN.md">简体中文</a></p>
+[English](README.md) · **Português** · [简体中文](README.zh-CN.md)
 
-<p align="center">
-  <a href="https://github.com/gqat/lunet/actions/workflows/firmware.yml"><img src="https://github.com/gqat/lunet/actions/workflows/firmware.yml/badge.svg" alt="Firmware"></a>
-  <img src="https://img.shields.io/badge/KiCad-10-1b1d24" alt="KiCad 10">
-  <img src="https://img.shields.io/badge/QMK-VIA-1b1d24" alt="QMK e VIA">
-  <img src="https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-1b1d24" alt="CERN-OHL-P 2.0">
-</p>
+![As duas metades do Lunet sobre um fundo cinza, ligadas por um cabo de rede amarelo](docs/img/hero.jpg)
 
 > [!IMPORTANT]
-> **A rev 4.0 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
+> Ninguém montou um Lunet ainda. A revisão 4.0 passa nas verificações elétricas, mecânicas e de firmware, e as imagens desta página são renders dos arquivos CAD reais. Se você pedir as placas agora, vai montar as primeiras. [Conte como foi](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
 
-## Por que o Lunet
+[Guia de montagem](docs/assembly.pt-BR.md) · [Gerbers](hardware/fabrication/lunet-gerbers.zip) · [Lista de peças](docs/bom.csv) · [Firmware](https://github.com/gqat/lunet/releases/latest) · [Case](case/stl) · [Esquemático](docs/schematic.pdf) · [Placa no navegador](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
 
-- **Só o que se usa.** Letras no lugar, volume no encoder e Print Screen numa tecla própria. O que não ajudava a digitar ficou de fora.
-- **Você solda o quanto quiser.** Peça as peças SMD e todos os diodos já montados, ou faça tudo à mão com diodos comuns.
-- **Um controlador, um cabo comum.** Um só firmware para gravar, conector com trava, fusível e proteção ESD no cabo.
-- **Experimente antes de comprar.** Imprima o [gabarito em papel](docs/layout-1-1.pdf), ponha as mãos nele e [mexa nas teclas no Vial](#experimente-sem-ter-o-teclado). Não custa nada.
-- **Nada escondido.** Cada peça tem um [motivo](docs/design-decisions.md) (em inglês), e cada mudança passa por testes que simulam as duas metades.
+## Layout
 
-## Visão geral
+![Vista de cima. Cada metade tem 140 mm de largura e 107 mm de profundidade. Da coluna externa à coluna interna do indicador, as teclas ficam 15, 15, 6, 0, 6 e 9 mm abaixo do dedo médio. Passo das teclas de 19,05 mm](docs/img/layout.jpg)
+
+Cada metade mede 140 × 107 mm e tem três fileiras de seis teclas e três teclas de polegar. A esquerda tem mais duas teclas na parte de dentro, e a direita tem ali o Print Screen e o botão giratório. As colunas acompanham o comprimento dos dedos: a do dedo médio fica 15 mm acima da do mindinho.
+
+Para sentir o layout antes de comprar qualquer coisa, imprima o [gabarito em papel](docs/layout-1-1.pdf) em 100% e ponha as mãos nele.
 
 | | |
 |---|---|
-| **Teclas** | 45: 3×6 mais 3 de polegar por mão, 2 teclas internas na esquerda e 1 na direita, acima do encoder |
-| **Encoder** | EC11 com botão na direita: volume e mudo de fábrica, configurável por camada |
-| **Switches** | MX, passo de 19,05 mm, hotswap |
-| **Controlador** | 1 RP2040-Zero, só na metade esquerda |
-| **Ligação** | cabo de rede direto de 8 fios (RJ45) |
-| **Placa** | reversível, 2 camadas, 134,1 × 100,2 mm |
-| **Firmware** | QMK, com suporte a VIA e uma variante para ABNT2 |
-| **Case** | impresso em 3D, preso com 7 parafusos M2 por metade; 4 deles também prendem a placa superior |
+| Switches | MX, em soquetes hotswap, a 19,05 mm um do outro |
+| Botão giratório | encoder EC11 que também aperta: volume e mudo, até você mudar. Até 14 mm de largura |
+| Case | impresso em 3D, 7 parafusos M2 por metade. Calços opcionais de 10° inclinam as metades para fora, e um rebaixo recebe um anel tipo MagSafe de 56 mm, para prendê-las num suporte magnético de celular |
+| Firmware | QMK, com VIA ou Vial |
+| Custo | cerca de R$ 604 a 710 para um, soldado à mão, com switches e keycaps, a preços do varejo brasileiro em dezembro de 2026 ([detalhes](docs/assembly.pt-BR.md#custo-estimado)) |
 
-<p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet, teclado mecânico split de 45 teclas com encoder" width="100%"></p>
+![O Print Screen, o botão giratório e o cabo na metade direita](docs/img/corner.jpg)
 
-<p align="center"><img src="docs/img/render-use.gif" alt="Teclas sendo pressionadas e encoder girando" width="80%"></p>
+Já houve um display em cima do botão. Depois de umas semanas ninguém olha mais para ele, então o melhor lugar ficou com uma tecla.
 
-## Projeto
+## Uma placa para as duas metades
 
-O Lunet nasceu da comparação de 14 teclados split, com medidas tiradas dos arquivos publicados de cada um ou, quando não havia, do [Split Keyboard Compare](https://github.com/jhelvy/splitKbCompare). Cada decisão tem origem:
+![As duas faces da mesma placa: metade esquerda e metade direita](docs/img/boards.jpg)
 
-| Decisão | Referência |
+A placa é reversível: virada, ela é a outra metade. Cinco placas, o pedido mínimo mais comum, fazem dois teclados e sobra uma.
+
+Todas as peças SMD, incluindo os diodos das teclas, ficam numa face só, então uma fábrica pode montá-las. Também dá para soldar à mão, e os diodos das teclas podem ser os comuns, com terminais. Os [arquivos para a JLCPCB](hardware/fabrication) estão prontos, mas ainda não foram testados num pedido. Cada metade leva peças diferentes, então a montagem na fábrica são dois pedidos.
+
+## Mapa de teclas
+
+![Camada base. A palavra pequena na tecla é o que ela faz enquanto está segurada](docs/img/keymap.svg)
+
+Um toque no `A` escreve A. Segurado, ele vira Win. As teclas de polegar abrem três camadas: setas e mouse, números e símbolos, e teclas F.
+
+| Arquivo | Para um computador configurado em |
 |---|---|
-| Contorno em degraus, cantos vivos e teclas internas extras | [Corne](https://github.com/foostan/crkbd) |
-| Um controlador, RJ45 e placa reversível | [Cheapino](https://github.com/tompi/cheapino) |
-| Stagger acentuado e placa justa às teclas | [Temper](https://github.com/raeedcho/temper), Cheapino |
-| Encoder com botão | [Sofle](https://github.com/josefadamcik/SofleKeyboard) |
-| Gabarito em papel para testar antes de montar | [Kyria](https://github.com/splitkb/kyria) |
+| `lunet_abnt2.uf2` | Português (Brasil ABNT2). Mude as teclas com o [VIA](https://usevia.app) |
+| `lunet_vial.uf2` | layout US. Mude as teclas com o [Vial](https://get.vial.today) |
+| `lunet_default.uf2` | layout US. Mude as teclas com o VIA |
 
-| | Corne v4.1 (Cherry) | Cheapino v2 | **Lunet** |
-|---|---|---|---|
-| Teclas | 42, até 46 | 36 | **45** |
-| Encoder | opcional, até 4 | 1 | **1** |
-| Display | OLED opcional em cada metade | nenhum na placa | **nenhum** |
-| Stagger, do mindinho à coluna interna (mm) | 7,2 / 2,4 / 0 / 2,4 / 4,8 | 16,4 / 6,4 / 0 / 6,4 / 8,9 | **15 / 6 / 0 / 6 / 9** |
-| Controladores | 2 RP2040, na placa | 1 RP2040-Zero | **1 RP2040-Zero** |
-| Ligação | TRRS | RJ45 | **RJ45** |
-| Placa | uma por lado | reversível | **reversível** |
-| Leitura da metade direita | controlador próprio | matriz duplex | **decodificador 74HC138, um diodo por tecla** |
-| Solda | projetado para montagem de fábrica (arquivos JLCPCB publicados); à mão só os encoders e o display, ambos opcionais | à mão: diodos (SMD ou de furo), módulo, encoder, RJ45, jumpers e switches ou soquetes | **você escolhe: todas as peças SMD, incluindo os diodos de tecla, na fábrica (arquivos JLCPCB publicados) ou à mão; módulo, encoder, RJ45, jumpers e soquetes ou switches à mão** |
-| Proteção das linhas do cabo | nenhuma (o ESD fica no USB) | nenhuma na placa | **fusível rearmável e supressores ESD** |
-| Remapear sem compilar | VIA e Vial | Vial | **VIA ou Vial** |
+O [manual do firmware](docs/firmware.pt-BR.md) explica as camadas, o botão giratório e o teste das teclas.
 
-Os dados dos outros vêm do [repositório](https://github.com/foostan/crkbd), do [guia do v4](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) e da [página de firmware](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md) do Corne, e do [repositório](https://github.com/tompi/cheapino) e do [guia do v2](https://tompi.github.io/cheapino/doc/buildguide_v2.html) do Cheapino, lidos em dezembro de 2026. Display, proteção e stagger foram lidos nos arquivos de placa do KiCad de cada um.
+## Experimente sem ter um
 
-Escolha outro teclado se você não quer soldar, quer um projeto já provado em uso (o Lunet ainda não tem protótipo), quer perfil baixo (o Corne tem uma [versão Choc](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)) ou precisa de teclado sem fio (o Lunet é só com fio).
-
-**Por que um cabo de rede?** Porque ele resolve sem complicação. As alternativas foram levadas a sério:
-
-| Cabo | A favor | Contra |
-|---|---|---|
-| **Rede (RJ45)** | 8 fios, trava no lugar, barato, fácil de soldar. Basta um decodificador na metade direita | conector grande, e parece Ethernet sem ser |
-| **Fone de ouvido (TRRS)** | pequeno e comum em teclados split | 4 fios, então precisa de mais eletrônica na direita. Os contatos se tocam ao encaixar: plugar com o teclado ligado pode [queimar alguma coisa](https://docs.splitkb.com/hc/en-us/articles/360013290200) |
-| **USB-C** | pequeno, bonito, e todo mundo tem um cabo | também precisa de mais eletrônica na direita, tem pinos a 0,5 mm e convida a plugar a metade errada num carregador |
-
-Se a placa saísse só montada de fábrica, USB-C seria uma boa escolha. Para soldar em casa, o cabo de rede ganha. Ligue e desligue o cabo com o USB fora da tomada, por garantia.
-
-**Por que um 74HC138?** Um cabo de rede tem 8 fios, e a metade direita precisa de 7 colunas de teclas, 3 linhas e o encoder. No Lunet, 3 fios escolhem a coluna, 3 trazem as linhas e 2 alimentam o decodificador. O encoder ocupa a oitava coluna, sem fio adicional.
-
-A tecla acima do encoder também não gastou fio: ela liga uma linha inteira ao GND, e o firmware reconhece o padrão. O preço é pequeno: enquanto ela está apertada, as teclas da fileira de baixo da direita, o polegar interno (AltGr) e o botão do encoder ficam como estavam.
-
-<p align="center"><img src="docs/img/render-explode.gif" alt="Vista explodida: teclas, switches, placa superior, PCB e base" width="80%"></p>
-
-## Firmware
-
-![Mapa de teclas](docs/img/keymap.svg)
-
-A coluna externa traz Tab, Ctrl e Shift na esquerda e `[`, `'` e Shift na direita. Com o sistema em ABNT2, `[`, `'` e `;` viram `´`, `~` e `ç`: a acentuação fica toda na camada base.
-
-**Home row mods.** Um toque em `A S D F` ou `J K L ;` digita a letra. Segurar vira modificador:
-
-| Teclas | `A` / `;` | `S` / `L` | `D` / `K` | `F` / `J` |
-|---|---|---|---|---|
-| Segurando | Win | Alt | Ctrl | Shift |
-
-Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da mesma mão, espere os 200 ms antes. No meio da digitação rápida, Win, Alt e Ctrl saem como letra: faça uma pausa curta (120 ms) antes de segurar. O Shift não precisa de pausa.
-
-**Camadas.** Segure uma tecla do polegar:
-
-| Segurando | Camada | O que tem |
-|---|---|---|
-| Space | NAV | setas, Home/End, página acima e abaixo, mídia, mouse, copiar e colar |
-| Enter | NUM | números na direita, símbolos na esquerda |
-| Win | FUN | F1 a F12, teste das teclas, tipo de encoder e modo de gravação |
-
-Baixe o arquivo `.uf2` na [versão mais recente](https://github.com/gqat/lunet/releases/latest). Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
-
-| Variante | Para quem |
-|---|---|
-| `default` | computador em layout americano, editável no [VIA](https://usevia.app) |
-| `vial` | a mesma, editável no [Vial](https://get.vial.today), que não pede arquivo extra |
-| `abnt2` | computador em Português (Brasil ABNT2): os símbolos da camada NUM e a `/` saem certos, e `"`, `'` e `;` ficam na coluna externa da NUM. Editável no VIA |
-
-Para entrar no modo de gravação pelo teclado, segure **Win + Q** por 2 segundos. Um toque rápido não faz nada.
-
-**Encoder por camada**
-
-| Camada | Girar | Pressionar |
-|---|---|---|
-| Base | volume | mudo |
-| NAV | rolagem da página | botão do meio do mouse |
-| NUM | troca de aba | mudo |
-| FUN | brilho da tela | mudo |
-
-Existem dois tipos de EC11. Se o volume só mudar a cada dois cliques, escolha *30 (15 pulses)* no menu *Encoder* do VIA, segure **Win** e aperte **T**, ou mude `LUNET_ENCODER_30` para `1` no `config.h`.
-
-Para mudar qualquer tecla ou o encoder sem recompilar, use a variante `vial` com o Vial. Nas outras duas, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
-
-### Experimente sem ter o teclado
-
-<p align="center"><img src="docs/img/vial.png" alt="O Lunet aberto no Vial: as teclas em cima, as funções embaixo" width="90%"></p>
+![O Lunet aberto no Vial: as teclas em cima, as funções embaixo](docs/img/vial.png)
 
 Este é o Lunet no Vial, e dá para abrir igual aí, sem teclado nenhum:
 
@@ -146,80 +69,57 @@ Este é o Lunet no Vial, e dá para abrir igual aí, sem teclado nenhum:
 
 Com um Lunet de verdade e o firmware `vial`, os passos 2, 3 e 5 somem: ele aparece sozinho, e cada mudança vale na hora.
 
-```bash
-cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
-qmk compile -kb lunet -km default
-```
+## Montar um
 
-## Placa
+![A metade esquerda desmontada: keycaps, switches, placa superior, PCB, controlador e case](docs/img/exploded.jpg)
 
-| Face superior da metade esquerda | Face superior da metade direita |
-|---|---|
-| ![PCB, face F](docs/img/pcb-left.png) | ![PCB, face B](docs/img/pcb-right.png) |
-
-- [Gerbers](hardware/fabrication/lunet-gerbers.zip): 2 camadas, 1,6 mm, máscara preta fosca
-- [Lista e posição das peças SMD](hardware/fabrication) de cada metade, para montagem de fábrica: peças já escolhidas, todas em uma face (ainda não testadas num pedido)
-- Veja a placa no navegador, sem instalar nada: [kicanvas.org](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
-- [Esquemático em PDF](docs/schematic.pdf)
-- [Gabarito 1:1 para imprimir](docs/layout-1-1.pdf)
-- [Arquivos do case (STL)](case/stl)
-
-## Montagem
-
-1. Imprima o gabarito em tamanho real e teste a posição das mãos.
-2. Peça as placas e reúna os componentes da [lista de materiais](docs/bom.csv).
-3. Siga o [guia de montagem](docs/assembly.pt-BR.md). A ordem importa: o RP2040-Zero fica embaixo das teclas internas.
-4. Grave o firmware e ligue as metades com um cabo **direto**.
+1. Imprima o gabarito em papel e veja se o layout serve nas suas mãos.
+2. Peça as placas e reúna as [peças](docs/bom.csv).
+3. Imprima o [case](case/stl).
+4. Siga o [guia de montagem](docs/assembly.pt-BR.md). A ordem importa: o controlador fica embaixo das duas teclas internas.
+5. Copie o firmware para o controlador e ligue as metades com um cabo de rede direto, o tipo comum: os fios coloridos seguem a mesma ordem nos dois conectores.
 
 > [!CAUTION]
-> O RJ45 do Lunet **não é Ethernet**. Nunca o ligue em roteador, switch ou tomada de rede.
+> O conector é o mesmo da Ethernet, mas isto não é Ethernet. Nunca ligue uma metade em roteador, switch ou tomada de rede.
 
-<details>
-<summary><b>Custo estimado</b></summary>
+## Por que um cabo de rede
 
-Preços do varejo brasileiro em dezembro de 2026, convertidos com o dólar a R$ 5,66. Um teclado:
+Porque ele resolve sem complicação. As alternativas foram levadas a sério:
 
-| Item | R$ | US$ |
-|---|---:|---:|
-| Switches, 2 kits | 149,86 | 26,48 |
-| Keycaps XDA PBT | 61,76 | 10,91 |
-| Soquetes hotswap | 42,00 | 7,42 |
-| RP2040-Zero | 34,44 | 6,08 |
-| Encoder e knob de até 14 mm | 20,00 | 3,53 |
-| Conectores, semicondutores, proteção, cabo e parafusos | 66,00 | 11,66 |
-| Filamento do case (~122 g) | 13,00 | 2,30 |
-| Fretes nacionais | 40,00 | 7,07 |
-| 5 placas, com frete e impostos | 177 a 283 | 31 a 50 |
-| **Total, um teclado** | **604 a 710** | **107 a 125** |
-| **Por teclado, montando dois com o mesmo lote de placas** | **516 a 569** | **91 a 101** |
+| Cabo | A favor | Contra |
+|---|---|---|
+| **Rede (RJ45)** | 8 fios, trava no lugar, barato, fácil de soldar. Basta um decodificador na metade direita | conector grande, e parece Ethernet sem ser |
+| **Fone de ouvido (TRRS)** | pequeno e comum em teclados split | 4 fios, então precisa de mais eletrônica na direita. Os contatos se tocam ao encaixar: plugar com o teclado ligado pode [queimar alguma coisa](https://docs.splitkb.com/hc/en-us/articles/360013290200) |
+| **USB-C** | pequeno, bonito, e todo mundo tem um cabo | também precisa de mais eletrônica na direita, tem pinos a 0,5 mm e convida a plugar a metade errada num carregador |
 
-Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para dois divide as placas ao meio e conta todo o resto, fretes incluídos, uma vez por teclado. Tudo isso é para montagem à mão: a montagem na fábrica é um pedido para cada metade, com placas e taxas próprias. A [lista de materiais](docs/bom.csv) separa o que foi pesquisado do que é estimativa.
+Se a placa saísse só montada de fábrica, USB-C seria uma boa escolha. Para soldar em casa, o cabo de rede ganha. Ligue e desligue o cabo com o USB fora da tomada, por garantia.
 
-</details>
+## Lunet, Corne ou Cheapino
 
-## Verificação
+| | Corne v4.1 | Cheapino v2 | Lunet |
+|---|---|---|---|
+| Teclas | 42 a 46 | 36 | 45 |
+| Dedo médio acima do mindinho | 7,2 mm | 16,4 mm | 15 mm |
+| Controladores | 2 | 1 | 1 |
+| Cabo | TRRS | RJ45 | RJ45, com fusível e proteção ESD |
+| Versão de perfil baixo | sim | não | não |
+| Montado e em uso | há anos | sim | ainda não |
 
-- ERC, DRC e paridade entre esquemático e placa sem violações e sem conexões pendentes.
-- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.488 situações, com todas as combinações de 1 a 4 contatos e a tecla Print Screen junto de cada outra, sem tecla fantasma.
-- `tools/check_fit.py` procura, em cada metade, pads nus sob corpos metálicos, solda sob os switches e postes do case encostando em solda, o que o DRC não enxerga numa placa compartilhada.
-- O GitHub repete essas verificações a cada mudança no hardware, e compila e testa o firmware a cada mudança nele.
+Escolha um Corne se você quer algo já provado, de perfil baixo ou quase sem solda. O Lunet não tem versão sem fio. A [comparação completa](docs/comparison.pt-BR.md) traz as fontes, e as [decisões de projeto](docs/design-decisions.md) (em inglês) dizem por que cada peça está ali.
 
-## Estrutura do repositório
+## Neste repositório
 
-| Pasta | Conteúdo |
+| | |
 |---|---|
-| [`hardware/`](hardware) | projeto KiCad 10, Gerbers e biblioteca de footprints |
-| [`firmware/`](firmware) | teclado QMK, definição VIA e teste da matriz |
-| [`case/`](case) | modelo paramétrico e STLs |
-| [`docs/`](docs) | montagem, lista de materiais, esquemático e gabarito |
-| [`CHANGELOG.md`](CHANGELOG.md) | o que mudou em cada versão (em inglês) |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | como relatar uma montagem ou mudar o projeto (em inglês) |
-| [`tools/`](tools) | scripts que geram tudo a partir de [`design.py`](tools/design.py) |
+| [`hardware`](hardware) | projeto KiCad 10, Gerbers, arquivos de fábrica e uma [biblioteca de footprints](hardware/lib/lunet.pretty) que você pode reaproveitar |
+| [`firmware`](firmware) | teclado QMK e seus testes, que simulam as duas metades, o cabo e mais de 30 defeitos de montagem |
+| [`case`](case) | modelo paramétrico e arquivos STL |
+| [`tools`](tools) | os scripts que geram a placa, o case e estas imagens a partir do [`design.py`](tools/design.py) |
 
-A biblioteca [`lunet.pretty`](hardware/lib/lunet.pretty) pode ser usada em outros teclados: switches MX reversíveis com hotswap, Choc V1, gabaritos de keycap, encoder, RP2040-Zero e RJ45 reversível.
+O que mudou em cada versão está no [changelog](CHANGELOG.md) (em inglês). Para ajudar, leia [como contribuir](CONTRIBUTING.md) (em inglês).
 
-## Créditos e licença
+## Créditos
 
-Projeto de Gabriel Pereira. Inspirado no [Corne](https://github.com/foostan/crkbd), de foostan, e no [Cheapino](https://github.com/tompi/cheapino), de tompi, de onde vem a ideia dos furos de RJ45 compartilhados entre as faces. Modelo 3D do switch: [kiswitch](https://github.com/kiswitch/kiswitch), CC BY-SA 4.0.
+Projeto de Gabriel Pereira. O contorno e as teclas internas vêm do [Corne](https://github.com/foostan/crkbd), de foostan. O controlador único, o cabo de rede e os furos do conector compartilhados pelas duas faces vêm do [Cheapino](https://github.com/tompi/cheapino), de tompi. O modelo do switch nos renders é do [kiswitch](https://github.com/kiswitch/kiswitch), CC BY-SA 4.0.
 
-Hardware sob [CERN-OHL-P v2](LICENSE). Firmware sob [GPL-2.0-or-later](firmware/LICENSE).
+Hardware: [CERN-OHL-P v2](LICENSE). Firmware: [GPL-2.0-or-later](firmware/LICENSE).

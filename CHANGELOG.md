@@ -17,6 +17,8 @@ New PCB, routed again. Do not mix its files with those of 3.3. The case bases ar
 
 - The knob can be 14 mm wide at most: a wider one rubs against the new key.
 - The self-test types its result, and names the new key.
+- Shorter README. The firmware manual, the full comparison and the cost table are now separate pages in `docs/`.
+- New pictures, all made from the CAD files.
 - The right switch plate is flat: it prints faster and without the display frame.
 
 ### Removed
