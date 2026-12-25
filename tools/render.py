@@ -13,10 +13,10 @@ def mat(n,col,rough=.5,metal=0,coat=0):
     if coat: b.inputs["Coat Weight"].default_value=coat
     return m
 def srgb(h): return tuple((lambda c:c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4)(int(h[i:i+2],16)/255) for i in (0,2,4))
-# dark theme: graphite, night blue and moonlight
-M=dict(case=mat("case",srgb("262A33"),.5),plate=mat("plate",srgb("2B2F39"),.48),cap=mat("cap",srgb("2C303A"),.6),thumb=mat("thumb",srgb("465075"),.58),
- accent=mat("accent",srgb("EFE6CF"),.5),pcb=mat("pcb",srgb("0D0F14"),.55),stem=mat("stem",srgb("14161B"),.5),metal=mat("metal",srgb("AEB3BF"),.28,1),
- dark=mat("dark",srgb("121317"),.45),cable=mat("cable",srgb("465075"),.65),chip=mat("chip",srgb("20304F"),.4),floor=mat("floor",srgb("07080A"),.6),ink=mat("ink",srgb("EFE6CF"),.6))
+# light keys and dark modifiers on a grey bench; the cable is the only strong color
+M=dict(case=mat("case",srgb("24272A"),.55),plate=mat("plate",srgb("24272A"),.55),cap=mat("cap",srgb("DDDEDA"),.62),mod=mat("mod",srgb("33373A"),.62),
+ knob=mat("knob",srgb("33373A"),.5),mark=mat("mark",srgb("DDDEDA"),.6),pcb=mat("pcb",srgb("0D0F14"),.55),stem=mat("stem",srgb("C9CCC8"),.45),metal=mat("metal",srgb("AEB3BF"),.28,1),
+ dark=mat("dark",srgb("17191B"),.45),cable=mat("cable",srgb("E3B51E"),.5),chip=mat("chip",srgb("20304F"),.4),floor=mat("floor",srgb("C8CCCA"),.75),ink=mat("ink",srgb("DDDEDA"),.6))
 def obj(n,me,m,par=None):
     o=bpy.data.objects.new(n,me); me.materials.append(m); C.objects.link(o); o.parent=par; return o
 def smooth(o,ang=35):
@@ -43,14 +43,32 @@ def swmesh(n,m):
     bpy.ops.wm.stl_import(filepath=str(ROOT/f"build/sw_{n}.stl")); o=bpy.context.selected_objects[0]; o.data.materials.clear(); o.data.materials.append(m); smooth(o,32)
     me=o.data; bpy.data.objects.remove(o); return me
 M["smoke"]=mat("smoke",srgb("59627A"),.22); M["smoke"].node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value=.72; M["smoke"].node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value=1.45
-SW={n:swmesh(n,M[k]) for n,k in (("base","dark"),("topo","smoke"),("haste","accent"),("metal","metal"))}
+SW={n:swmesh(n,M[k]) for n,k in (("base","dark"),("topo","smoke"),("haste","stem"),("metal","metal"))}
 def pbt(m):
     """fine PBT texture"""
     t=m.node_tree; n=t.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value=9; n.inputs["Detail"].default_value=3
     c=t.nodes.new("ShaderNodeTexCoord"); b=t.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value=.10; b.inputs["Distance"].default_value=.05
     t.links.new(c.outputs["Object"],n.inputs["Vector"]); t.links.new(n.outputs["Fac"],b.inputs["Height"]); t.links.new(b.outputs["Normal"],t.nodes["Principled BSDF"].inputs["Normal"])
-for k in ("cap","thumb","accent"): pbt(M[k])
-FONT=bpy.data.fonts.load("C:/Windows/Fonts/seguisb.ttf") if pathlib.Path("C:/Windows/Fonts/seguisb.ttf").exists() else None
+def finish(m,layers=False):
+    """edges softened by 0.25 mm; with layers, the 0.2 mm lines of a 3D print"""
+    t=m.node_tree; p=t.nodes["Principled BSDF"]; v=t.nodes.new("ShaderNodeBevel"); v.samples=6; v.inputs["Radius"].default_value=.25
+    if layers:
+        c=t.nodes.new("ShaderNodeTexCoord"); w=t.nodes.new("ShaderNodeTexWave"); w.bands_direction='Z'; w.inputs["Scale"].default_value=1.57; w.inputs["Distortion"].default_value=.4; w.inputs["Detail Scale"].default_value=.2
+        b=t.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value=.35; b.inputs["Distance"].default_value=.03
+        t.links.new(c.outputs["Object"],w.inputs["Vector"]); t.links.new(w.outputs["Fac"],b.inputs["Height"]); t.links.new(v.outputs["Normal"],b.inputs["Normal"]); t.links.new(b.outputs["Normal"],p.inputs["Normal"])
+    else: t.links.new(v.outputs["Normal"],p.inputs["Normal"])
+for k in ("cap","mod"): pbt(M[k])
+finish(M["case"],True); finish(M["plate"]); finish(M["knob"])
+def mineral(m):
+    """bench top: fine grain and a faint large-scale unevenness"""
+    t=m.node_tree; p=t.nodes["Principled BSDF"]; c=t.nodes.new("ShaderNodeTexCoord"); mix=t.nodes.new("ShaderNodeMix"); mix.data_type='RGBA'; base=p.inputs["Base Color"].default_value[:]
+    a=t.nodes.new("ShaderNodeTexNoise"); a.inputs["Scale"].default_value=.9; a.inputs["Detail"].default_value=6; f=t.nodes.new("ShaderNodeTexNoise"); f.inputs["Scale"].default_value=.012; f.inputs["Detail"].default_value=4
+    k=t.nodes.new("ShaderNodeMath"); k.operation='MULTIPLY_ADD'; k.inputs[1].default_value=.55; r2=t.nodes.new("ShaderNodeMath"); r2.operation='MULTIPLY'; r2.inputs[1].default_value=.45
+    for n in (a,f): t.links.new(c.outputs["Object"],n.inputs["Vector"])
+    t.links.new(f.outputs["Fac"],r2.inputs[0]); t.links.new(a.outputs["Fac"],k.inputs[0]); t.links.new(r2.outputs[0],k.inputs[2]); t.links.new(k.outputs[0],mix.inputs["Factor"])
+    mix.inputs["A"].default_value=(*[v*.86 for v in base[:3]],1); mix.inputs["B"].default_value=(*[min(1,v*1.12) for v in base[:3]],1); t.links.new(mix.outputs["Result"],p.inputs["Base Color"])
+    b=t.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value=.12; b.inputs["Distance"].default_value=.05; t.links.new(a.outputs["Fac"],b.inputs["Height"]); t.links.new(b.outputs["Normal"],p.inputs["Normal"])
+mineral(M["floor"])
 CAP=capmesh()
 def tube(n,pts,r,m,par=None):
     c=bpy.data.curves.new(n,'CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=8; c.resolution_u=32
@@ -61,24 +79,20 @@ def stl(name,m,par):
     bpy.ops.wm.stl_import(filepath=str(STL/name)); o=bpy.context.selected_objects[0]; o.data.materials.clear(); o.data.materials.append(m); o.parent=par; smooth(o,30); return o
 def part(n,m,par=None):
     bpy.ops.wm.stl_import(filepath=str(ROOT/f"build/{n}.stl")); o=bpy.context.selected_objects[0]; o.data.materials.clear(); o.data.materials.append(m); o.parent=par; smooth(o,32); return o
-def moon2d(r):
-    P=[]; d=.42*r; ri=.86*r; cx=(d*d+r*r-ri*ri)/(2*d); t=math.acos(cx/r); ti=math.atan2(r*math.sin(t),cx-d)
-    for i in range(65): q=t+(2*math.pi-2*t)*i/64; P.append((r*math.cos(q),r*math.sin(q)))
-    for i in range(65): q=(2*math.pi-ti)-(2*math.pi-2*ti)*i/64; P.append((d+ri*math.cos(q),ri*math.sin(q)))
-    return P
 M["floor"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=.18
 M["glass"]=mat("glass",(.001,.001,.0015),.12,0,.5); M["glow"]=mat("glow",(1,1,1),.5); _g=M["glow"].node_tree.nodes["Principled BSDF"]; _g.inputs["Emission Color"].default_value=(.75,.86,1,1); _g.inputs["Emission Strength"].default_value=2.2
+M["clear"]=mat("clear",(.9,.93,.95),.12); M["clear"].node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value=.9
 M["black"]=mat("black",(.002,.002,.003),1); M["black"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=0
 M["gold"]=mat("gold",srgb("D9A441"),.3,1)
-UPC,UPL,USW,UCAP=36,60,76,97   # how far each layer rises in the exploded view
+UPC,UPL,USW,UCAP=40,74,96,132   # how far each layer rises in the exploded view
 def skin(o,left):
     """applies the board render (build/skin-*.png, no background) to the top side"""
     f=ROOT/f"build/skin-{'F' if left else 'B'}.png"
     if not f.exists(): return
-    m=mat("skin",(0,0,0),.5); t=m.node_tree.nodes.new("ShaderNodeTexImage"); t.image=bpy.data.images.load(str(f)); m.node_tree.links.new(t.outputs["Color"],m.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    m=mat("skin",(0,0,0),.5); t=m.node_tree.nodes.new("ShaderNodeTexImage"); t.image=bpy.data.images.load(str(f)); p=m.node_tree.nodes["Principled BSDF"]; m.node_tree.links.new(t.outputs["Color"],p.inputs["Base Color"]); m.node_tree.links.new(t.outputs["Alpha"],p.inputs["Alpha"])   # the holes are see-through
     me=o.data; me.materials.append(m); uv=me.uv_layers.new(name="uv"); xs=[v.co.x for v in me.vertices]; ys=[v.co.y for v in me.vertices]; x0,x1,y0,y1=min(xs),max(xs),min(ys),max(ys)
     for p in me.polygons:
-        if p.normal.z>.9:
+        if abs(p.normal.z)>.9:
             p.material_index=1
             for li in p.loop_indices:
                 c=me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv=((c.x-x0)/(x1-x0),(c.y-y0)/(y1-y0))
@@ -102,7 +116,7 @@ def mcu(root,ex):
     e.location=(MCU[0]+40*q,-MCU[1]-52*q,ZP-3+ex*22); e.rotation_euler=(math.radians(-32)*q,math.pi*q,0)
     def b(x,y,z,w,h,d,m,r=.1): o=rbox("m",w,h,d,r,M[m],e,2); o.location=(x,y,z); return o
     b(0,0,0,18,23.5,1,"chip",.3); b(0,9.4,-2.1,8.9,7.3,3.2,"metal",1.2)            # board and USB-C
-    b(0,-.5,.95,7,7,.9,"dark"); b(0,-.5,-.8,3,2,.6,"dark"); b(0,-3.7,-.95,1.6,1.8,.9,"accent")
+    b(0,-.5,.95,7,7,.9,"dark"); b(0,-.5,-.8,3,2,.6,"dark"); b(0,-3.7,-.95,1.6,1.8,.9,"mark")
     for x in (-4.5,4.5): b(x,-4.25,-1.1,3,4.6,1.2,"metal"); b(x,-4.25,-1.9,1.6,1.6,.7,"dark")   # BOOT and RESET (official STEP)
     for x in (-7.62,7.62):
         b(x,0,1.75,2.5,22.8,2.5,"dark")
@@ -125,9 +139,9 @@ def half(left,ex=0,press=None,turn=0):
         k=bpy.data.objects.new("cap",CAP); C.objects.link(k); k.parent=root
         k.data=CAP if CAP.materials else CAP
         ang=math.radians(a if left else -a) if c!=7 else 0
-        k.location=(X(x),-y,ZP+1.6+8.4-down+ex*UCAP); k.rotation_euler.z=ang
+        k.location=(X(x),-y,ZP+1.6+8.4-down+ex*UCAP); k.rotation_euler.z=ang+math.radians(((i*37+(0 if left else 11))%9-4)*.09)   # real keycaps never sit perfectly square
         if not k.data.materials: k.data.materials.append(M["cap"])
-        k.material_slots[0].link='OBJECT'; k.material_slots[0].material=M["accent"] if i==19 else M["thumb"] if c in (6,7) else M["cap"]
+        k.material_slots[0].link='OBJECT'; k.material_slots[0].material=M["mod"] if c in (0,6,7) else M["cap"]
         for nm,me in SW.items():
             w=bpy.data.objects.new("sw_"+nm,me); C.objects.link(w); w.parent=root; w.rotation_euler.z=ang
             w.location=(X(x),-y,ZP+1.6+ex*USW-(down if nm=="haste" else 0))
@@ -135,37 +149,28 @@ def half(left,ex=0,press=None,turn=0):
     if not left:
         e=rbox("enc",11.7,12.6,6.5,.4,M["metal"],root,3); e.location=(X(ENC[0]),-ENC[1],ZP+1.6+3.2+up)
         sh=cyl("shaft",3,12,M["metal"],root,.3); sh.location=(X(ENC[0]),-ENC[1],ZP+1.6+11+up)
-        kn=part("knob",M["accent"],root); kn.location=(X(ENC[0]),-ENC[1],ZP+1.6+8.6+ex*UCAP); kn.rotation_euler.z=-turn
+        kn=part("knob",M["knob"],root); kn.location=(X(ENC[0]),-ENC[1],ZP+1.6+8.6+ex*UCAP); kn.rotation_euler.z=-turn
         # OLED display: module, glass and what the firmware shows
         ox,oy,oz=X(OLED[0]),-(OLED[1]-1.5+OLED_BOX[1]/2),ZP+1.6+OLED_UP+up
         so=rbox("soq",10.2,2.5,OLED_UP,.1,M["dark"],root,1); so.location=(ox,-OLED[1],oz-OLED_UP/2)
         o=rbox("oled",*OLED_BOX,1.2,.15,M["pcb"],root,2); o.location=(ox,oy,oz+.6)
         o=rbox("vidro",14.4,11.5,1.4,.2,M["glass"],root,3); o.location=(ox,oy-.6,oz+1.9)
-        o=obj("tela",oledmesh(ROOT/f"build/oled/cat-{int(FR*32)%32 if SCENE=='use' else 2:02d}.pbm"),M["glow"],root); o.location=(ox,oy-.4,oz+2.63)
-        mk=rbox("mark",1.1,4.2,.3,.12,M["black"],kn,2); mk.location=(0,4.4,11.2)
+        o=obj("tela",oledmesh(ROOT/f"build/oled/cat-02.pbm"),M["glow"],root); o.location=(ox,oy-.4,oz+2.63)
+        mk=rbox("mark",1.1,4.2,.3,.12,M["mark"],kn,2); mk.location=(0,4.4,11.2)
     else: mcu(root,ex); parts(root,up)
-    # logo on the switch plate
-    P=moon2d(1.55); bb=bmesh.new(); th=math.radians(28)
-    bx,by=BADGE; ox=X(bx)-(0 if left else 20)
-    fc=bb.faces.new([bb.verts.new((ox+px*math.cos(th)+py*math.sin(th)*1,-by+px*math.sin(th)*1-py*math.cos(th),0)) for px,py in P]); fc.normal_update()
-    if fc.normal.z<0: fc.normal_flip()
-    me=bpy.data.meshes.new("moon"); bb.to_mesh(me); mo=obj("moon",me,M["ink"],root); mo.location.z=PLATE+1.5+.03+ex*UPL
-    for t,dx,dy,sz in ((f"LUNET R{REV}",2.6,.25,1.7),("MADE BY GABRIEL PEREIRA",2.6,-1.3,1.15)):
-        tc=bpy.data.curves.new("t",'FONT'); tc.body=t; tc.size=sz; tc.materials.append(M["ink"]); tc.space_character=1.12
-        if FONT: tc.font=FONT
-        to=bpy.data.objects.new("t",tc); C.objects.link(to); to.parent=root; to.location=(X(bx)+dx if left else X(bx)+dx-20,-by+dy,PLATE+1.5+.04+ex*UPL)
     return root
-def stage(cam,tgt,lens=60,fs=0):
-    w=bpy.data.worlds.new("w"); S.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(*srgb("2A2F3C"),1); w.node_tree.nodes["Background"].inputs[1].default_value=.6
+def stage(tgt,dist,elev,yaw=0,lens=85,ortho=0,fs=0):
+    """daylight softbox from the upper left with a weak fill; camera given by distance, elevation and yaw"""
+    w=bpy.data.worlds.new("w"); S.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(.80,.87,1,1); w.node_tree.nodes["Background"].inputs[1].default_value=.42
     me=bpy.data.meshes.new("floor"); me.from_pydata([(-4000,-4000,0),(4000,-4000,0),(4000,4000,0),(-4000,4000,0)],[],[(0,1,2,3)]); obj("floor",me,M["floor"])
-    def area(loc,sz,e):
-        l=bpy.data.lights.new("a",'AREA'); l.size=sz; l.energy=e; o=bpy.data.objects.new("a",l); C.objects.link(o); o.location=loc
-        o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
-    area((-340,330,330),240,5.2e6); area((380,300,240),260,4.2e6); area((0,-300,520),420,1.9e6)
+    l=bpy.data.lights.new("a",'AREA'); l.shape='RECTANGLE'; l.size,l.size_y=620,420; l.energy=3.3e7; l.color=(1,.965,.91); o=bpy.data.objects.new("a",l); C.objects.link(o)
+    o.location=Vector(tgt)+Vector((-900,620,820)); o.rotation_euler=(Vector(tgt)-o.location).to_track_quat('-Z','Y').to_euler()
+    e,y=math.radians(elev),math.radians(yaw); cam=Vector(tgt)+dist*Vector((math.cos(e)*math.sin(y),-math.cos(e)*math.cos(y),math.sin(e)))
     c=bpy.data.cameras.new("c"); c.lens=lens; c.clip_end=9000; o=bpy.data.objects.new("c",c); C.objects.link(o); o.location=cam
-    o.rotation_euler=(Vector(tgt)-Vector(cam)).to_track_quat('-Z','Y').to_euler(); S.camera=o
-    if fs: c.dof.use_dof=True; c.dof.focus_distance=(Vector(tgt)-Vector(cam)).length; c.dof.aperture_fstop=fs
-def pair(gap=74,ang=-8,**k):
+    if ortho: c.type='ORTHO'; c.ortho_scale=ortho
+    o.rotation_euler=(Vector(tgt)-cam).to_track_quat('-Z','Y').to_euler() if elev<89.9 else (0,0,0); S.camera=o
+    if fs: c.dof.use_dof=True; c.dof.focus_distance=dist; c.dof.aperture_fstop=fs
+def pair(gap=92,ang=-8,**k):
     L=half(True,**{**k,"turn":0}); R=half(False,**k)
     a=math.radians(ang); cx,cy=50.5,38
     for o,s in ((L,1),(R,-1)):
@@ -177,28 +182,27 @@ def cable(L,R):
     a=L.matrix_world@Vector((RJ[0]+13,-(RJ[1]-4.4),z)); b=R.matrix_world@Vector((-(RJ[0]+13),-(RJ[1]-5.7),z))
     da=(L.matrix_world.to_3x3()@Vector((1,0,0))); db=(R.matrix_world.to_3x3()@Vector((-1,0,0)))
     for p,d in ((a,da),(b,db)):
-        pl=part("plug",M["cable"]); pl.location=p+d*(-3); pl.rotation_euler.z=math.atan2(d.y,d.x)
-    a=a+da*15; b=b+db*15
-    mid=(a+b)/2; mid.z=2.6; mid.y+=26
-    tube("cable",[(a,a-da*10,a+da*16),(mid,mid+Vector((-16,0,0)),mid+Vector((16,0,0))),(b,b+db*16,b-db*10)],2.5,M["cable"])
+        for n,m in (("plug","cable"),("plugc","clear")): pl=part(n,M[m]); pl.location=p+d*(-2.2); pl.rotation_euler.z=math.atan2(d.y,d.x)
+    a=a+da*19; b=b+db*19; w=b-a      # slack: falls to the bench and wanders before it reaches the other half
+    p=[(a,a-da*8,a+da*22)]
+    for f,dy,t in ((.36,-17,(17,-2,0)),(.68,15,(17,3,0))): q=a+w*f; q.z=2.7; q.y+=dy; t=Vector(t); p.append((q,q-t,q+t))
+    tube("cable",p+[(b,b+db*22,b-db*8)],2.7,M["cable"])
+HALF=lambda o,p: o.matrix_world@Vector(p)
 if SCENE=="hero":
-    L,R=pair(); cable(L,R); stage((0,-420,440),(0,-3,6),51)
+    L,R=pair(); cable(L,R); stage((0,14,8),1035,55,9)
 elif SCENE=="top":
-    L,R=pair(); cable(L,R); stage((0,-2,760),(0,-1.9,0),62)
-elif SCENE=="knob":
-    L,R=pair(); cable(L,R); q=R.matrix_world@Vector((-ENC[0],-ENC[1],22)); stage((q.x-120,q.y-190,135),(q.x+26,q.y-6,14),70,5.6)
-elif SCENE=="caps":
-    L,R=pair(); cable(L,R); q=L.matrix_world@Vector((57,-44,20)); stage((q.x-20,q.y-190,165),(q.x+8,q.y+2,14),62)
-elif SCENE=="switch":
-    o=half(True,ex=1); o.matrix_world=Matrix.Rotation(math.radians(16),4,'Z')@Matrix.Translation((-48.5,40,0)); q=o.matrix_world@Vector((57,-50,74)); stage((q.x-40,q.y-190,q.z+75),(q.x,q.y+4,q.z+4),62)
+    L,R=pair(gap=66,ang=0); cable(L,R); stage((0,0,0),1500,90,ortho=420)      # straight: tools/make_images.py draws the dimensions over it
+elif SCENE=="corner":
+    L,R=pair(); cable(L,R); q=HALF(R,(-ENC[0],-ENC[1],14)); stage((q.x+16,q.y-4,14),400,68,24,fs=9)
+elif SCENE=="pcb":
+    import json
+    for left,sg in ((True,1),(False,-1)):
+        pts=json.load(open(ROOT/"build/outline.json")); b=bmesh.new(); f=b.faces.new([b.verts.new((sg*(x-50.5),38-y,0)) for x,y in pts]); g=bmesh.ops.extrude_face_region(b,geom=[f])
+        bmesh.ops.translate(b,vec=(0,0,1.6),verts=[v for v in g["geom"] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(b,faces=b.faces)
+        me=bpy.data.meshes.new("pcb"); b.to_mesh(me); o=obj("pcb",me,M["pcb"]); skin(o,left); o.location=(-sg*78,0,.4); o.rotation_euler.z=math.radians(-sg*4)
+    stage((0,0,0),1500,90,ortho=335)
 elif SCENE=="explode":
-    t=FR; e=.5-.5*math.cos(2*math.pi*t); e=e*e*(3-2*e)
-    o=half(True,ex=e); o.matrix_world=Matrix.Rotation(math.radians(18+10*math.sin(2*math.pi*t)),4,'Z')@Matrix.Translation((-48.5,40,0)); stage((8,-500,306),(8,0,56),64)
-elif SCENE=="use":
-    t=FR; seq=["SW12","SW10","SW5","SW17","SW20"]; pr={}
-    for i,k in enumerate(seq):
-        d=abs(((t*len(seq)-i-.5)+len(seq)/2)%len(seq)-len(seq)/2); pr[k]=max(0,1-d/.55)**.6 if d<.55 else 0
-    L,R=pair(press=pr,turn=2*math.pi*t); cable(L,R); q=R.matrix_world@Vector((-ENC[0],-ENC[1],22)); stage((q.x-70,q.y-215,190),(q.x+34,q.y-14,14),66)
+    o=half(True,ex=1); o.matrix_world=Matrix.Rotation(math.radians(20),4,'Z')@Matrix.Translation((-48.5,40,0)); stage((26,0,64),660,27,0)
 S.render.engine='CYCLES'; S.cycles.samples=SPP; S.cycles.use_denoising=True; S.cycles.max_bounces=8
 p=bpy.context.preferences.addons['cycles'].preferences
 for t in ('OPTIX','CUDA','HIP','ONEAPI'):
@@ -208,7 +212,7 @@ for t in ('OPTIX','CUDA','HIP','ONEAPI'):
             for d in p.devices: d.use=d.type==t
             S.cycles.device='GPU'; break
     except Exception: pass
-S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.25
+S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=0
 S.render.resolution_x,S.render.resolution_y=W,H; S.render.filepath=OUTF; S.render.image_settings.file_format='PNG'
 S.unit_settings.scale_length=.001
 bpy.ops.render.render(write_still=True); print("device",S.cycles.device)

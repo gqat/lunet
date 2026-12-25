@@ -2,5 +2,7 @@
 *.sh text eol=lf
 *.stl binary
 *.png binary
+*.jpg binary
+*.gif binary
 *.pdf binary
 *.zip binary

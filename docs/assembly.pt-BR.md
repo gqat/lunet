@@ -93,3 +93,24 @@ Use cabo **direto** (as duas pontas com a mesma ordem de cores). Cabo crossover 
 | O display não acende | Ordem dos pinos do módulo, ou endereço diferente de `0x3C` (acrescente `#define OLED_DISPLAY_ADDRESS 0x3D` ao `config.h`) |
 | O display mostra a imagem de cabeça para baixo | Use `OLED_ROTATION_180` em `LUNET_OLED_ROTATION`, no `config.h` |
 | O encoder não gira, mas o botão funciona | D22 ou D23 invertido na direita |
+
+## Custo estimado
+
+Preços do varejo brasileiro em dezembro de 2026, convertidos com o dólar a R$ 5,66. Um teclado:
+
+| Item | R$ | US$ |
+|---|---:|---:|
+| Switches, 2 kits | 149,86 | 26,48 |
+| Keycaps XDA PBT | 61,76 | 10,91 |
+| Soquetes hotswap | 41,00 | 7,24 |
+| RP2040-Zero | 34,44 | 6,08 |
+| Encoder e knob | 20,00 | 3,53 |
+| Display OLED 0,49" | 30,00 | 5,30 |
+| Conectores, semicondutores, proteção, cabo e parafusos | 66,00 | 11,66 |
+| Filamento do case (~122 g) | 13,00 | 2,30 |
+| Fretes nacionais | 40,00 | 7,07 |
+| 5 placas, com frete e impostos | 177 a 283 | 31 a 50 |
+| **Total, um teclado** | **633 a 739** | **112 a 131** |
+| **Por teclado, montando dois com o mesmo lote de placas** | **545 a 598** | **96 a 106** |
+
+Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para dois divide as placas ao meio e conta todo o resto, fretes incluídos, uma vez por teclado. Tudo isso é para montagem à mão: a montagem na fábrica é um pedido para cada metade, com placas e taxas próprias. A [lista de materiais](bom.csv) separa o que foi pesquisado do que é estimativa.

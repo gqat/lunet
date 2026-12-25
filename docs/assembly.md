@@ -93,3 +93,24 @@ Use a **straight-through** cable (both ends wired in the same color order). A cr
 | Display stays dark | Module pin order, or an address other than `0x3C` (add `#define OLED_DISPLAY_ADDRESS 0x3D` to `config.h`) |
 | Display image is upside down | Set `LUNET_OLED_ROTATION` to `OLED_ROTATION_180` in `config.h` |
 | Encoder does not turn, but push button works | D22 or D23 reversed on the right half |
+
+## Estimated cost
+
+Brazilian retail prices in December 2026, converted at USD 1 = R$ 5.66. One keyboard:
+
+| Item | R$ | US$ |
+|---|---:|---:|
+| Switches, 2 kits | 149.86 | 26.48 |
+| XDA PBT keycaps | 61.76 | 10.91 |
+| Hotswap sockets | 41.00 | 7.24 |
+| RP2040-Zero | 34.44 | 6.08 |
+| Encoder and knob | 20.00 | 3.53 |
+| 0.49" OLED display | 30.00 | 5.30 |
+| Connectors, semiconductors, protection, cable, and screws | 66.00 | 11.66 |
+| Case filament (~122 g) | 13.00 | 2.30 |
+| Domestic shipping | 40.00 | 7.07 |
+| 5 PCBs, including shipping and taxes | 177 to 283 | 31 to 50 |
+| **Total, one keyboard** | **633 to 739** | **112 to 131** |
+| **Per keyboard, building two from the same PCB batch** | **545 to 598** | **96 to 106** |
+
+A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare. The two-keyboard figure splits the PCB cost in half and counts everything else, shipping included, once per keyboard. All of this is for soldering by hand: factory assembly is a separate order for each half, with its own boards and fees. The [bill of materials](bom.csv) separates researched prices from estimates.
