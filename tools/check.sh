@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-cd "$(dirname "$0")/.."; KB="${KICAD_BIN:-/c/Program Files/KiCad/10.0/bin}"
+cd "$(dirname "$0")/.."; KB="${KICAD_BIN:-/c/Program Files/KiCad/10.0/bin}"; mkdir -p build
 "$KB/kicad-cli" sch erc --severity-all --format json -o build/erc.json hardware/lunet.kicad_sch >/dev/null &
 "$KB/kicad-cli" pcb drc --severity-all --schematic-parity --format json -o build/drc.json hardware/lunet.kicad_pcb >/dev/null & wait
 "${PY:-python}" - <<'P'
@@ -15,4 +15,4 @@ for x in d['violations']:
     if s[x['type']]<=3: print('  ',x['type'],[(i['description'][:60],i['pos']) for i in x['items']])
 sys.exit(bool(v or any(d[k] for k in ('violations','schematic_parity','unconnected_items'))))
 P
-R=$?; "$KB/python" tools/check_fit.py || R=1; exit $R
+R=$?; "${KICAD_PY:-$KB/python}" tools/check_fit.py || R=1; exit $R

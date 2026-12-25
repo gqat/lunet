@@ -1,0 +1,26 @@
+name: hardware
+on:
+  push:
+    branches: ["**"]
+    paths: ["hardware/**", "tools/**", "firmware/lunet-via.json", "firmware/qmk/lunet/keyboard.json", "firmware/test/**", ".github/workflows/hardware.yml"]
+  pull_request:
+    paths: ["hardware/**", "tools/**", "firmware/lunet-via.json", "firmware/qmk/lunet/keyboard.json", "firmware/test/**", ".github/workflows/hardware.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kicad:
+    runs-on: ubuntu-latest
+    env:
+      KICAD: docker run --rm -u root -e HOME=/home/kicad -e KICAD_BIN=/usr/bin -e KICAD_PY=python3 -e PY=python3 -v ${{ github.workspace }}:/w -w /w kicad/kicad:10.0.8
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker pull -q kicad/kicad:10.0.8
+      - name: ERC, DRC, schematic parity and mechanical fit
+        run: $KICAD bash tools/check.sh
+      - name: published files match the KiCad project
+        if: always()
+        run: $KICAD bash tools/check_generated.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: reports, path: "build/*.json"}
