@@ -50,7 +50,6 @@ Tap `A`, get an A. Hold it, get Win. The thumb keys open three layers: arrows an
 |---|---|
 | `lunet_vial.uf2` | US layout. Change keys with [Vial](https://get.vial.today) |
 | `lunet_default.uf2` | US layout. Change keys with [VIA](https://usevia.app) |
-| `lunet_abnt2.uf2` | Brazilian ABNT2. Change keys with VIA |
 
 The [firmware manual](firmware.md) has the layers, the knob and the key test.
 

@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: Version
-      placeholder: PCB rev 3.2, firmware 3.2.1 abnt2
+      placeholder: PCB rev 3.2, firmware 3.2.1 vial
     validations: {required: true}
   - type: textarea
     id: what

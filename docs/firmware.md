@@ -8,7 +8,6 @@ Download the `.uf2` file from the [latest release](https://github.com/gqat/lunet
 |---|---|
 | `default` | computer set to a US layout, editable in [VIA](https://usevia.app) |
 | `vial` | the same, editable in [Vial](https://get.vial.today), which needs no extra file |
-| `abnt2` | computer set to Portuguese (Brazil ABNT2): the NUM symbols and `/` come out right, and `"`, `'`, and `;` move to the outer column of NUM. Editable in VIA |
 
 To enter the bootloader from the keyboard, hold **Win + Q** for 2 seconds. A quick tap does nothing.
 
@@ -39,7 +38,7 @@ Shift  Z  X  C  V  B        |         N  M  ,  .  /  Shift
           Del  Space  Win   |  Alt  Enter  Backspace
 ```
 
-The outer column carries Tab, Ctrl, and Shift on the left, and `[`, `'`, and Shift on the right. With the computer set to ABNT2, `[`, `'`, and `;` become `´`, `~`, and `ç`, so all accents are on the base layer.
+The outer column carries Tab, Ctrl, and Shift on the left, and `[`, `'`, and Shift on the right.
 
 **Home row mods.** A tap on `A S D F` or `J K L ;` types the letter. A hold gives a modifier:
 
