@@ -29,8 +29,6 @@ Lunet grew out of comparing 14 split keyboards, with measurements taken from eac
 
 Competitor data comes from the Corne [repository](https://github.com/foostan/crkbd), [v4 build guide](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) and [firmware page](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md), and from the Cheapino [repository](https://github.com/tompi/cheapino) and [v2 build guide](https://tompi.github.io/cheapino/doc/buildguide_v2.html), read in December 2026. Display, protection and stagger were read from their KiCad board files.
 
-Choose another keyboard if you want a keyboard that needs no soldering, want a design already proven in use (Lunet has no prototype yet), want low profile (Corne has a [Choc version](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)), or need wireless (Lunet is wired only).
-
 **Why a 74HC138?** A network cable has 8 wires, and the right half needs 7 key columns, 3 rows, and the encoder. On Lunet, 3 wires select the column, 3 return the rows, and 2 power the decoder. The encoder occupies the eighth column with no additional wire.
 
 The key above the encoder did not need a wire either: it ties a whole row to GND, and the firmware recognizes the pattern. The price is small: while it is held, the bottom row of the right half, its inner thumb key and the encoder button stay as they were.

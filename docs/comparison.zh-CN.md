@@ -29,8 +29,6 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 
 其他项目的数据来自 Corne 的[仓库](https://github.com/foostan/crkbd)、[v4 组装指南](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md)和[固件页面](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md)，以及 Cheapino 的[仓库](https://github.com/tompi/cheapino)和 [v2 组装指南](https://tompi.github.io/cheapino/doc/buildguide_v2.html)（2026 年 12 月查阅）。显示屏、保护器件和列错位取自各项目的 KiCad PCB 文件。
 
-以下情况请选别的键盘：想要完全不需要焊接的键盘；想要经过实际使用验证的设计（Lunet 还没有原型）；想要矮轴（Corne 有 [Choc 版本](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)）；或需要无线（Lunet 仅支持有线）。
-
 **为什么使用 74HC138？** 一根网线有 8 根芯线，而右手侧需要 7 列按键、3 行以及旋钮编码器。Lunet 用 3 根线选择列、3 根线回传行信号、2 根线给译码器供电；旋钮编码器直接占用第 8 列，无需额外芯线。
 
 旋钮上方的按键也没有占用芯线：它把整整一行接到 GND，由固件识别这个特征。代价很小：按住它时，右手最下面一行、内侧拇指键和旋钮按键保持原来的状态。

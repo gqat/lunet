@@ -2,6 +2,16 @@
 
 The first two numbers follow the PCB revision printed on the board; the third changes with the firmware, files or documentation only.
 
+## 4.1.0
+
+New PCB, routed again, and new case parts. Do not mix its files with those of 4.0. A 4.0 board needs the 4.0 firmware.
+
+### Changed
+
+- The knob now sits halfway between Print Screen and the network connector. It moved 1.7 mm down, and the connector 0.8 mm up on both halves.
+- The controller uses GP13 instead of GP10, whose hole was in the way: solder single pins at GP9 and GP13.
+- Shorter README: the Vial steps are now in the [firmware manual](docs/firmware.md).
+
 ## 4.0.0
 
 New PCB, routed again. Do not mix its files with those of 3.3. The case bases are the same; the right switch plate is new.

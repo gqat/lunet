@@ -1,6 +1,6 @@
 # Design decisions
 
-Why each part is on the board, and what would replace it. Reviewed for rev 4.0, before the first prototype: "expected" marks what nobody has measured yet.
+Why each part is on the board, and what would replace it. Reviewed for rev 4.1, before the first prototype: "expected" marks what nobody has measured yet.
 
 A part stays only if it does something the keyboard would miss, at a fair price in money, solder joints and ways to fail.
 

@@ -16,7 +16,19 @@
 
 如需免编译修改任意键位或旋钮功能，请使用 `vial` 版本配合 Vial；另外两个版本请打开 [VIA](https://usevia.app)，并在 *Design* 选项卡中加载 [`lunet-via.json`](../firmware/lunet-via.json)。
 
-[README](../README.zh-CN.md#没有键盘也能试) 介绍了没有键盘时如何在 Vial 中试用。
+## 在 Vial 中改键
+
+键盘组装之前，就可以先规划键位：
+
+![在 Vial 中打开的 Lunet：上方是按键，下方是功能](img/vial.png)
+
+1. 安装 [Vial](https://get.vial.today)，下载 [`vial.json`](../firmware/qmk/lunet/keymaps/vial/vial.json) 和 [`lunet.vil`](../firmware/lunet.vil)。
+2. 在 **File → Load dummy JSON...** 中打开 `vial.json`，键盘图就会出现，名称是通用的 *[Dummy Keyboard]*。
+3. 在 **File → Load saved layout...** 中打开 `lunet.vil`，显示出厂键位。
+4. 点一个按键，再在下方选择新功能。上方的数字是各层。
+5. 满意了？**File → Save current layout...** 会把一切存成文件，以后可以载入真正的键盘。
+
+插上刷了 `vial` 固件的 Lunet 后，第 2、3、5 步都不需要：它会自动出现，每次修改立即生效。
 
 ## 按键与层
 

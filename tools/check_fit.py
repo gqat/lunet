@@ -16,13 +16,14 @@ def placed(p,f):
 def pads(f): return [p for p in f.Pads() if p.GetAttribute()!=pn.PAD_ATTRIB_NPTH]
 def overlap(body,p,layer):
     q=pn.SHAPE_POLY_SET(body); s=pn.SHAPE_POLY_SET(p.GetEffectivePolygon(layer)); q.BooleanIntersection(s); return q.Area()/1e12
+# the encoder is flipped: seen from side F, its body reaches 6.6 mm toward pins A and B and 6 mm the other way
 r_post=float(os.environ.get("POST_TOP_R",POST_TOP_R))
 bad=0
 for half,top,mask,bot,bmask,bfab in (("left",pn.F_Cu,pn.F_Mask,pn.B_Cu,pn.B_Mask,pn.B_Fab),("right",pn.B_Cu,pn.B_Mask,pn.F_Cu,pn.F_Mask,pn.F_Fab)):
     fps={f.GetReference():f for f in b.GetFootprints()}
     j=fps["J1"]  # RJ45 body: 15.3 x 17.75 mm, shifted 1.27 on side B
     d=0 if half=="left" else 1.27; bodies=[("J1",placed(rect(-3.2+d,-3.77,12.1+d,13.97),j),0)]
-    if half=="right": bodies.append(("ENC1",placed(rect(-5.85,-6.6,5.85,6),fps["ENC1"]),1))
+    if half=="right": bodies.append(("ENC1",placed(rect(-5.85,-6,5.85,6.6),fps["ENC1"]),1))
     for ref,body,allowed in bodies:
         hit={}
         for f in b.GetFootprints():

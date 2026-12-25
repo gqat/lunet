@@ -9,7 +9,7 @@
 ![灰色背景上的 Lunet 左右两半，由一根黄色网线相连](docs/img/hero.jpg)
 
 > [!IMPORTANT]
-> 目前还没有人组装过 Lunet。rev 4.0 已通过电气、机械和固件检查，本页图片均为根据真实设计文件制作的渲染图。现在下单打板，你组装的就是第一批。[欢迎告诉我们结果](https://github.com/gqat/lunet/issues/new?template=build-report.yml)。
+> 目前还没有人组装过 Lunet。rev 4.1 已通过电气、机械和固件检查，本页图片均为根据真实设计文件制作的渲染图。现在下单打板，你组装的就是第一批。[欢迎告诉我们结果](https://github.com/gqat/lunet/issues/new?template=build-report.yml)。
 
 [组装指南](docs/assembly.zh-CN.md) · [Gerber](hardware/fabrication/lunet-gerbers.zip) · [物料清单](docs/bom.csv) · [固件](https://github.com/gqat/lunet/releases/latest) · [外壳](case/stl) · [原理图](docs/schematic.pdf) · [在浏览器中查看 PCB](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
 
@@ -26,6 +26,7 @@
 | 轴体 | MX，热插拔轴座，键距 19.05 mm |
 | 旋钮 | 可按压的 EC11 编码器：默认为音量与静音，可自行修改。旋钮帽直径不超过 14 mm |
 | 外壳 | 3D 打印，每侧 7 颗 M2 螺丝。可选 10° 倾角垫块让左右两半向外倾斜，凹槽可装 56 mm MagSafe 类磁吸环，用于固定在手机磁吸支架上 |
+| 连接 | 两半之间用网线，USB-C 连接电脑 |
 | 固件 | QMK，支持 VIA 或 Vial |
 | 成本 | 手工焊接一把约 107 至 125 美元，含轴体和键帽，按 2026 年 12 月巴西零售价计算（[明细](docs/assembly.zh-CN.md#预估成本)） |
 
@@ -55,20 +56,6 @@ PCB 正反通用：翻过来就是另一半。常见的起订量是 5 片，可�
 
 各层、旋钮和按键测试的说明见[固件手册](docs/firmware.zh-CN.md)。
 
-## 没有键盘也能试
-
-![在 Vial 中打开的 Lunet：上方是按键，下方是功能](docs/img/vial.png)
-
-这就是 Vial 里的 Lunet。没有键盘，你也能打开同样的画面：
-
-1. 安装 [Vial](https://get.vial.today)，下载 [`vial.json`](firmware/qmk/lunet/keymaps/vial/vial.json) 和 [`lunet.vil`](firmware/lunet.vil)。
-2. 在 **File → Load dummy JSON...** 中打开 `vial.json`，键盘图就会出现，名称是通用的 *[Dummy Keyboard]*。
-3. 在 **File → Load saved layout...** 中打开 `lunet.vil`，显示出厂键位。
-4. 点一个按键，再在下方选择新功能。上方的数字是各层。
-5. 满意了？**File → Save current layout...** 会把一切存成文件，以后可以载入真正的键盘。
-
-插上刷了 `vial` 固件的 Lunet 后，第 2、3、5 步都不需要：它会自动出现，每次修改立即生效。
-
 ## 动手组装
 
 ![拆开的左手：键帽、轴体、定位板、PCB、主控和外壳](docs/img/exploded.jpg)
@@ -82,31 +69,6 @@ PCB 正反通用：翻过来就是另一半。常见的起订量是 5 片，可�
 > [!CAUTION]
 > 接口与以太网相同，但这不是以太网。切勿将任何一半插入路由器、交换机或墙面网口。
 
-## 为什么用网线
-
-因为它不折腾就能把事办好。其他方案也认真比较过：
-
-| 线缆 | 优点 | 缺点 |
-|---|---|---|
-| **网线（RJ45）** | 8 根芯线，带卡扣，便宜，好焊。右手侧只需一颗译码器 | 接口大，而且看着像以太网，其实不是 |
-| **耳机线（TRRS）** | 小巧，在分体键盘上很常见 | 只有 4 根芯线，右手侧需要更多电路。插入时触点会互相短接：通电插拔可能[损坏元件](https://docs.splitkb.com/hc/en-us/articles/360013290200) |
-| **USB-C** | 小巧、好看，人人都有线 | 右手侧同样需要更多电路，引脚间距只有 0.5 mm，还容易让人把错的那一半插到充电器上 |
-
-如果电路板只由工厂贴装，USB-C 会是不错的选择。在家手工焊接，网线胜出。为保险起见，插拔网线前请先断开 USB。
-
-## Lunet、Corne 还是 Cheapino
-
-| | Corne v4.1 | Cheapino v2 | Lunet |
-|---|---|---|---|
-| 按键 | 42 至 46 | 36 | 45 |
-| 中指列高出小指列 | 7.2 mm | 16.4 mm | 15 mm |
-| 主控 | 2 | 1 | 1 |
-| 线缆 | TRRS | RJ45 | RJ45，带保险丝和 ESD 保护 |
-| 矮轴版本 | 有 | 无 | 无 |
-| 已有人组装使用 | 多年 | 是 | 尚无 |
-
-如果你想要久经验证、矮轴或几乎不用焊接的键盘，请选 Corne。Lunet 没有无线版本。[完整对比](docs/comparison.zh-CN.md)列有数据来源，[设计决策](docs/design-decisions.md)（英文）说明了每个元件的理由。
-
 ## 仓库内容
 
 | | |
@@ -114,6 +76,7 @@ PCB 正反通用：翻过来就是另一半。常见的起订量是 5 片，可�
 | [`hardware`](hardware) | KiCad 10 工程、Gerber、工厂贴片文件，以及可复用的[封装库](hardware/lib/lunet.pretty) |
 | [`firmware`](firmware) | QMK 键盘及其测试，可模拟左右两半、网线和 30 多种装配故障 |
 | [`case`](case) | 参数化模型与 STL 文件 |
+| [`docs`](docs) | [固件手册](docs/firmware.zh-CN.md)、[设计决策](docs/design-decisions.md)（英文）和[设计来源](docs/comparison.zh-CN.md) |
 | [`tools`](tools) | 由 [`design.py`](tools/design.py) 生成 PCB、外壳和本页图片的脚本 |
 
 各版本的变更见[更新日志](CHANGELOG.md)（英文）。想参与的话，请阅读[贡献指南](CONTRIBUTING.md)（英文）。

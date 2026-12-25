@@ -3,7 +3,7 @@ import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "lunet"            # name of the files and the silkscreen
 TITLE = "LUNET"
-REV = "4.0"
+REV = "4.1"
 AUTHOR = "GABRIEL PEREIRA"
 HW = ROOT / "hardware"
 LIB = NAME                  # project's footprint/symbol library
@@ -33,9 +33,9 @@ ZY = STAGGER[5]             # aligned with the inner column
 EXTRA = [("SW22", 0, 7, ZX, ZY, 90.0), ("SW23", 1, 7, ZX, ZY+U, -90.0)]
 PRT = (ZX, ZY)              # SW24, right side only, above the encoder: mounted on side B, sharing the center and side pegs of SW22
 KNOB_D = 14.0               # largest knob that clears the keycap of SW24
-ENC = (ZX, ZY+16.6)         # only strip without hole collisions near the rest line
-MCU = (ZX, ZY+0.9)          # side B, USB on the top edge; GP9 and GP10 sit between SW23 and encoder pin A
-RJ = (90.4, ZY+U+22.9)      # pin k=0; opening toward +x
+ENC = (ZX, ZY+18.3)         # halfway between the keycap of SW24 and the RJ45 on the right half; limited by a peg hole of SW23
+MCU = (ZX, ZY+0.9)          # side B, USB on the top edge; GP9 and GP13 sit on either side of the encoder pins
+RJ = (90.4, ZY+U+22.1)      # pin k=0; opening toward +x
 SVC = ZY+U+31.8             # strip of the SMD parts
 BADGE = (44.4, 56.25)        # logo: gap between the index column and the thumb
 HOLES = [(-9.525, 24.5), (-9.525, 43.5), (30.0, 28.6), (47.625, 9.5), (47.625, 28.6), (61.3, 66.6), (87.0, 58.8)]
@@ -58,7 +58,7 @@ GPIO = {}
 for i, g in enumerate([29, 28, 27, 26, 15, 14]): GPIO[g] = f"COL{i}"
 for i, g in enumerate([0, 1, 2]): GPIO[g] = f"ROW{i}"
 for g, n in zip([3, 4, 5, 6, 7, 8], ["L2", "L3", "L4", "L6", "L7", "L8"]): GPIO[g] = n
-GPIO[9], GPIO[10] = "COL6", "COL7"
+GPIO[9], GPIO[13] = "COL6", "COL7"
 # left: A0=L2 A1=L3 A2=L4, remote rows R0=L8 R1=L7 R2=L6
 # SW24 (right) has no column: it ties ROW2 to GND, so the whole row reads closed at once; matrix.c tells it apart
 # right (board flipped) cable pin n lands on net L(10-n); that is why R1 to R3 (L8, L7, L6) pull the
