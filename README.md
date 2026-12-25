@@ -24,7 +24,7 @@ To feel the layout before buying anything, print the [paper template](docs/layou
 | Switches | MX, in hotswap sockets, 19.05 mm apart |
 | Display | 0.49" OLED, 64 × 32. Optional |
 | Knob | EC11 encoder with a button |
-| Case | 3D-printed, 7 M2 screws per half. Optional 10° wedges tilt the halves outwards, and a recess takes a magnetic ring for a stand |
+| Case | 3D-printed, 7 M2 screws per half. Optional 10° wedges tilt the halves outwards, and a recess takes a 56 mm MagSafe-type ring, to hold them on a magnetic phone stand |
 | Firmware | QMK, with VIA or Vial |
 | Cost | about US$ 112 to 131 for one, soldered by hand, with switches and keycaps, at Brazilian retail prices in December 2026 ([breakdown](docs/assembly.md#estimated-cost)) |
 
@@ -46,7 +46,7 @@ JP3 is a solder jumper: two pads you join with a drop of solder. The three jumpe
 
 The board is reversible: turn it over and it is the other half. Five boards, the usual minimum order, make two keyboards and leave one spare.
 
-All the surface-mount parts, key diodes included, sit on one face, so a factory can fit them. They can also be soldered by hand, and the key diodes can be ordinary ones with leads. The [files for JLCPCB](hardware/fabrication) are ready, but have not been used in a real order yet.
+All the surface-mount parts, key diodes included, sit on one face, so a factory can fit them. They can also be soldered by hand, and the key diodes can be ordinary ones with leads. The [files for JLCPCB](hardware/fabrication) are ready, but have not been used in a real order yet. Each half carries different parts, so factory assembly takes two orders.
 
 ## Keymap
 

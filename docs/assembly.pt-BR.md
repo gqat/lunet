@@ -2,6 +2,10 @@
 
 As duas metades usam a **mesma placa**. Na esquerda, a face de cima é a `F` (jumpers com o texto *RIGHT ONLY*). Na direita, vire a placa: a face de cima é a `B` (74HC138 e contorno do RP2040-Zero).
 
+![As duas faces da mesma placa: metade esquerda e metade direita](img/boards.jpg)
+
+![A metade esquerda desmontada: keycaps, switches, placa de switches, PCB, controlador e case](img/exploded.jpg)
+
 ## O que vai em cada metade
 
 | Peça | Esquerda | Direita |

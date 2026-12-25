@@ -2,6 +2,10 @@
 
 Both halves use the **same PCB**. On the left half, the top face is `F` (jumpers labeled *RIGHT ONLY*). On the right half, flip the board over: the top face is `B` (74HC138 and the RP2040-Zero outline).
 
+![The two faces of the same board: left half and right half](img/boards.jpg)
+
+![The left half taken apart: keycaps, switches, switch plate, board, controller and case](img/exploded.jpg)
+
 ## What goes on each half
 
 | Part | Left | Right |

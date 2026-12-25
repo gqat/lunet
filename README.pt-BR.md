@@ -24,7 +24,7 @@ Para sentir o layout antes de comprar qualquer coisa, imprima o [gabarito em pap
 | Switches | MX, em soquetes hotswap, a 19,05 mm um do outro |
 | Display | OLED de 0,49", 64 × 32. Opcional |
 | Botão giratório | encoder EC11 que também aperta |
-| Case | impresso em 3D, 7 parafusos M2 por metade. Calços opcionais de 10° inclinam as metades para fora, e um rebaixo recebe um anel magnético para suporte |
+| Case | impresso em 3D, 7 parafusos M2 por metade. Calços opcionais de 10° inclinam as metades para fora, e um rebaixo recebe um anel tipo MagSafe de 56 mm, para prendê-las num suporte magnético de celular |
 | Firmware | QMK, com VIA ou Vial |
 | Custo | cerca de R$ 633 a 739 para um, soldado à mão, com switches e keycaps, a preços do varejo brasileiro em dezembro de 2026 ([detalhes](docs/assembly.pt-BR.md#custo-estimado)) |
 
@@ -46,7 +46,7 @@ O JP3 é um jumper de solda: dois contatos que você une com um pingo de solda. 
 
 A placa é reversível: virada, ela é a outra metade. Cinco placas, o pedido mínimo mais comum, fazem dois teclados e sobra uma.
 
-Todas as peças SMD, incluindo os diodos das teclas, ficam numa face só, então uma fábrica pode montá-las. Também dá para soldar à mão, e os diodos das teclas podem ser os comuns, com terminais. Os [arquivos para a JLCPCB](hardware/fabrication) estão prontos, mas ainda não foram testados num pedido.
+Todas as peças SMD, incluindo os diodos das teclas, ficam numa face só, então uma fábrica pode montá-las. Também dá para soldar à mão, e os diodos das teclas podem ser os comuns, com terminais. Os [arquivos para a JLCPCB](hardware/fabrication) estão prontos, mas ainda não foram testados num pedido. Cada metade leva peças diferentes, então a montagem na fábrica são dois pedidos.
 
 ## Mapa de teclas
 
