@@ -24,7 +24,7 @@ pins=[]
 for i,n in enumerate(L):
     ty={"5V":"power_out","GND":"power_in","3V3":"power_out"}.get(n,"bidirectional")
     pins.append((n,n if n in("5V","GND","3V3") else "GP"+n,-12.7,10.16-2.54*i,0,ty))
-for i in range(11): pins.append((str(i),f"GP{i}",12.7,10.16-2.54*i,180,"bidirectional"))
+for i,g in enumerate([*range(10),13]): pins.append((str(g),f"GP{g}",12.7,10.16-2.54*i,180,"bidirectional"))
 CUS={"RP2040_Zero":box("RP2040_Zero","U",pins,10.16,f"{LIB}:RP2040_Zero_THT","Waveshare RP2040-Zero, side pins"),
  "RJ45_Reversible":box("RJ45_Reversible","J",[(str(k),f"E{k}"+(f"/D{10-k}" if k>1 else "") if k<9 else "D1",-12.7,10.16-2.54*(k-1),0,"passive") for k in range(1,10)]+[("SH","SH",-12.7,-12.7,0,"passive")],10.16,f"{LIB}:RJ45_8P8C_Reversible","Reversible RJ45: E=pin with the connector on the left half, D=on the right half")}
 CUS["Encoder_EC11"]=box("Encoder_EC11","ENC",[("A","A",-10.16,5.08,0,"passive"),("C","C",-10.16,0,0,"passive"),("B","B",-10.16,-5.08,0,"passive"),("S1","S1",10.16,5.08,180,"passive"),("S2","S2",10.16,-5.08,180,"passive"),("MP","MP",10.16,0,180,"passive")],7.62,f"{LIB}:Encoder_EC11_Switch","Rotary encoder with button")
@@ -98,7 +98,7 @@ for r_ in range(3):
     sym("Device:D",f"D{22+r_}","1N4148W",x,y+3.81,90,SOD,rp=(-3.2,0),vp=(3.2,0),hideval=True)
     wire((x-5.08,y),(x,y)); label(f"ROW{r_}",x-5.08,y,180)
     if r_<2:
-        sym("Switch:SW_Push",f"SW{22+r_}","MX (left only)",x+5.08,y+7.62,0,f"{LIB}:SW_MX_Hotswap_1.00u",rp=(-2.5,-3.2),vp=(-2,3),hideval=True)
+        sym("Switch:SW_Push",f"SW{22+r_}","MX (left only)",x+5.08,y+7.62,0,f"{LIB}:SW_MX_Hotswap_1.00u"+("_Short" if r_ else ""),rp=(-2.5,-3.2),vp=(-2,3),hideval=True)
         wire((x+10.16,y+7.62),(x+12.7,y+7.62)); label("COL7",x+12.7,y+7.62)
         junc(x,y+7.62)
     wire((x,y+7.62),(x,y+11.43)); label(nets[r_],x,y+11.43)

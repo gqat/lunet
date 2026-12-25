@@ -21,7 +21,7 @@ pos["ENC1"]=(*ENC,180,"B"); pos["SW24"]=(*PRT,-90,"F"); pos["U1"]=(*MCU,180,"B")
 pos["U2"]=(96.2,SVC,90,"B"); pos["C1"]=(102.9,SVC,90,"B")
 pos["C2"]=(102.9,SVC+5.2,90,"B"); pos["F1"]=(96.2,SVC+6.2,0,"B"); pos["D25"]=(83.4,SVC+1.6,90,"B"); pos["D26"]=(88.2,SVC+4.6,0,"B")
 for i in range(3): pos[f"R{i+1}"]=(103.1,ZY+14.2+3.9*i,90,"B")   # right of the encoder, clear of the socket of SW23
-for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(86.0,23.7+4.75*i,90,"B")   # every SMD part sits on side B
+for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(86.0,23.4+4.75*i,90,"B")   # every SMD part sits on side B
 for i,h in enumerate(HOLES): pos[f"H{i+1}"]=(*h,0,"F")
 for c in all_(get(net,"components"),"comp"):
     ref=get(c,"ref")[1]; lib,fpn=get(c,"footprint")[1].split(":")
@@ -84,7 +84,7 @@ for i in range(3):
     txt(f"D{22+i}",88.1,23.7+4.75*i,BS,.8,90); txt(f"JP{i+1}",92.7+2.7*i,SVC+4.5,FS,.8)
     txt(f"R{i+1}",104.5,ZY+14.2+3.9*i,BS,.8,90)
 for t,x,y in (("U2",96.2,SVC),("C1",102.9,SVC-2.8),("C2",102.9,SVC+8),("F1",99.2,SVC+6.2),("D25",83.4,SVC+4.9),("D26",88.2,SVC+7.2)): txt(t,x,y,BS,.8)
-txt("ENC1: TAPE",94.5,34.95,BS,.8)
+txt("TAPE",95.25,34.85,BS,.8)
 for l in (FS,BS): txt("NOT ETHERNET",92.4,36.1,l,.9)
 # orientation of the RP2040-Zero on side B (components facing out)
 for t,x,y in (("5V",101.0,-.26),("GND",100.3,2.28),("3V3",100.4,3.95),("GP0",84.5,-.26),("USB",95.25,-.95),("PARTS",98.1,15.1),("FACE OUT",98.1,16.5)): txt(t,x,y,BS,.8)

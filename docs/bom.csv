@@ -14,7 +14,7 @@ EC11 encoder with button (15 mm shaft) + knob up to 14 mm wide,1,ENC1 right only
 SRV05-4 SOT-23-6 ESD protection,4,D25-D26 x2 (recommended),no,8.00,estimate
 10 uF 0805 capacitor (6.3 V or more),1,C2 right only,yes,1.00,estimate
 100 nF 0805 capacitor,2,C1 x2,yes,1.00,estimate
-2.54 mm pin header: 2x 1x9 + 1x 1x2,1 set,U1,yes,6.00,estimate
+2.54 mm pin header: 2x 1x9 + 2x 1x1,1 set,U1,yes,6.00,estimate
 "Straight network cable, 0.5 to 1 m",1,,yes,12.00,estimate
 M2 x 8 self-tapping screw,6,H3-H5 x2,yes,4.00,estimate
 M2 x 12 self-tapping screw,8,H1-H2 and H6-H7 x2 (with lunet_clamp),yes,5.00,estimate

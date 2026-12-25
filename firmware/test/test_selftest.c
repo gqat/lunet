@@ -35,9 +35,9 @@ int main(void){ setbuf(stdout,NULL);
     reset(); dead[3]=dead[4]=dead[5]=0xFF; dead[2]=1<<7; run(); expect("RIGHT HALF","CABLE F1");
     reset(); dead[2]=1<<7; run(); expect("SW24 R","SOCKET");
     reset(); dead[5]=0xFF; dead[2]=1<<7; run(); expect("RIGHT ROW3","JP3");
-    reset(); dead[1]=dead[0]=1<<7; run(); expect("LEFT COL8","U1 GP10");
+    reset(); dead[1]=dead[0]=1<<7; run(); expect("LEFT COL8","U1 GP13");
     reset(); stuck[2]=1<<7; dead[5]=0xFF; run(); expect("SW24 R","STUCK DOWN"); // or its row shorted to GND
-    for(int c=0;c<8;c++){static const int L[]={29,28,27,26,15,14,9,10},R[]={15,14,13,12,11,10,9,7}; char a[12],b[12];
+    for(int c=0;c<8;c++){static const int L[]={29,28,27,26,15,14,9,13},R[]={15,14,13,12,11,10,9,7}; char a[12],b[12];
         reset(); dead[0]=dead[1]=1<<c; if(c<7)dead[2]=1<<c; run(); sprintf(a,"LEFT COL%d",c+1); sprintf(b,"U1 GP%d",L[c]); expect(a,b);
         reset(); dead[3]=dead[4]=dead[5]=1<<c; run(); sprintf(a,"RIGHT COL%d",c+1); sprintf(b,"U2 PIN %d",R[c]); expect(a,b);}
     for(int b=0;b<3;b++){char x[12],y[12]; reset(); alias_bit=b; run(); sprintf(x,"SELECT A%d",b); sprintf(y,"U2 PIN %d",b+1); expect(x,y);}

@@ -49,7 +49,7 @@ def board(side,ox,oy,L,layer=None,held=()):
     else:
         o.append(cap(X(PRT[0]),Y(PRT[1]),0,"" if layer else "PrtSc",True,on=None if not layer else "x"))
         x,y=X(ENC[0]),Y(ENC[1]); o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{KNOB_D/2*s:.0f}" fill="{MOD}"/><path d="M{x:.1f} {y-24:.1f}v11" stroke="#fff" stroke-width="4"/>')
-    for r in (RJ,): o.append(f'<rect x="{X(r[0]+5.3)-36:.1f}" y="{Y(r[1]-5)-34:.1f}" width="72" height="68" rx="3" fill="#0f1112"/>')
+    for r in (RJ,): o.append(f'<rect x="{X(r[0]+5.3)-36:.1f}" y="{Y(r[1]-(4.45 if side==0 else 5.72)-7.65):.1f}" width="72" height="68" rx="3" fill="#0f1112"/>')
     return "".join(o)
 W=1370
 def svg(name,h,body,label):

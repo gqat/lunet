@@ -13,7 +13,7 @@
 // The 74HC138 always keeps one column active; the wait covers the row rise time (10k) between columns
 #define SETTLE_US 20
 
-static const pin_t col_pins[MATRIX_COLS] = {GP29, GP28, GP27, GP26, GP15, GP14, GP9, GP10};
+static const pin_t col_pins[MATRIX_COLS] = {GP29, GP28, GP27, GP26, GP15, GP14, GP9, GP13};
 static const pin_t row_pins[HALF_ROWS]   = {GP0, GP1, GP2};
 static const pin_t sel_pins[3]           = {GP3, GP4, GP5}; // A0, A1 and A2 of the 74HC138
 static const pin_t link_pins[HALF_ROWS]  = {GP8, GP7, GP6};

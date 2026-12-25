@@ -113,8 +113,7 @@ def mcu(root,ex):
     for x in (-7.62,7.62):
         b(x,0,1.75,2.5,22.8,2.5,"dark")
         for i in range(9): y=(i-4)*2.54; b(x,y,-.55,1.7,1.7,.12,"gold",.03); b(x,y,1.6,.64,.64,6.4,"gold",.08)
-    b(-3.81,-10.16,1.75,5,2.5,2.5,"dark")
-    for x in (-5.08,-2.54): b(x,-10.16,1.6,.64,.64,6.4,"gold",.08)
+    for x in (-5.08,5.08): b(x,-10.16,1.75,2.5,2.5,2.5,"dark"); b(x,-10.16,1.6,.64,.64,6.4,"gold",.08)
 def half(left,ex=0,press=None,turn=0):
     """ex: 0 montado, 1 explodido"""
     side="left" if left else "right"; sg=1 if left else -1

@@ -159,7 +159,7 @@ static bool col_missing(uint8_t first_row, uint8_t col) {
 
 // Writes problem number `index` in line[]; false when there are fewer problems. From the widest cause to the narrowest.
 static bool describe(uint8_t index) {
-    static const uint8_t left_pins[]  = {29, 28, 27, 26, 15, 14, 9, 10};
+    static const uint8_t left_pins[]  = {29, 28, 27, 26, 15, 14, 9, 13};
     static const uint8_t right_pins[] = {15, 14, 13, 12, 11, 10, 9, 7};
     line[0][0] = line[1][0] = 0;
 #define NEXT (index-- == 0)

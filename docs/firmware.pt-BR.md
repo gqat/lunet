@@ -16,7 +16,19 @@ Para entrar no modo de gravação pelo teclado, segure **Win + Q** por 2 segundo
 
 Para mudar qualquer tecla ou o encoder sem recompilar, use a variante `vial` com o Vial. Nas outras duas, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](../firmware/lunet-via.json) na aba *Design*.
 
-O [README](../README.pt-BR.md#experimente-sem-ter-um) mostra como mexer nas teclas no Vial sem ter o teclado.
+## Mudar as teclas no Vial
+
+Dá para planejar o seu mapa antes de o teclado ficar pronto:
+
+![O Lunet aberto no Vial: as teclas em cima, as funções embaixo](img/vial.png)
+
+1. Instale o [Vial](https://get.vial.today) e baixe [`vial.json`](../firmware/qmk/lunet/keymaps/vial/vial.json) e [`lunet.vil`](../firmware/lunet.vil).
+2. Em **File → Load dummy JSON...**, abra o `vial.json`. Aparece o desenho do teclado, com o nome genérico *[Dummy Keyboard]*.
+3. Em **File → Load saved layout...**, abra o `lunet.vil`. Aparecem as teclas de fábrica.
+4. Clique numa tecla e escolha a nova função embaixo. Os números no alto são as camadas.
+5. Gostou? **File → Save current layout...** guarda tudo num arquivo, pronto para carregar no teclado de verdade.
+
+Com um Lunet de verdade e o firmware `vial`, os passos 2, 3 e 5 somem: ele aparece sozinho, e cada mudança vale na hora.
 
 ## Teclas e camadas
 

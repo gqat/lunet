@@ -16,7 +16,19 @@ To enter the bootloader from the keyboard, hold **Win + Q** for 2 seconds. A qui
 
 To remap any key or the encoder without recompiling, use the `vial` variant with Vial. With the other two, open [VIA](https://usevia.app), and load [`lunet-via.json`](../firmware/lunet-via.json) in the *Design* tab.
 
-The [README](../README.md#try-it-without-owning-one) shows how to change keys in Vial without owning the keyboard.
+## Changing keys in Vial
+
+You can plan your keymap before the keyboard is built:
+
+![Lunet open in Vial: the keys on top, the functions below](img/vial.png)
+
+1. Install [Vial](https://get.vial.today) and download [`vial.json`](../firmware/qmk/lunet/keymaps/vial/vial.json) and [`lunet.vil`](../firmware/lunet.vil).
+2. In **File → Load dummy JSON...**, open `vial.json`. The keyboard appears, under the generic name *[Dummy Keyboard]*.
+3. In **File → Load saved layout...**, open `lunet.vil`. The default keys appear.
+4. Click a key, then pick its new function below. The numbers at the top are the layers.
+5. Happy with it? **File → Save current layout...** keeps everything in a file, ready for the real keyboard.
+
+With a real Lunet running the `vial` firmware, steps 2, 3 and 5 go away: it shows up by itself, and every change applies at once.
 
 ## Keys and layers
 

@@ -11,7 +11,7 @@ body:
     attributes:
       label: Versions
       description: The revision printed on the PCB and the firmware release and variant.
-      placeholder: PCB rev 4.0, firmware 4.0.0 vial
+      placeholder: PCB rev 4.1, firmware 4.1.0 vial
     validations: {required: true}
   - type: input
     id: fab
