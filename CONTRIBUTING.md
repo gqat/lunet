@@ -1,12 +1,12 @@
 # Contributing
 
-Issues and pull requests are welcome in English.
+Issues and pull requests welcome, in English.
 
-**The most useful contribution is a [build report](https://github.com/gqat/lunet/issues/new?template=build-report.yml).** No Lunet has been confirmed working yet: which parts fit, what you measured and what confused you matter more than code.
+**Best thing you can send: a [build report](https://github.com/gqat/lunet/issues/new?template=build-report.yml).** No Lunet is confirmed working yet. What fit, what you measured and what confused you beat code.
 
 ## Where to change what
 
-The files in `hardware/` are generated. Change the source and run the script, otherwise the next run erases your edit.
+`hardware/` is generated. Edit the source and run the script, or the next run eats your change.
 
 | To change | Edit | Then run |
 |---|---|---|
@@ -31,6 +31,6 @@ KICAD_BIN=/usr/bin KICAD_PY=python3 PY=python3 bash tools/check.sh
 | `hardware/` or `tools/` | `bash tools/check.sh` and `bash tools/check_generated.sh` |
 | `firmware/` | the commands of the `matrix-test` job in [`firmware.yml`](.github/workflows/firmware.yml): any C compiler, no keyboard needed |
 
-GitHub runs the same checks on every pull request. A firmware fix should come with a test that fails without it: the tests in `firmware/test/` run the real firmware against a simulated board.
+GitHub runs these on every pull request. Firmware fixes come with a test that fails without them; `firmware/test/` runs the real firmware on a simulated board.
 
 Contributions are published under the licenses of the project: [CERN-OHL-P v2](LICENSE) for hardware and documentation, [GPL-2.0-or-later](firmware/LICENSE) for firmware.

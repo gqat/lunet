@@ -1,6 +1,6 @@
 # Comparison and origins
 
-Lunet grew out of comparing 14 split keyboards, with measurements taken from each project's published files or, when none were available, from the [Split Keyboard Compare](https://github.com/jhelvy/splitKbCompare). Every decision has an origin:
+Lunet came out of looking at 14 split keyboards, measured from their published files, or from [Split Keyboard Compare](https://github.com/jhelvy/splitKbCompare) when there were none. Borrowed from:
 
 | Decision | Reference |
 |---|---|
@@ -27,11 +27,11 @@ Lunet grew out of comparing 14 split keyboards, with measurements taken from eac
 
 Competitor data comes from the Corne [repository](https://github.com/foostan/crkbd), [v4 build guide](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) and [firmware page](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md), and from the Cheapino [repository](https://github.com/tompi/cheapino) and [v2 build guide](https://tompi.github.io/cheapino/doc/buildguide_v2.html), read in December 2026. Display, protection and stagger were read from their KiCad board files.
 
-**Why a 74HC138?** A network cable has 8 wires, and the right half needs 7 key columns, 3 rows, and the encoder. On Lunet, 3 wires select the column, 3 return the rows, and 2 power the decoder. The encoder occupies the eighth column with no additional wire.
+**Why a 74HC138?** A network cable has 8 wires; the right half has 7 key columns, 3 rows and an encoder. 3 wires pick the column, 3 bring back the rows, 2 power the decoder. The encoder takes the eighth column, free.
 
-The key above the encoder did not need a wire either: it ties a whole row to GND, and the firmware recognizes the pattern. The price is small: while it is held, the bottom row of the right half, its inner thumb key and the encoder button stay as they were.
+The key above the encoder is free too: it shorts a whole row to GND and the firmware spots it. The catch: while it's held, the right half's bottom row, inner thumb key and encoder button stay as they were.
 
-## What the tests cover
+## Tests
 
 - ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
 - The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,488 situations covering all combinations of 1 to 4 contacts, plus Print Screen with every other key, with zero ghosting.
