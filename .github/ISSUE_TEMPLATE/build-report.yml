@@ -1,5 +1,5 @@
 name: Build report
-description: You built a Lunet (or part of one). Tell what worked, what did not, and what you measured. | Montou um Lunet? | 组装报告
+description: You built a Lunet (or part of one). Tell what worked, what did not, and what you measured.
 labels: ["build report"]
 body:
   - type: markdown
