@@ -6,7 +6,7 @@
 
 Baixe o arquivo `.uf2` na [versão mais recente](https://github.com/gqat/lunet/releases/latest). Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
 
-| Variante | Para quem |
+| Variante | Para |
 |---|---|
 | `default` | computador em layout americano, editável no [VIA](https://usevia.app) |
 | `vial` | a mesma, editável no [Vial](https://get.vial.today), que não pede arquivo extra |
@@ -21,6 +21,13 @@ Para mudar qualquer tecla ou o encoder sem recompilar, use a variante `vial` com
 ## Teclas e camadas
 
 ![Mapa de teclas](img/keymap.svg)
+
+```text
+Tab    Q  W  E  R  T  Play  |  Y  U  I  O  P  [
+Ctrl   A  S  D  F  G  Esc   |  H  J  K  L  ;  '
+Shift  Z  X  C  V  B        |  N  M  ,  .  /  Shift
+          Del  Space  Win   |  Alt  Enter  Backspace
+```
 
 A coluna externa traz Tab, Ctrl e Shift na esquerda e `[`, `'` e Shift na direita. Com o sistema em ABNT2, `[`, `'` e `;` viram `´`, `~` e `ç`: a acentuação fica toda na camada base.
 
@@ -71,7 +78,7 @@ Os desenhos são texto puro em [`art.h`](../firmware/qmk/lunet/art.h), um caract
 
 <p align="center"><img src="img/selftest.svg" alt="Autodiagnóstico no display: mapa dos contatos durante o teste e a peça a conferir" width="100%"></p>
 
-Na primeira vez que o teclado liga com o display, aparece um mapa de todos os contatos. Aperte cada tecla uma vez e gire o encoder: cada contato se preenche. Quando você para, o display mostra o que falta e a peça a conferir, como `SW5 L / CHECK D5`, `RIGHT ROW2 / JP2` ou `SHORT LEFT / SW2 SW3`. É uma boa pista, não uma certeza: uma solda fria em qualquer ponto daquele caminho dá o mesmo sintoma.
+Na primeira vez que o teclado liga com o display, aparece um mapa de todos os contatos. Aperte cada tecla uma vez e gire o encoder: cada contato se preenche. Quando você para, o display mostra o defeito e a peça a conferir, como `SW5 L / CHECK D5`, `RIGHT ROW2 / JP2` ou `SHORT LEFT / SW2 SW3`. É uma boa pista, não uma certeza: uma solda fria em qualquer ponto daquele caminho dá o mesmo sintoma.
 
 O teste termina sozinho quando tudo funciona. Para sair antes, segure qualquer tecla por 2 segundos. Para repetir, segure **Win** e aperte **B**. Sem display, abra antes um editor de texto: o teclado digita o resultado.
 

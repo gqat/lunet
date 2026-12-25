@@ -29,14 +29,14 @@ O Lunet nasceu da comparação de 14 teclados split, com medidas tiradas dos arq
 
 Os dados dos outros vêm do [repositório](https://github.com/foostan/crkbd), do [guia do v4](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) e da [página de firmware](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md) do Corne, e do [repositório](https://github.com/tompi/cheapino) e do [guia do v2](https://tompi.github.io/cheapino/doc/buildguide_v2.html) do Cheapino, lidos em dezembro de 2026. Display, proteção e stagger foram lidos nos arquivos de placa do KiCad de cada um.
 
-Escolha outro teclado se você não quer soldar SMD, quer um projeto já provado em uso (o Lunet ainda não tem protótipo), quer perfil baixo (o Corne tem uma [versão Choc](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)) ou precisa de teclado sem fio (o Lunet é só com fio).
+Escolha outro teclado se você quer um teclado que não exige solda, quer um projeto já provado em uso (o Lunet ainda não tem protótipo), quer perfil baixo (o Corne tem uma [versão Choc](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)) ou precisa de teclado sem fio (o Lunet é só com fio).
 
 **Por que um 74HC138?** Um cabo de rede tem 8 fios, e a metade direita precisa de 7 colunas de teclas, 3 linhas e o encoder. No Lunet, 3 fios escolhem a coluna, 3 trazem as linhas e 2 alimentam o decodificador. O encoder ocupa a oitava coluna, sem fio adicional. O display usa como SDA e SCL dois dos fios de seleção, nos intervalos entre as leituras: a ordem da varredura muda um fio por vez e nunca forma um comando I2C.
 
 ## O que os testes cobrem
 
-- ERC, DRC e paridade entre esquemático e placa sem violações e sem conexões pendentes.
-- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.630 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma e sem interferência entre a varredura e o display.
+- ERC, DRC e a paridade entre esquemático e placa passam sem violações e sem redes desconectadas.
+- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.631 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma e sem interferência entre a varredura e o display.
 - O autodiagnóstico é conferido contra 33 defeitos de montagem simulados: cada um precisa apontar a peça certa.
 - `tools/check_fit.py` procura, em cada metade, pads nus sob corpos metálicos, solda sob os switches e postes do case encostando em solda, o que o DRC não enxerga numa placa compartilhada.
-- O GitHub repete essas verificações a cada mudança no hardware, e compila e testa o firmware a cada mudança nele.
+- O GitHub roda as verificações da placa a cada mudança no hardware, e compila e testa o firmware a cada mudança no firmware.

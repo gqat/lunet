@@ -71,7 +71,7 @@ int main(int n,char**a){ dir=n>1?a[1]:0; static uint8_t cat[256],nav[256],first[
     // self-test: a keyboard that already has settings does not start it; the first power-on with a display does
     keyboard_post_init_kb(); assert(!lunet_selftest_active()); eeprom=0; plugged=0; keyboard_post_init_kb(); assert(!lunet_selftest_active());
     plugged=1; keyboard_post_init_kb(); assert(lunet_selftest_active()&&!typed[0]); matrix_row_t none[6]={0}; lunet_selftest_scan(none);
-    for(int i=0;i<30;i++){matrix_row_t p[6]={0}; p[i/8]=1<<i%8; lunet_selftest_scan(p); lunet_selftest_scan(none);} last_key=now-999999; oled_task_kb(); assert(on); save("test",0); show(); now+=5000; oled_task_kb(); save("test",1); show();
+    for(int i=0;i<40;i++){matrix_row_t p[6]={0}; p[i/8]=1<<i%8; lunet_selftest_scan(p); lunet_selftest_scan(none);} last_key=now-999999; oled_task_kb(); assert(on); save("test",0); show(); now+=5000; oled_task_kb(); save("test",1); show();
     now+=61000; lunet_selftest_scan(none); assert(!lunet_selftest_active()); housekeeping_task_kb(); assert((eeprom&0xFF)==0x4D&&!typed[0]); keyboard_post_init_kb(); assert(!lunet_selftest_active());
     // without a display the result is typed
     lunet_selftest_scan(none); plugged=0; assert(!key(LN_TEST)); assert(lunet_selftest_active()); lunet_selftest_scan(none); now+=61000; lunet_selftest_scan(none); housekeeping_task_kb(); puts(typed); assert(strstr(typed,"RIGHT HALF - CABLE F1."));

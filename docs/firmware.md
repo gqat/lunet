@@ -4,7 +4,7 @@
 
 ## Install and remap
 
-Download the `.uf2` file from the [latest release](https://github.com/gqat/lunet/releases/latest). To flash, hold **BOOT** while plugging in USB and copy the file onto the `RPI-RP2` drive.
+Download the `.uf2` file from the [latest release](https://github.com/gqat/lunet/releases/latest). To flash, hold **BOOT** while plugging in the USB cable and copy the file onto the `RPI-RP2` drive.
 
 | Variant | For |
 |---|---|
@@ -22,6 +22,13 @@ To remap any key or the encoder without recompiling, use the `vial` variant with
 
 ![Keymap](img/keymap.svg)
 
+```text
+Tab    Q  W  E  R  T  Play  |  Y  U  I  O  P  [
+Ctrl   A  S  D  F  G  Esc   |  H  J  K  L  ;  '
+Shift  Z  X  C  V  B        |  N  M  ,  .  /  Shift
+          Del  Space  Win   |  Alt  Enter  Backspace
+```
+
 The outer column carries Tab, Ctrl, and Shift on the left, and `[`, `'`, and Shift on the right. With the computer set to ABNT2, `[`, `'`, and `;` become `´`, `~`, and `ç`, so all accents are on the base layer.
 
 **Home row mods.** A tap on `A S D F` or `J K L ;` types the letter. A hold gives a modifier:
@@ -30,7 +37,7 @@ The outer column carries Tab, Ctrl, and Shift on the left, and `[`, `'`, and Shi
 |---|---|---|---|---|
 | Hold | Win | Alt | Ctrl | Shift |
 
-Hold for 200 ms, or hold and tap a key on the other hand. For a key on the same hand, wait the 200 ms first. In the middle of fast typing, Win, Alt, and Ctrl come out as letters: pause briefly (120 ms) before holding them. Shift needs no pause.
+A hold counts after 200 ms, or as soon as you tap a key on the other hand. For a key on the same hand, wait the full 200 ms. In the middle of fast typing, Win, Alt, and Ctrl come out as letters: pause about 120 ms after the last letter before holding them. Shift needs no pause.
 
 **Layers.** Hold a thumb key:
 
@@ -71,7 +78,7 @@ The drawings are plain text in [`art.h`](../firmware/qmk/lunet/art.h), one chara
 
 <p align="center"><img src="img/selftest.svg" alt="Self-test on the display: map of the contacts while testing, and the part to check" width="100%"></p>
 
-The first time the keyboard is powered with a display, it shows a map of all contacts. Press every key once and turn the knob: each contact fills in. When you stop, the display names what is missing and the part to check, such as `SW5 L / CHECK D5`, `RIGHT ROW2 / JP2`, or `SHORT LEFT / SW2 SW3`. It is a strong hint, not a certainty: a cold joint anywhere on that path gives the same symptom.
+The first time the keyboard is powered with a display, it shows a map of all contacts. Press every key once and turn the knob: each contact fills in. When you stop, the display names the fault and the part to check, such as `SW5 L / CHECK D5`, `RIGHT ROW2 / JP2`, or `SHORT LEFT / SW2 SW3`. It is a strong hint, not a certainty: a cold joint anywhere on that path gives the same symptom.
 
 The test ends by itself when everything works. To leave earlier, hold any key for 2 seconds. To run it again, hold **Win** and press **B**. Without a display, open a text editor first: the keyboard types the result.
 

@@ -27,16 +27,16 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 | 查找装配故障 | 组装指南未涉及 | 在 Vial 中逐键测试 | **自检指出需要检查的元件** |
 | 免编译改键 | VIA 与 Vial | Vial | **VIA 或 Vial** |
 
-其他项目的数据来自 Corne 的[仓库](https://github.com/foostan/crkbd)、[v4 组装指南](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md)和[固件页面](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md)，以及 Cheapino 的[仓库](https://github.com/tompi/cheapino)和 [v2 组装指南](https://tompi.github.io/cheapino/doc/buildguide_v2.html)（2026 年 12 月查阅）。显示屏、保护器件和列错位读自各项目的 KiCad PCB 文件。
+其他项目的数据来自 Corne 的[仓库](https://github.com/foostan/crkbd)、[v4 组装指南](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md)和[固件页面](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md)，以及 Cheapino 的[仓库](https://github.com/tompi/cheapino)和 [v2 组装指南](https://tompi.github.io/cheapino/doc/buildguide_v2.html)（2026 年 12 月查阅）。显示屏、保护器件和列错位取自各项目的 KiCad PCB 文件。
 
-以下情况请选别的键盘：不想焊贴片元件；想要经过实际使用验证的设计（Lunet 还没有原型）；想要矮轴（Corne 有 [Choc 版本](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)）；或需要无线（Lunet 仅支持有线）。
+以下情况请选别的键盘：想要完全不需要焊接的键盘；想要经过实际使用验证的设计（Lunet 还没有原型）；想要矮轴（Corne 有 [Choc 版本](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)）；或需要无线（Lunet 仅支持有线）。
 
 **为什么使用 74HC138？** 一根网线有 8 根芯线，而右手侧需要 7 列按键、3 行以及旋钮编码器。Lunet 用 3 根线选择列、3 根线回传行信号、2 根线给译码器供电；旋钮编码器直接占用第 8 列，无需额外芯线。显示屏在两次扫描之间借用其中两根选择线作为 SDA 与 SCL：扫描顺序每次只改变一根线，不会形成 I2C 命令。
 
 ## 测试覆盖范围
 
 - ERC、DRC 以及原理图与 PCB 一致性检查均无报错、无悬空未连网络。
-- 测试程序直接解析 KiCad 网表，对左右两半、互联线缆和译码器进行仿真，并运行实际的 `matrix.c`：共完成 195,630 次扫描，覆盖 1 至 4 个触点同时触发的全部组合，无鬼键，扫描与显示屏互不干扰。
+- 测试程序直接解析 KiCad 网表，对左右两半、互联线缆和译码器进行仿真，并运行实际的 `matrix.c`：共完成 195,631 次扫描，覆盖 1 至 4 个触点同时触发的全部组合，无鬼键，扫描与显示屏互不干扰。
 - 自检功能通过 33 种模拟装配故障验证，每一种都必须指出正确的元件。
 - `tools/check_fit.py` 检查每一半是否有裸露焊盘位于金属外壳下方，焊点位于轴体下方，或外壳螺柱碰到焊点；共用 PCB 时 DRC 无法发现这些问题。
-- 每次修改硬件，GitHub 都会重复上述检查；每次修改固件，都会重新编译并测试。
+- 每次修改硬件，GitHub 都会运行 PCB 检查；每次修改固件，都会重新编译并测试。

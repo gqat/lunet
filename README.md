@@ -4,7 +4,7 @@ A split keyboard with 44 keys, a knob and a small display. One RP2040-Zero, on t
 
 **English** · [Português](README.pt-BR.md) · [简体中文](README.zh-CN.md)
 
-![Both halves of the Lunet on a grey bench, joined by a yellow network cable](docs/img/hero.jpg)
+![Both halves of the Lunet on a grey surface, joined by a yellow network cable](docs/img/hero.jpg)
 
 > [!IMPORTANT]
 > Nobody has built a Lunet yet. Revision 3.3 passes the electrical, mechanical and firmware checks, and the pictures on this page are renders of the real CAD files. If you order boards now, you are building the first ones. [Tell us how it went](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
@@ -13,7 +13,7 @@ A split keyboard with 44 keys, a knob and a small display. One RP2040-Zero, on t
 
 ## Layout
 
-![Top view with the size of the case, the key pitch and the column stagger](docs/img/layout.jpg)
+![Top view. Each half is 140 mm wide and 107 mm deep. From the pinky to the inner index column, the keys sit 15, 15, 6, 0, 6 and 9 mm below the middle finger. Key pitch 19.05 mm](docs/img/layout.jpg)
 
 Each half has three rows of six and three thumb keys. The left half has two more keys on the inside, and the right half has the knob and the display there. The columns follow the length of the fingers: the middle finger sits 15 mm above the pinky.
 
@@ -26,7 +26,7 @@ To feel the layout before buying anything, print the [paper template](docs/layou
 | Knob | EC11 encoder with a button |
 | Case | 3D-printed, 7 M2 screws per half. Optional 10° wedges and a recess for a magnetic ring |
 | Firmware | QMK, with VIA or Vial |
-| Cost | about US$ 112 to 131 for one, soldered by hand, with switches and keycaps ([breakdown](docs/assembly.md#estimated-cost)) |
+| Cost | about US$ 112 to 131 for one, soldered by hand, with switches and keycaps, at Brazilian retail prices in December 2026 ([breakdown](docs/assembly.md#estimated-cost)) |
 
 ![The display, the knob and the cable on the right half](docs/img/corner.jpg)
 
@@ -38,13 +38,15 @@ The display shows a cat that sleeps while you type. It wakes up for Caps Lock an
 
 Press every key once and turn the knob. If something is missing, the display names the part to check. Without a display, the keyboard types the answer into a text editor. A cold joint elsewhere on the same path gives the same symptom, so take it as a strong hint.
 
+JP3 is a solder jumper: two pads you join with a drop of solder. The three jumpers are closed only on the right half.
+
 ## One board for both halves
 
 ![The two faces of the same board: left half and right half](docs/img/boards.jpg)
 
 The board is reversible: turn it over and it is the other half. Five boards, the usual minimum order, make two keyboards and leave one spare.
 
-All the surface-mount parts, key diodes included, sit on one face, so a factory can fit them. They can also be soldered by hand, and the key diodes can be ordinary ones with leads. The [files for JLCPCB](hardware/fabrication) are ready, but have not been tried in an order.
+All the surface-mount parts, key diodes included, sit on one face, so a factory can fit them. They can also be soldered by hand, and the key diodes can be ordinary ones with leads. The [files for JLCPCB](hardware/fabrication) are ready, but have not been used in a real order yet.
 
 ## Keymap
 
@@ -84,7 +86,7 @@ The [firmware manual](docs/firmware.md) has the layers, the knob, the display an
 | Low-profile version | yes | no | no |
 | Built and in use | for years | yes | not yet |
 
-Pick a Corne if you want something proven, low-profile or with almost no soldering. Lunet has no wireless version. The [full comparison](docs/comparison.md) has the sources, and [design decisions](docs/design-decisions.md) says why each part is there.
+Pick a Corne if you want something proven, low-profile, or with almost no soldering. The [full comparison](docs/comparison.md) has the sources, and [design decisions](docs/design-decisions.md) says why each part is there.
 
 ## In this repository
 
@@ -95,7 +97,7 @@ Pick a Corne if you want something proven, low-profile or with almost no solderi
 | [`case`](case) | parametric model and STL files |
 | [`tools`](tools) | the scripts that generate the board, the case and these pictures from [`design.py`](tools/design.py) |
 
-What changed in each version is in the [changelog](CHANGELOG.md). To help, read [how to contribute](CONTRIBUTING.md).
+What changed in each version is in the [changelog](CHANGELOG.md). To contribute, read [the guide](CONTRIBUTING.md).
 
 ## Credits
 

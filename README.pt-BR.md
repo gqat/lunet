@@ -4,16 +4,16 @@ Um teclado split de 44 teclas, com um botão giratório e um display pequeno. Um
 
 [English](README.md) · **Português** · [简体中文](README.zh-CN.md)
 
-![As duas metades do Lunet numa bancada cinza, ligadas por um cabo de rede amarelo](docs/img/hero.jpg)
+![As duas metades do Lunet sobre um fundo cinza, ligadas por um cabo de rede amarelo](docs/img/hero.jpg)
 
 > [!IMPORTANT]
-> Ninguém montou um Lunet ainda. A revisão 3.3 passa nas verificações elétricas, mecânicas e de firmware, e as imagens desta página são renders dos arquivos reais do projeto. Se você pedir as placas agora, vai montar as primeiras. [Conte como foi](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
+> Ninguém montou um Lunet ainda. A revisão 3.3 passa nas verificações elétricas, mecânicas e de firmware, e as imagens desta página são renders dos arquivos CAD reais. Se você pedir as placas agora, vai montar as primeiras. [Conte como foi](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
 
 [Guia de montagem](docs/assembly.pt-BR.md) · [Gerbers](hardware/fabrication/lunet-gerbers.zip) · [Lista de peças](docs/bom.csv) · [Firmware](https://github.com/gqat/lunet/releases/latest) · [Case](case/stl) · [Esquemático](docs/schematic.pdf) · [Placa no navegador](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
 
 ## Layout
 
-![Vista de cima com o tamanho do case, a distância entre teclas e o desnível das colunas](docs/img/layout.jpg)
+![Vista de cima. Cada metade tem 140 mm de largura e 107 mm de profundidade. Do mindinho à coluna interna do indicador, as teclas ficam 15, 15, 6, 0, 6 e 9 mm abaixo do dedo médio. Passo das teclas de 19,05 mm](docs/img/layout.jpg)
 
 Cada metade tem três fileiras de seis teclas e três teclas de polegar. A esquerda tem mais duas teclas na parte de dentro, e a direita tem ali o botão giratório e o display. As colunas acompanham o comprimento dos dedos: a do dedo médio fica 15 mm acima da do mindinho.
 
@@ -26,7 +26,7 @@ Para sentir o layout antes de comprar qualquer coisa, imprima o [gabarito em pap
 | Botão giratório | encoder EC11 que também aperta |
 | Case | impresso em 3D, 7 parafusos M2 por metade. Calços de 10° opcionais e encaixe para anel magnético |
 | Firmware | QMK, com VIA ou Vial |
-| Custo | cerca de R$ 633 a 739 para um, soldado à mão, com switches e keycaps ([detalhes](docs/assembly.pt-BR.md#custo-estimado)) |
+| Custo | cerca de R$ 633 a 739 para um, soldado à mão, com switches e keycaps, a preços do varejo brasileiro em dezembro de 2026 ([detalhes](docs/assembly.pt-BR.md#custo-estimado)) |
 
 ![O display, o botão giratório e o cabo na metade direita](docs/img/corner.jpg)
 
@@ -37,6 +37,8 @@ O display mostra um gato que dorme enquanto você digita. Ele acorda com o Caps 
 ![O display mostra RIGHT ROW3, JP3, e uma linha leva ao jumper JP3 na placa](docs/img/selftest.svg)
 
 Aperte cada tecla uma vez e gire o botão. Se faltar algo, o display diz qual peça conferir. Sem display, o teclado digita a resposta num editor de texto. Uma solda fria em outro ponto do mesmo caminho dá o mesmo sintoma, então trate como uma pista forte.
+
+O JP3 é um jumper de solda: dois contatos que você une com um pingo de solda. Os três jumpers são fechados só na metade direita.
 
 ## Uma placa para as duas metades
 

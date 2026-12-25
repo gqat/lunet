@@ -2,6 +2,11 @@
 
 The first two numbers follow the PCB revision printed on the board; the third changes with the firmware, files or documentation only.
 
+## Unreleased
+
+- Shorter README. The firmware manual, the full comparison and the cost table are now separate pages in `docs/`.
+- New pictures, all made from the CAD files.
+
 ## 3.3.0
 
 New PCB, routed again. Do not mix its files with those of 3.2. The case is the same.

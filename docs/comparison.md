@@ -36,7 +36,7 @@ Choose another keyboard if you want a keyboard that needs no soldering, want a d
 ## What the tests cover
 
 - ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
-- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,630 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
+- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,631 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
 - The self-test is checked against 33 simulated build faults: each one must name the right part.
 - `tools/check_fit.py` checks each half for bare pads under metal bodies, solder under the switches, and case standoffs touching solder, which DRC cannot see on a shared PCB.
-- GitHub repeats these checks on every change to the hardware, and compiles and tests the firmware on every change to it.
+- GitHub runs the board checks on every hardware change, and compiles and tests the firmware on every firmware change.

@@ -85,9 +85,9 @@ M["clear"]=mat("clear",(.9,.93,.95),.12); M["clear"].node_tree.nodes["Principled
 M["black"]=mat("black",(.002,.002,.003),1); M["black"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=0
 M["gold"]=mat("gold",srgb("D9A441"),.3,1)
 UPC,UPL,USW,UCAP=40,74,96,132   # how far each layer rises in the exploded view
-def skin(o,left):
+def skin(o,left,kind="skin"):
     """applies the board render (build/skin-*.png, no background) to the top side"""
-    f=ROOT/f"build/skin-{'F' if left else 'B'}.png"
+    f=ROOT/f"build/{kind}-{'F' if left else 'B'}.png"
     if not f.exists(): return
     m=mat("skin",(0,0,0),.5); t=m.node_tree.nodes.new("ShaderNodeTexImage"); t.image=bpy.data.images.load(str(f)); p=m.node_tree.nodes["Principled BSDF"]; m.node_tree.links.new(t.outputs["Color"],p.inputs["Base Color"]); m.node_tree.links.new(t.outputs["Alpha"],p.inputs["Alpha"])   # the holes are see-through
     me=o.data; me.materials.append(m); uv=me.uv_layers.new(name="uv"); xs=[v.co.x for v in me.vertices]; ys=[v.co.y for v in me.vertices]; x0,x1,y0,y1=min(xs),max(xs),min(ys),max(ys)
@@ -199,7 +199,7 @@ elif SCENE=="pcb":
     for left,sg in ((True,1),(False,-1)):
         pts=json.load(open(ROOT/"build/outline.json")); b=bmesh.new(); f=b.faces.new([b.verts.new((sg*(x-50.5),38-y,0)) for x,y in pts]); g=bmesh.ops.extrude_face_region(b,geom=[f])
         bmesh.ops.translate(b,vec=(0,0,1.6),verts=[v for v in g["geom"] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(b,faces=b.faces)
-        me=bpy.data.meshes.new("pcb"); b.to_mesh(me); o=obj("pcb",me,M["pcb"]); skin(o,left); o.location=(-sg*78,0,.4); o.rotation_euler.z=math.radians(-sg*4)
+        me=bpy.data.meshes.new("pcb"); b.to_mesh(me); o=obj("pcb",me,M["pcb"]); skin(o,left,"flat"); o.location=(-sg*78,0,.4); o.rotation_euler.z=math.radians(-sg*4)
     stage((0,0,0),1500,90,ortho=335)
 elif SCENE=="explode":
     o=half(True,ex=1); o.matrix_world=Matrix.Rotation(math.radians(20),4,'Z')@Matrix.Translation((-48.5,40,0)); stage((26,0,64),660,27,0)
