@@ -26,6 +26,9 @@ New PCB, routed again. Do not mix its files with those of 3.2. The case is the s
 
 - Factory assembly: U2, D25 and D26 had a rotation that JLCPCB reads differently from KiCad, and the solder paste layers were missing from the Gerbers.
 - Assembly guide: list of tools, direction of every SMD part, how to test the inner sockets, and the first power-on without a display.
+- Assembly guide: the socket of SW22 and the pin header of the controller overlap by about 0.5 mm. The guide now says where to file the header. This also applies to 3.2.
+- Flashing another variant of the same release kept the keymap of the previous one.
+- Solder paste openings of the switch sockets removed: on the right half they fell under the switches.
 
 ### Removed
 

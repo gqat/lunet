@@ -8,7 +8,7 @@ A part stays only if it does something the keyboard would miss, at a fair price 
 |---|---|---|---|
 | OLED display | **keep, optional** | It shows the self-test, the layer and Caps Lock, and uses no extra wire. The knob next to it already needs the space | about 5% of the price. After a few weeks many people stop looking at it, so nothing depends on it: without a display the self-test types its result |
 | Encoder | **keep** | Volume, scroll, tabs and screen brightness without a layer. It uses the free eighth column of the decoder | insulating tape under its body |
-| Two inner keys, left only | **keep, may be left empty** | They use the same free column. On the right, that space is the encoder | they sit over the controller, which has to go underneath |
+| Two inner keys, left only | **keep, may be left empty** | They use the same free column. On the right, that space is the encoder | they sit over the controller, which has to go underneath, and the socket of SW22 needs 0.6 mm filed off the pin header. Moving the controller does not solve it: 0.7 mm to the left puts the pins of the other side under the switch |
 | One controller and an RJ45 cable | **keep** | Half the controllers, one firmware to flash. The plug locks, and does not short its contacts while being pulled out, as TRRS does | it looks like Ethernet and is not. The board says so on both faces |
 | 74HC138 decoder | **keep** | Eight columns through three wires, with one diode per key and no ghosting | one SOIC-16 to solder |
 | Key diodes | **changed in 3.3** | Each position takes a diode with leads or an SMD one. Before, a factory could not fit them, and SMD only would have taken the easy part from hand builders | the board was routed again |

@@ -195,7 +195,7 @@ Brazilian retail prices in December 2026, converted at USD 1 = R$ 5.66. One keyb
 | **Total, one keyboard** | **633 to 739** | **112 to 131** |
 | **Per keyboard, building two from the same PCB batch** | **545 to 598** | **96 to 106** |
 
-A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare. The two-keyboard figure splits the PCB cost in half and counts everything else, shipping included, once per keyboard. The [bill of materials](docs/bom.csv) separates researched prices from estimates.
+A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare. The two-keyboard figure splits the PCB cost in half and counts everything else, shipping included, once per keyboard. All of this is for soldering by hand: factory assembly is a separate order for each half, with its own boards and fees. The [bill of materials](docs/bom.csv) separates researched prices from estimates.
 
 </details>
 

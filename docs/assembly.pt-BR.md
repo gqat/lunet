@@ -21,7 +21,7 @@ O F1 é obrigatório: a alimentação do cabo passa por ele. D25 e D26 protegem 
 
 ## Antes de pedir as peças
 
-- **Ferramentas:** ferro de solda de ponta fina, solda, fluxo, pinça, alicate de corte rente, multímetro, fita Kapton e chave PH0 com haste de até 3 mm de largura.
+- **Ferramentas:** ferro de solda de ponta fina, solda, fluxo, pinça, alicate de corte rente, lima chata pequena, multímetro, fita Kapton e chave PH0 com haste de até 3 mm de largura.
 - **Encaixe do USB:** imprima `lunet_test_usb.stl` (2 g) e teste o seu cabo antes de imprimir o case inteiro.
 - **Teste o tamanho no papel:** imprima [`layout-1-1.pdf`](layout-1-1.pdf) em 100% e confira a régua de 100 mm.
 - **RJ45:** 8P8C, 90°, THT, padrão Amphenol 54602 / Ninigi GE: duas fileiras de 4 pinos a 2,54 mm e dois pinos-guia de 3,2 mm de diâmetro, com 11,43 mm entre centros. Modelos com LED não servem. Prefira o de plástico, sem blindagem.
@@ -40,7 +40,7 @@ O F1 é obrigatório: a alimentação do cabo passa por ele. D25 e D26 protegem 
 5. **Solde o J1 (RJ45)** em cima, nas duas metades, com a abertura para fora, e faça o [teste com multímetro](#teste-com-multímetro). Faça agora: depois o controlador esconde os contatos.
 6. **Esquerda, RP2040-Zero:** fica **embaixo** da placa, sob SW22 e SW23, com o USB virado para a borda de cima e a **face dos componentes (conector USB, botões BOOT e RESET) virada para fora da placa**, para o fundo do case. O lado liso do módulo fica voltado para a placa. Olhando a placa por baixo, com a borda de cima longe de você, o pino 5V do módulo fica em cima à esquerda e o GP0 em cima à direita.
    1. Solde antes os soquetes de SW22 e SW23 e teste: com um switch encaixado, o multímetro apita entre os dois contatos só enquanto você aperta. Depois o módulo cobre os dois.
-   2. Solde no módulo duas barras de pinos 1x9 (laterais) e uma 1x2 (GP9 e GP10, na borda oposta ao USB). **O lado curto do pino (3 mm) vai no módulo.** O lado longo atravessa a placa e é aparado. Se inverter, os pinos sobram abaixo do módulo e passam dos 7,6 mm livres do case. O plástico da barra fica entre o módulo e a placa e serve de espaçador. **Nunca monte o módulo rente à placa:** mesmo com o espaçador, sobra só cerca de 0,7 mm entre ele e os soquetes.
+   2. Solde no módulo duas barras de pinos 1x9 (laterais) e uma 1x2 (GP9 e GP10, na borda oposta ao USB). **O lado curto do pino (3 mm) vai no módulo.** O lado longo atravessa a placa e é aparado. Se inverter, os pinos sobram abaixo do módulo e passam dos 7,6 mm livres do case. O plástico da barra fica entre o módulo e a placa e serve de espaçador. **Nunca monte o módulo rente à placa:** mesmo com o espaçador, sobra só cerca de 0,7 mm entre ele e os soquetes. **Lixe 0,6 mm do plástico junto aos pinos GP2 a GP6, no lado voltado para o meio do módulo:** o soquete da SW22 precisa desse espaço (0,55 mm pelos desenhos). Antes de soldar, a barra precisa assentar plana na placa. Não é preciso se a SW22 ficar vazia e sem soquete.
    3. **Confira antes de soldar na placa:** o pino 5V do módulo está sobre o pad **quadrado**, o GP0 está sobre o pad marcado **GP0**, e você enxerga os botões BOOT e RESET. A placa traz as marcas `5V`, `GND`, `3V3`, `GP0`, `USB` e `PARTS FACE OUT` (componentes para fora).
    4. Solde e corte rente os pinos que passarem para a face de cima, onde ficam as teclas.
 7. **Direita, encoder:** ponha um pedaço de fita isolante (Kapton) sob o corpo e solde em cima, incluindo as duas abas laterais.

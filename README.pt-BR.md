@@ -195,7 +195,7 @@ Preços do varejo brasileiro em dezembro de 2026, convertidos com o dólar a R$ 
 | **Total, um teclado** | **633 a 739** | **112 a 131** |
 | **Por teclado, montando dois com o mesmo lote de placas** | **545 a 598** | **96 a 106** |
 
-Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para dois divide as placas ao meio e conta todo o resto, fretes incluídos, uma vez por teclado. A [lista de materiais](docs/bom.csv) separa o que foi pesquisado do que é estimativa.
+Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para dois divide as placas ao meio e conta todo o resto, fretes incluídos, uma vez por teclado. Tudo isso é para montagem à mão: a montagem na fábrica é um pedido para cada metade, com placas e taxas próprias. A [lista de materiais](docs/bom.csv) separa o que foi pesquisado do que é estimativa.
 
 </details>
 
