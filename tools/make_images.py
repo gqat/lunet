@@ -116,11 +116,11 @@ if (ROOT/"build/top.png").exists():
     save(im,"layout")
 if (ROOT/"build/explode.png").exists():
     im=Image.open(ROOT/"build/explode.png").convert("RGB"); d,f=lettering(im,40); u=im.width/800
-    for t,x,y in (("Keycaps",522,118),("Switches",522,240),("Switch plate",522,305),("Board, with the connector",522,365),("Controller",617,425),("Case",522,520)): d.text((x*u+14,y*u-24),t,font=f,fill=INK)
+    for t,x,y in (("Keycaps",522,118),("Switches",522,240),("Switch plate",522,305),("Board, with the connector",522,365),("Controller, under\nthe inner keys",617,425),("Case",522,520)): d.text((x*u+14,y*u-24),t,font=f,fill=INK)
     save(im.crop((0,0,im.width,round(im.height*.92))),"exploded",1500)
 if (ROOT/"build/pcb.png").exists():
     im=Image.open(ROOT/"build/pcb.png").convert("RGB"); d,f=lettering(im,38)
     for t,x in (("Left half",.232),("Right half",.768)): d.text((im.width*x-d.textlength(t,f)/2,im.height*.9),t,font=f,fill=INK)
     save(im.crop((0,round(im.height*.1),im.width,im.height)),"boards",1600)
-for a,n in (("hero","hero"),("corner","corner")):
-    if (ROOT/f"build/{a}.png").exists(): save(Image.open(ROOT/f"build/{a}.png"),n,2000 if a=="hero" else 1600)
+if (ROOT/"build/hero.png").exists(): im=Image.open(ROOT/"build/hero.png"); save(im.crop((0,round(im.height*.11),im.width,im.height)),"hero",2000)
+if (ROOT/"build/corner.png").exists(): save(Image.open(ROOT/"build/corner.png"),"corner",1600)

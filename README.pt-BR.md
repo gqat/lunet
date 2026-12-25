@@ -15,7 +15,7 @@ Um teclado split de 44 teclas, com um botão giratório e um display pequeno. Um
 
 ![Vista de cima. Cada metade tem 140 mm de largura e 107 mm de profundidade. Do mindinho à coluna interna do indicador, as teclas ficam 15, 15, 6, 0, 6 e 9 mm abaixo do dedo médio. Passo das teclas de 19,05 mm](docs/img/layout.jpg)
 
-Cada metade tem três fileiras de seis teclas e três teclas de polegar. A esquerda tem mais duas teclas na parte de dentro, e a direita tem ali o botão giratório e o display. As colunas acompanham o comprimento dos dedos: a do dedo médio fica 15 mm acima da do mindinho.
+Cada metade mede 140 × 107 mm e tem três fileiras de seis teclas e três teclas de polegar. A esquerda tem mais duas teclas na parte de dentro, e a direita tem ali o botão giratório e o display. As colunas acompanham o comprimento dos dedos: a do dedo médio fica 15 mm acima da do mindinho.
 
 Para sentir o layout antes de comprar qualquer coisa, imprima o [gabarito em papel](docs/layout-1-1.pdf) em 100% e ponha as mãos nele.
 
@@ -24,7 +24,7 @@ Para sentir o layout antes de comprar qualquer coisa, imprima o [gabarito em pap
 | Switches | MX, em soquetes hotswap, a 19,05 mm um do outro |
 | Display | OLED de 0,49", 64 × 32. Opcional |
 | Botão giratório | encoder EC11 que também aperta |
-| Case | impresso em 3D, 7 parafusos M2 por metade. Calços de 10° opcionais e encaixe para anel magnético |
+| Case | impresso em 3D, 7 parafusos M2 por metade. Calços opcionais de 10° inclinam as metades para fora, e um rebaixo recebe um anel magnético para suporte |
 | Firmware | QMK, com VIA ou Vial |
 | Custo | cerca de R$ 633 a 739 para um, soldado à mão, com switches e keycaps, a preços do varejo brasileiro em dezembro de 2026 ([detalhes](docs/assembly.pt-BR.md#custo-estimado)) |
 
@@ -36,9 +36,9 @@ O display mostra um gato que dorme enquanto você digita. Ele acorda com o Caps 
 
 ![O display mostra RIGHT ROW3, JP3, e uma linha leva ao jumper JP3 na placa](docs/img/selftest.svg)
 
-Aperte cada tecla uma vez e gire o botão. Se faltar algo, o display diz qual peça conferir. Sem display, o teclado digita a resposta num editor de texto. Uma solda fria em outro ponto do mesmo caminho dá o mesmo sintoma, então trate como uma pista forte.
+O teste começa na primeira vez que você conecta um teclado com display. Aperte cada tecla uma vez e gire o botão. Se faltar algo, o display diz qual peça conferir. Sem display, o teclado digita a resposta num editor de texto: abra um, segure Win e toque em B. Uma solda fria em outro ponto do mesmo caminho dá o mesmo sintoma, então trate como uma pista forte.
 
-O JP3 é um jumper de solda: dois contatos que você une com um pingo de solda. Os três jumpers são fechados só na metade direita.
+O JP3 é um jumper de solda: dois contatos que você une com um pingo de solda. Os três jumpers ligam as fileiras de teclas ao cabo. Una-os na metade direita, em que eles ficam na face de baixo, e deixe-os abertos na esquerda.
 
 ## Uma placa para as duas metades
 
@@ -70,7 +70,7 @@ O [manual do firmware](docs/firmware.pt-BR.md) explica as camadas, o botão gira
 2. Peça as placas e reúna as [peças](docs/bom.csv).
 3. Imprima o [case](case/stl).
 4. Siga o [guia de montagem](docs/assembly.pt-BR.md). A ordem importa: o controlador fica embaixo das duas teclas internas.
-5. Copie o firmware para o controlador e ligue as metades com um cabo de rede direto, que é o tipo comum.
+5. Copie o firmware para o controlador e ligue as metades com um cabo de rede direto, o tipo comum: os fios coloridos seguem a mesma ordem nos dois conectores.
 
 > [!CAUTION]
 > O conector é o mesmo da Ethernet, mas isto não é Ethernet. Nunca ligue uma metade em roteador, switch ou tomada de rede.

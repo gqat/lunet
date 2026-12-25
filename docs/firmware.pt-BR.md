@@ -9,7 +9,7 @@ Baixe o arquivo `.uf2` na [versão mais recente](https://github.com/gqat/lunet/r
 | Variante | Para |
 |---|---|
 | `default` | computador em layout americano, editável no [VIA](https://usevia.app) |
-| `vial` | a mesma, editável no [Vial](https://get.vial.today), que não pede arquivo extra |
+| `vial` | o mesmo, editável no [Vial](https://get.vial.today), que não pede arquivo extra |
 | `abnt2` | computador em Português (Brasil ABNT2): os símbolos da camada NUM e a `/` saem certos, e `"`, `'` e `;` ficam na coluna externa da NUM. Editável no VIA |
 
 Para entrar no modo de gravação pelo teclado, segure **Win + Q** por 2 segundos. Um toque rápido não faz nada.
@@ -37,7 +37,7 @@ A coluna externa traz Tab, Ctrl e Shift na esquerda e `[`, `'` e Shift na direit
 |---|---|---|---|---|
 | Segurando | Win | Alt | Ctrl | Shift |
 
-Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da mesma mão, espere os 200 ms antes. No meio da digitação rápida, Win, Alt e Ctrl saem como letra: faça uma pausa curta (120 ms) antes de segurar. O Shift não precisa de pausa.
+Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da mesma mão, espere os 200 ms antes. No meio da digitação rápida, Win, Alt e Ctrl saem como letra: pare cerca de 120 ms depois da última letra antes de segurar. O Shift não precisa de pausa.
 
 **Camadas.** Segure uma tecla do polegar:
 

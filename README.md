@@ -15,7 +15,7 @@ A split keyboard with 44 keys, a knob and a small display. One RP2040-Zero, on t
 
 ![Top view. Each half is 140 mm wide and 107 mm deep. From the pinky to the inner index column, the keys sit 15, 15, 6, 0, 6 and 9 mm below the middle finger. Key pitch 19.05 mm](docs/img/layout.jpg)
 
-Each half has three rows of six and three thumb keys. The left half has two more keys on the inside, and the right half has the knob and the display there. The columns follow the length of the fingers: the middle finger sits 15 mm above the pinky.
+Each half measures 140 × 107 mm and has three rows of six and three thumb keys. The left half has two more keys on the inside, and the right half has the knob and the display there. The columns follow the length of the fingers: the middle finger sits 15 mm above the pinky.
 
 To feel the layout before buying anything, print the [paper template](docs/layout-1-1.pdf) at 100% and put your hands on it.
 
@@ -24,7 +24,7 @@ To feel the layout before buying anything, print the [paper template](docs/layou
 | Switches | MX, in hotswap sockets, 19.05 mm apart |
 | Display | 0.49" OLED, 64 × 32. Optional |
 | Knob | EC11 encoder with a button |
-| Case | 3D-printed, 7 M2 screws per half. Optional 10° wedges and a recess for a magnetic ring |
+| Case | 3D-printed, 7 M2 screws per half. Optional 10° wedges tilt the halves outwards, and a recess takes a magnetic ring for a stand |
 | Firmware | QMK, with VIA or Vial |
 | Cost | about US$ 112 to 131 for one, soldered by hand, with switches and keycaps, at Brazilian retail prices in December 2026 ([breakdown](docs/assembly.md#estimated-cost)) |
 
@@ -36,9 +36,9 @@ The display shows a cat that sleeps while you type. It wakes up for Caps Lock an
 
 ![The display reads RIGHT ROW3, JP3, and a line leads to jumper JP3 on the board](docs/img/selftest.svg)
 
-Press every key once and turn the knob. If something is missing, the display names the part to check. Without a display, the keyboard types the answer into a text editor. A cold joint elsewhere on the same path gives the same symptom, so take it as a strong hint.
+The test starts the first time you connect a keyboard with a display. Press every key once and turn the knob. If something is missing, the display names the part to check. Without a display, the keyboard types the answer into a text editor: open one, hold Win and tap B. A cold joint elsewhere on the same path gives the same symptom, so take it as a strong hint.
 
-JP3 is a solder jumper: two pads you join with a drop of solder. The three jumpers are closed only on the right half.
+JP3 is a solder jumper: two pads you join with a drop of solder. The three jumpers connect the key rows to the cable. Join them on the right half, where they end up on the underside, and leave them open on the left.
 
 ## One board for both halves
 
@@ -70,7 +70,7 @@ The [firmware manual](docs/firmware.md) has the layers, the knob, the display an
 2. Order the boards and gather the [parts](docs/bom.csv).
 3. Print the [case](case/stl).
 4. Follow the [build guide](docs/assembly.md). The order matters: the controller goes under the two inner keys.
-5. Copy the firmware onto the controller and join the halves with a straight-through network cable, which is the common kind.
+5. Copy the firmware onto the controller and join the halves with a straight-through network cable, the common kind: the coloured wires are in the same order in both plugs.
 
 > [!CAUTION]
 > The connector is the one used for Ethernet, but this is not Ethernet. Never plug a half into a router, a switch or a wall socket.
