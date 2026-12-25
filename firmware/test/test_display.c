@@ -28,6 +28,7 @@ static void play(const char*name){for(int i=0;i<32;i++,now+=75){last_key=now; ol
 static bool key(uint16_t k){keyrecord_t r={{1}}; last_key=now; bool a=process_record_kb(k,&r); r.event.pressed=0; assert(process_record_kb(k,&r)==a); return a;}
 static uint8_t via(uint8_t cmd,uint8_t id,uint8_t v){uint8_t d[32]={cmd,id_custom_channel,id,v}; via_custom_value_command_kb(d,32); return d[0]==id_unhandled?0xFF:d[3];}
 static bool same(const uint8_t*a){return !memcmp(a,fb,256);}
+static uint32_t variant; static bool keymap_valid=1; uint32_t via_get_layout_options(void){return variant;} void via_eeprom_set_valid(bool v){keymap_valid=v;}
 int main(int n,char**a){ dir=n>1?a[1]:0; static uint8_t cat[256],nav[256],first[256];
     keyboard_post_init_kb(); assert(oled_init_kb(OLED_ROTATION_0)==OLED_ROTATION_0);
     oled_task_kb(); assert(bright==255); memcpy(cat,fb,256); play("cat"); oled_task_kb(); assert(same(cat));   // the loop closes
@@ -48,6 +49,8 @@ int main(int n,char**a){ dir=n>1?a[1]:0; static uint8_t cat[256],nav[256],first[
     via(id_custom_set_value,2,40); oled_task_kb(); assert(bright==40);
     via(id_custom_save,0,0); via(id_custom_set_value,2,99); keyboard_post_init_kb(); assert(via(id_custom_get_value,2,0)==40);
     assert(via(0x55,1,0)==0xFF);
+    // the keymap saved by the same variant is kept, the one of another variant is not
+    variant=VIA_EEPROM_LAYOUT_OPTIONS_DEFAULT; via_init_kb(); assert(keymap_valid); variant++; via_init_kb(); assert(!keymap_valid);
     for(now=0;now<20000;now+=7){last_key=now; caps_=now/900&1; layer_state=now/2300%5<4?1u<<now/2300%5:0; if(now%1700<7)key(KC_F1+now/1700%12); oled_task_kb();} // any order, no crash
     // bootloader: a tap does nothing, 2 s do
     caps_=0; layer_state=0; keyrecord_t boot={{1}}; assert(!process_record_kb(QK_BOOT,&boot)); now+=500; housekeeping_task_kb(); boot.event.pressed=0; process_record_kb(QK_BOOT,&boot); now+=5000; housekeeping_task_kb(); assert(!resets);
