@@ -33,6 +33,6 @@ KICAD_BIN=/usr/bin KICAD_PY=python3 PY=python3 bash tools/check.sh
 
 GitHub runs the same checks on every pull request. A firmware fix should come with a test that fails without it: the tests in `firmware/test/` run the real firmware against a simulated board.
 
-A change in the text of `README.md` or `docs/assembly.md` also goes in the `.pt-BR` and `.zh-CN` versions. If you do not write one of the languages, say so in the pull request.
+A change in the text of `docs/assembly.md` also goes in the `.pt-BR` and `.zh-CN` versions. If you do not write one of the languages, say so in the pull request.
 
 Contributions are published under the licenses of the project: [CERN-OHL-P v2](LICENSE) for hardware and documentation, [GPL-2.0-or-later](firmware/LICENSE) for firmware.

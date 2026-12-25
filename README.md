@@ -7,5 +7,3 @@
 ![The two faces of the same board](docs/img/boards.jpg)
 
 [build](docs/assembly.md) · [firmware](docs/firmware.md) · [paper template](docs/layout-1-1.pdf) · [everything else](docs/about.md)
-
-[português](README.pt-BR.md) · [简体中文](README.zh-CN.md)
