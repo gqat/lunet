@@ -46,13 +46,23 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: {pattern: "lunet-*", merge-multiple: true, path: uf2}
+        with: {pattern: "lunet-*", merge-multiple: true, path: out}
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          ls uf2/*.uf2
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "Lunet $TAG" --generate-notes
-          gh release upload "$TAG" uf2/*.uf2 --clobber
+          ls out/*.uf2
+          V="${TAG#v}"
+          grep -q "\"device_version\": \"$V\"" firmware/qmk/lunet/keyboard.json || { echo "keyboard.json is not at version $V"; exit 1; }
+          awk -v v="$V" '/^## /{p=($2==v);next} p' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "CHANGELOG.md has no section $V"; exit 1; }
+          cp hardware/fabrication/lunet-gerbers.zip firmware/lunet-via.json out/
+          cp docs/schematic.pdf out/lunet-schematic.pdf; cp docs/layout-1-1.pdf out/lunet-layout-1-1.pdf
+          (cd case/stl && zip -q ../../out/lunet-case-stl.zip *.stl)
+          (cd hardware/fabrication && zip -q ../../out/lunet-factory-assembly.zip *.csv)
+          (cd out && sha256sum * > SHA256SUMS.txt)
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "Lunet $TAG" --notes-file notes.md
+          gh release upload "$TAG" out/* --clobber

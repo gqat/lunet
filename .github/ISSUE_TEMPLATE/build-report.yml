@@ -1,0 +1,44 @@
+name: Build report
+description: You built a Lunet (or part of one). Tell what worked, what did not, and what you measured. | Montou um Lunet? | 组装报告
+labels: ["build report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No Lunet has been confirmed working yet, so every report counts, partial ones too. Write in English, Portuguese or Chinese.
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: The revision printed on the PCB and the firmware release and variant.
+      placeholder: PCB rev 3.2, firmware 3.2.1 via
+    validations: {required: true}
+  - type: input
+    id: fab
+    attributes:
+      label: PCB maker and assembly
+      placeholder: JLCPCB, SMD soldered by hand
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: What did you confirm?
+      options:
+        - label: 3V3 and GND are not shorted on either half
+        - label: All 44 keys respond
+        - label: The encoder turns in the right direction, one step per click, and its button works
+        - label: The display works and its image is the right way up
+        - label: The knob does not cover the display
+        - label: The self-test ends with ALL OK
+        - label: The RP2040-Zero fits above the case floor and the USB cable plugs in fully
+        - label: The case closes and the switch plate sits flat
+        - label: Factory assembly placed every part with the right rotation
+  - type: textarea
+    id: parts
+    attributes:
+      label: Parts that fit, and parts that did not
+      description: Brand and link of the RJ45, encoder, display and cable (with its length).
+  - type: textarea
+    id: notes
+    attributes:
+      label: What went wrong or could be clearer?
+      description: Photos help, of the solder side too.

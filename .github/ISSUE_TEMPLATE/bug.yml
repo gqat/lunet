@@ -1,0 +1,22 @@
+name: Problem
+description: Something in the design, firmware, case or documentation is wrong. | Algo errado no projeto | 问题反馈
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Firmware, PCB or schematic, Case, Documentation, Factory files]
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: PCB rev 3.2, firmware 3.2.1 abnt2
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: For a key that does not work, run the self-test (Win + B) and copy what it says.
+    validations: {required: true}
