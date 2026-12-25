@@ -28,7 +28,6 @@ for i in range(11): pins.append((str(i),f"GP{i}",12.7,10.16-2.54*i,180,"bidirect
 CUS={"RP2040_Zero":box("RP2040_Zero","U",pins,10.16,f"{LIB}:RP2040_Zero_THT","Waveshare RP2040-Zero, side pins"),
  "RJ45_Reversible":box("RJ45_Reversible","J",[(str(k),f"E{k}"+(f"/D{10-k}" if k>1 else "") if k<9 else "D1",-12.7,10.16-2.54*(k-1),0,"passive") for k in range(1,10)]+[("SH","SH",-12.7,-12.7,0,"passive")],10.16,f"{LIB}:RJ45_8P8C_Reversible","Reversible RJ45: E=pin with the connector on the left half, D=on the right half")}
 CUS["Encoder_EC11"]=box("Encoder_EC11","ENC",[("A","A",-10.16,5.08,0,"passive"),("C","C",-10.16,0,0,"passive"),("B","B",-10.16,-5.08,0,"passive"),("S1","S1",10.16,5.08,180,"passive"),("S2","S2",10.16,-5.08,180,"passive"),("MP","MP",10.16,0,180,"passive")],7.62,f"{LIB}:Encoder_EC11_Switch","Rotary encoder with button")
-CUS["OLED_I2C"]=box("OLED_I2C","DS",[(str(i+1),n,-10.16,3.81-2.54*i,0,"passive") for i,n in enumerate(("GND","VCC","SCL","SDA"))],7.62,f"{LIB}:OLED_0.49in_64x32_I2C","Display OLED 64x32 I2C")
 (HW/"lib"/f"{LIB}.kicad_sym").write_text('(kicad_symbol_lib (version 20241209) (generator "design_py")\n'+"\n".join(CUS.values())+"\n)\n",encoding="utf8")
 LIBS={}
 def reg(lid):
@@ -140,13 +139,12 @@ c=sym("Device:C","C1","100nF",cx,uy,0,"Capacitor_SMD:C_0805_2012Metric_Pad1.18x1
 pwr("+3V3",*c["1"]); pwr("GND",*c["2"])
 c=sym("Device:C","C2","10uF",cx+15.24,uy,0,"Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",rp=(3,-1.3),vp=(3,1.5))
 pwr("+3V3",*c["1"]); pwr("GND",*c["2"])
-# --- display: splits A0 (SDA) and A1 (SCL) with the column select
-dx,dy=ux+99.06,uy
-text("DISPLAY - RIGHT only (optional)",dx-27.94,uy-25.4)
-p=sym(f"{LIB}:OLED_I2C","DS1","OLED 64x32",dx,dy,0,f"{LIB}:OLED_0.49in_64x32_I2C",rp=(-7,-8.5),vp=(-7,8.5))
-stub(p["3"],"L7",-1); stub(p["4"],"L8",-1)
-wire(p["2"],(p["2"][0]-15.24,p["2"][1])); pwr("+3V3",p["2"][0]-15.24,p["2"][1])
-wire(p["1"],(p["1"][0]-5.08,p["1"][1]),(p["1"][0]-5.08,p["1"][1]-7.62),(p["1"][0]-20.32,p["1"][1]-7.62),(p["1"][0]-20.32,p["1"][1]+12.7)); pwr("GND",p["1"][0]-20.32,p["1"][1]+12.7)
+# --- SW24: the 25th contact of the right half, without a wire of its own
+dx,dy=ux+91.44,uy
+text("PRINT SCREEN KEY - RIGHT only",dx-27.94,uy-25.4)
+p=sym("Switch:SW_Push","SW24","MX (right only)",dx,dy,0,f"{LIB}:SW_MX_Hotswap_Back_1.00u",rp=(-2.5,-3.2),vp=(-2,3),hideval=True)
+stub(p["1"],"ROW2",-1); wire(p["2"],(p["2"][0]+5.08,p["2"][1]),(p["2"][0]+5.08,p["2"][1]+5.08)); pwr("GND",p["2"][0]+5.08,p["2"][1]+5.08)
+note("Ties ROW2 to GND: all eight columns of the row read closed at once,\\nwhich no hand does with keys. The firmware reports it as a key of its own.",dx-27.94,uy+17.78)
 # --- link pull-ups
 rx,ry=287.02,50.8
 RX=0
@@ -179,7 +177,7 @@ for i in range(len(HOLES)):
 note("Right half = same board flipped. Cable pin n lands on net L(10-n):\\nS0 L2>L8, S1 L3>L7, S2 L4>L6 | R0 L2>L8, R1 L3>L7, R2 L4>L6 | 3V3 on pin 5 (after F1), GND on pin 1.",38.1,187.96)
 import datetime
 hdr=f'''(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "{ROOTU}") (paper "A3")
-(title_block (title "{TITLE} - 44-key split keyboard + encoder") (date "{datetime.date.today()}") (rev "{REV}") (comment 1 "One reversible board for both halves"))
+(title_block (title "{TITLE} - 45-key split keyboard + encoder") (date "{datetime.date.today()}") (rev "{REV}") (comment 1 "One reversible board for both halves"))
 (lib_symbols
 '''
 (HW/f"{NAME}.kicad_sch").write_text(hdr+"\n".join(LIBS.values())+"\n)\n"+"\n".join(O)+'\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no)\n)\n',encoding="utf8")

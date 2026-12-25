@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Images and GIFs for the README. Usage: BPY=python-with-bpy tools/make_media.sh [hero|use|explode]
 set -e; cd "$(dirname "$0")/.."; W="$(cygpath -m "$PWD" 2>/dev/null || pwd)"; BPY="${BPY:-python}"; mkdir -p build/f
-# first run: tools/make_parts_glb.sh (components) and firmware/test/test_display (screens in build/oled)
+# first run: tools/make_parts_glb.sh (components)
 if [ "$1" = hero ]; then
   "$BPY" tools/render.py hero "$W/build/hero.png" 0 1800x820x96 >/dev/null 2>&1
   ffmpeg -v error -y -i build/hero.png -q:v 2 docs/img/render-hero.jpg

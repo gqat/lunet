@@ -17,10 +17,10 @@ for i,(ref,r,c,x,y,a) in enumerate(KEYS):
     pos[ref]=(x,y,a,"F")
     dx,dy=rot(0,DIODE_DY,a); pos[f"D{i+1}"]=(x+dx,y+dy,a+180,"F")
 for ref,r,c,x,y,a in EXTRA: pos[ref]=(x,y,a,"F")
-pos["ENC1"]=(*ENC,180,"B"); pos["DS1"]=(*OLED,180,"B"); pos["U1"]=(*MCU,180,"B"); pos["J1"]=(*RJ,90,"F")
+pos["ENC1"]=(*ENC,180,"B"); pos["SW24"]=(*PRT,-90,"F"); pos["U1"]=(*MCU,180,"B"); pos["J1"]=(*RJ,90,"F")
 pos["U2"]=(96.2,SVC,90,"B"); pos["C1"]=(102.9,SVC,90,"B")
 pos["C2"]=(102.9,SVC+5.2,90,"B"); pos["F1"]=(96.2,SVC+6.2,0,"B"); pos["D25"]=(83.4,SVC+1.6,90,"B"); pos["D26"]=(88.2,SVC+4.6,0,"B")
-for i in range(3): pos[f"R{i+1}"]=(99.4,ZY+3.6-3.6*i,180,"B")   # under the module on the left, under the raised display on the right
+for i in range(3): pos[f"R{i+1}"]=(103.1,ZY+14.2+3.9*i,90,"B")   # right of the encoder, clear of the socket of SW23
 for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(86.0,23.7+4.75*i,90,"B")   # every SMD part sits on side B
 for i,h in enumerate(HOLES): pos[f"H{i+1}"]=(*h,0,"F")
 for c in all_(get(net,"components"),"comp"):
@@ -36,8 +36,8 @@ for c in all_(get(net,"components"),"comp"):
         f.Reference().SetVisible(False)
     if ref.startswith("SW"):
         px,py=(7.9,9.5) if ref=="SW19" else rot(0,-7.65,a); f.Reference().SetPosition(V(x+px,y+py)); f.Reference().SetTextSize(pn.VECTOR2I(mm(.8),mm(.8))); f.Reference().SetTextThickness(mm(.12))
-        if ref not in ("SW22","SW23"): LATE.append((ref,x+px,y+py,a))
-    if ref in ("U1","SW22","SW23"): f.Reference().SetVisible(False)
+        if ref not in ("SW22","SW23","SW24"): LATE.append((ref,x+px,y+py,a))
+    if ref in ("U1","SW22","SW23","SW24"): f.Reference().SetVisible(False)
     if ref[0] in "RF" or ref in("C1","C2","U2","ENC1"): f.Reference().SetVisible(False)
     f.Value().SetVisible(False)
     if ref[:2]in("JP",): f.SetExcludedFromBOM(True); f.SetExcludedFromPosFiles(True)
@@ -82,12 +82,12 @@ for l in (FS,BS): brand(l)
 # name of each SMD part on the side it sits on
 for i in range(3):
     txt(f"D{22+i}",88.1,23.7+4.75*i,BS,.8,90); txt(f"JP{i+1}",92.7+2.7*i,SVC+4.5,FS,.8)
-    txt(f"R{i+1}",96.2 if i==2 else 99.4,5.5 if i==2 else ZY+1.9-3.6*i,BS,.8)
+    txt(f"R{i+1}",104.5,ZY+14.2+3.9*i,BS,.8,90)
 for t,x,y in (("U2",96.2,SVC),("C1",102.9,SVC-2.8),("C2",102.9,SVC+8),("F1",99.2,SVC+6.2),("D25",83.4,SVC+4.9),("D26",88.2,SVC+7.2)): txt(t,x,y,BS,.8)
 txt("ENC1: TAPE",94.5,34.95,BS,.8)
 for l in (FS,BS): txt("NOT ETHERNET",92.4,36.1,l,.9)
-# orientation of the RP2040-Zero on side B (components facing out; GND also marks pin 1 of the display)
-for t,x,y in (("5V",101.0,-.26),("GND",100.3,2.28),("3V3",100.4,3.95),("GP0",84.5,-.26),("USB",95.25,-.95),("PARTS",98.1,14.6),("FACE OUT",98.1,16.0)): txt(t,x,y,BS,.8)
+# orientation of the RP2040-Zero on side B (components facing out)
+for t,x,y in (("5V",101.0,-.26),("GND",100.3,2.28),("3V3",100.4,3.95),("GP0",84.5,-.26),("USB",95.25,-.95),("PARTS",98.1,15.1),("FACE OUT",98.1,16.5)): txt(t,x,y,BS,.8)
 txt("RIGHT",102.1,SVC+1.6,FS,.8); txt("ONLY",102.1,SVC+2.9,FS,.8)
 b.SetCopperLayerCount(2)
 for l in (pn.F_Cu,pn.B_Cu):
@@ -98,7 +98,7 @@ for l in (pn.F_Cu,pn.B_Cu):
     xs=[p[0] for p in pts]; ys=[p[1] for p in pts]
     for q in ((min(xs),min(ys)),(max(xs),min(ys)),(max(xs),max(ys)),(min(xs),max(ys))): o.Append(V(*q))
     b.Add(z)
-b.GetTitleBlock().SetTitle(f"{TITLE} - 44-key split keyboard + encoder"); b.GetTitleBlock().SetRevision(REV)
+b.GetTitleBlock().SetTitle(f"{TITLE} - 45-key split keyboard + encoder"); b.GetTitleBlock().SetRevision(REV)
 b.BuildListOfNets()
 pn.SaveBoard(str(HW/f"{NAME}.kicad_pcb"),b,True)
 # copy for the router only: pulled-back edge and larger RJ45 slots guarantee 0.4 mm to the cutout

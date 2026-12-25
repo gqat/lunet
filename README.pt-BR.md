@@ -1,8 +1,8 @@
-<p align="center"><img src="docs/img/capa.png" alt="Lunet, teclado mecânico split de 44 teclas com encoder" width="100%"></p>
+<p align="center"><img src="docs/img/capa.png" alt="Lunet, teclado mecânico split de 45 teclas com encoder" width="100%"></p>
 
-<p align="center"><b>Um teclado split de 44 teclas com encoder e display, com um só microcontrolador e um cabo de rede.</b></p>
+<p align="center"><b>Um teclado dividido em dois: 45 teclas, um encoder, um microcontrolador e um cabo de rede no meio.</b></p>
 
-<p align="center">O autodiagnóstico diz qual peça conferir. Um fusível rearmável e proteção ESD protegem as linhas do cabo. Há uma variante para ABNT2.</p>
+<p align="center">Sem tela, sem bateria, sem luzinhas. Só um teclado bom, aberto e fácil de remapear, com variante para ABNT2.</p>
 
 <p align="center"><a href="README.md">English</a> · <b>Português</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
@@ -14,32 +14,30 @@
 </p>
 
 > [!IMPORTANT]
-> **A rev 3.3 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
+> **A rev 4.0 ainda não foi fabricada.** O projeto passou em ERC, DRC e simulação da matriz, mas não existe protótipo físico. As imagens são renders. Confira os componentes contra a placa antes de pedir em quantidade.
 
 ## Por que o Lunet
 
-- **Ele diz o que está errado.** Aperte cada tecla uma vez: o display mostra a peça a conferir, ou o teclado digita.
+- **Só o que se usa.** Letras no lugar, volume no encoder e Print Screen numa tecla própria. O que não ajudava a digitar ficou de fora.
 - **Você solda o quanto quiser.** Peça as peças SMD e todos os diodos já montados, ou faça tudo à mão com diodos comuns.
 - **Um controlador, um cabo comum.** Um só firmware para gravar, conector com trava, fusível e proteção ESD no cabo.
-- **Experimente antes de comprar.** Imprima o [gabarito em papel](docs/layout-1-1.pdf) e ponha as mãos nele.
+- **Experimente antes de comprar.** Imprima o [gabarito em papel](docs/layout-1-1.pdf), ponha as mãos nele e [mexa nas teclas no Vial](#experimente-sem-ter-o-teclado). Não custa nada.
 - **Nada escondido.** Cada peça tem um [motivo](docs/design-decisions.md) (em inglês), e cada mudança passa por testes que simulam as duas metades.
 
 ## Visão geral
 
 | | |
 |---|---|
-| **Teclas** | 44: 3×6 mais 3 de polegar por mão, e 2 teclas internas na esquerda |
+| **Teclas** | 45: 3×6 mais 3 de polegar por mão, 2 teclas internas na esquerda e 1 na direita, acima do encoder |
 | **Encoder** | EC11 com botão na direita: volume e mudo de fábrica, configurável por camada |
-| **Display** | OLED de 0,49" (64×32) acima do encoder: um gatinho que dorme enquanto você digita e acorda com o Caps Lock e as teclas de camada. Configurável e opcional |
 | **Switches** | MX, passo de 19,05 mm, hotswap |
 | **Controlador** | 1 RP2040-Zero, só na metade esquerda |
 | **Ligação** | cabo de rede direto de 8 fios (RJ45) |
 | **Placa** | reversível, 2 camadas, 134,1 × 100,2 mm |
-| **Autodiagnóstico** | aperte cada tecla uma vez e o display diz qual peça conferir |
 | **Firmware** | QMK, com suporte a VIA e uma variante para ABNT2 |
 | **Case** | impresso em 3D, preso com 7 parafusos M2 por metade; 4 deles também prendem a placa superior |
 
-<p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet, teclado mecânico split de 44 teclas com encoder" width="100%"></p>
+<p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet, teclado mecânico split de 45 teclas com encoder" width="100%"></p>
 
 <p align="center"><img src="docs/img/render-use.gif" alt="Teclas sendo pressionadas e encoder girando" width="80%"></p>
 
@@ -57,24 +55,35 @@ O Lunet nasceu da comparação de 14 teclados split, com medidas tiradas dos arq
 
 | | Corne v4.1 (Cherry) | Cheapino v2 | **Lunet** |
 |---|---|---|---|
-| Teclas | 42, até 46 | 36 | **44** |
+| Teclas | 42, até 46 | 36 | **45** |
 | Encoder | opcional, até 4 | 1 | **1** |
-| Display | OLED opcional em cada metade | nenhum na placa | **OLED 0,49" opcional na direita** |
+| Display | OLED opcional em cada metade | nenhum na placa | **nenhum** |
 | Stagger, do mindinho à coluna interna (mm) | 7,2 / 2,4 / 0 / 2,4 / 4,8 | 16,4 / 6,4 / 0 / 6,4 / 8,9 | **15 / 6 / 0 / 6 / 9** |
 | Controladores | 2 RP2040, na placa | 1 RP2040-Zero | **1 RP2040-Zero** |
 | Ligação | TRRS | RJ45 | **RJ45** |
 | Placa | uma por lado | reversível | **reversível** |
 | Leitura da metade direita | controlador próprio | matriz duplex | **decodificador 74HC138, um diodo por tecla** |
-| Solda | projetado para montagem de fábrica (arquivos JLCPCB publicados); à mão só os encoders e o display opcionais | à mão: diodos (SMD ou de furo), módulo, encoder, RJ45, jumpers e switches ou soquetes | **você escolhe: todas as peças SMD, incluindo os diodos de tecla, na fábrica (arquivos JLCPCB publicados) ou à mão; módulo, encoder, RJ45, jumpers e soquetes ou switches à mão** |
+| Solda | projetado para montagem de fábrica (arquivos JLCPCB publicados); à mão só os encoders e o display, ambos opcionais | à mão: diodos (SMD ou de furo), módulo, encoder, RJ45, jumpers e switches ou soquetes | **você escolhe: todas as peças SMD, incluindo os diodos de tecla, na fábrica (arquivos JLCPCB publicados) ou à mão; módulo, encoder, RJ45, jumpers e soquetes ou switches à mão** |
 | Proteção das linhas do cabo | nenhuma (o ESD fica no USB) | nenhuma na placa | **fusível rearmável e supressores ESD** |
-| Achar erro de montagem | o guia de montagem não trata | apertar cada tecla no Vial | **autodiagnóstico diz a peça a conferir** |
 | Remapear sem compilar | VIA e Vial | Vial | **VIA ou Vial** |
 
 Os dados dos outros vêm do [repositório](https://github.com/foostan/crkbd), do [guia do v4](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) e da [página de firmware](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md) do Corne, e do [repositório](https://github.com/tompi/cheapino) e do [guia do v2](https://tompi.github.io/cheapino/doc/buildguide_v2.html) do Cheapino, lidos em dezembro de 2026. Display, proteção e stagger foram lidos nos arquivos de placa do KiCad de cada um.
 
 Escolha outro teclado se você não quer soldar SMD, quer um projeto já provado em uso (o Lunet ainda não tem protótipo), quer perfil baixo (o Corne tem uma [versão Choc](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)) ou precisa de teclado sem fio (o Lunet é só com fio).
 
-**Por que um 74HC138?** Um cabo de rede tem 8 fios, e a metade direita precisa de 7 colunas de teclas, 3 linhas e o encoder. No Lunet, 3 fios escolhem a coluna, 3 trazem as linhas e 2 alimentam o decodificador. O encoder ocupa a oitava coluna, sem fio adicional. O display usa como SDA e SCL dois dos fios de seleção, nos intervalos entre as leituras: a ordem da varredura muda um fio por vez e nunca forma um comando I2C.
+**Por que um cabo de rede?** Porque ele resolve sem fazer cena. As alternativas foram levadas a sério:
+
+| Cabo | A favor | Contra |
+|---|---|---|
+| **Rede (RJ45)** | 8 fios, trava no lugar, barato, fácil de soldar. Basta um decodificador na metade direita | conector grande, e parece Ethernet sem ser |
+| **Fone de ouvido (TRRS)** | pequeno e comum em teclados split | 4 fios, então precisa de mais eletrônica na direita. Os contatos se tocam ao encaixar: plugar com o teclado ligado pode [queimar alguma coisa](https://docs.splitkb.com/hc/en-us/articles/360013290200) |
+| **USB-C** | pequeno, bonito, e todo mundo tem um cabo | também precisa de mais eletrônica na direita, tem pinos a 0,5 mm e convida a plugar a metade errada num carregador |
+
+Se a placa saísse só montada de fábrica, USB-C seria uma boa escolha. Para soldar em casa, o cabo de rede ganha. Ligue e desligue o cabo com o USB fora da tomada, por garantia.
+
+**Por que um 74HC138?** Um cabo de rede tem 8 fios, e a metade direita precisa de 7 colunas de teclas, 3 linhas e o encoder. No Lunet, 3 fios escolhem a coluna, 3 trazem as linhas e 2 alimentam o decodificador. O encoder ocupa a oitava coluna, sem fio adicional.
+
+A tecla acima do encoder também não gastou fio: ela liga uma linha inteira ao GND, e o firmware reconhece o padrão. O preço é pequeno: enquanto ela está apertada, as teclas da fileira de baixo da direita e o botão do encoder ficam como estavam.
 
 <p align="center"><img src="docs/img/render-explode.gif" alt="Vista explodida: teclas, switches, placa superior, PCB e base" width="80%"></p>
 
@@ -98,7 +107,7 @@ Segure por 200 ms, ou segure e toque uma tecla da outra mão. Para uma tecla da 
 |---|---|---|
 | Space | NAV | setas, Home/End, página acima e abaixo, mídia, mouse, copiar e colar |
 | Enter | NUM | números na direita, símbolos na esquerda |
-| Win | FUN | F1 a F12, display, autodiagnóstico, tipo de encoder e modo de gravação |
+| Win | FUN | F1 a F12, teste das teclas, tipo de encoder e modo de gravação |
 
 Baixe o arquivo `.uf2` na [versão mais recente](https://github.com/gqat/lunet/releases/latest). Para gravar, segure **BOOT** ao conectar o USB e copie o arquivo para o disco `RPI-RP2`.
 
@@ -123,29 +132,19 @@ Existem dois tipos de EC11. Se o volume só mudar a cada dois cliques, escolha *
 
 Para mudar qualquer tecla ou o encoder sem recompilar, use a variante `vial` com o Vial. Nas outras duas, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
 
-<p align="center"><img src="docs/img/vial.png" alt="Como o teclado aparece no Vial (desenho feito a partir da definição que vai no firmware)" width="90%"><br><sub>Como o teclado aparece no Vial (desenho feito a partir da definição que vai no firmware)</sub></p>
+### Experimente sem ter o teclado
 
-**Display**
+<p align="center"><img src="docs/img/vial.png" alt="O Lunet aberto no Vial: as teclas em cima, as funções embaixo" width="90%"></p>
 
-<p align="center"><img src="docs/img/display.gif" alt="Animações do display: gatinho dormindo, Caps Lock, camada NAV e F5" width="100%"></p>
+Este é o Lunet no Vial, e dá para abrir igual aí, sem teclado nenhum:
 
-Um gatinho dorme no display enquanto você digita. Ele acorda quando você:
+1. Instale o [Vial](https://get.vial.today) e baixe [`vial.json`](firmware/qmk/lunet/keymaps/vial/vial.json) e [`lunet.vil`](firmware/lunet.vil).
+2. Em **File → Load dummy JSON...**, abra o `vial.json`. Aparece o desenho do teclado, com o nome genérico *[Dummy Keyboard]*.
+3. Em **File → Load saved layout...**, abra o `lunet.vil`. Aparecem as teclas de fábrica.
+4. Clique numa tecla e escolha a nova função embaixo. Os números no alto são as camadas.
+5. Gostou? **File → Save current layout...** guarda tudo num arquivo, pronto para carregar no teclado de verdade.
 
-- **ativa o Caps Lock:** ele mia e a seta do Caps Lock pula;
-- **segura uma tecla de camada** (Space, Enter ou Win): cada camada tem a sua animação;
-- **aperta de F1 a F12:** a tecla apertada aparece na tela.
-
-Para mudar o que aparece em repouso, segure **Win** e aperte **G**: gatinho, lua ou display desligado. O menu *Display* do VIA também ajusta o brilho. A escolha fica salva no teclado. O display apaga depois de 5 minutos sem digitar (`LUNET_DISPLAY_TIMEOUT`, no `config.h`).
-
-**Autodiagnóstico**
-
-<p align="center"><img src="docs/img/selftest.png" alt="Autodiagnóstico no display: mapa dos contatos durante o teste e a peça a conferir" width="70%"></p>
-
-Na primeira vez que o teclado liga com o display, aparece um mapa de todos os contatos. Aperte cada tecla uma vez e gire o encoder: cada contato se preenche. Quando você para, o display mostra o que falta e a peça a conferir, como `SW5 L / CHECK D5`, `RIGHT ROW2 / JP2` ou `SHORT LEFT / SW2 SW3`. É uma boa pista, não uma certeza: uma solda fria em qualquer ponto daquele caminho dá o mesmo sintoma.
-
-O teste termina sozinho quando tudo funciona. Para sair antes, segure qualquer tecla por 2 segundos. Para repetir, segure **Win** e aperte **B**. Sem display, abra antes um editor de texto: o teclado digita o resultado.
-
-Os desenhos são texto puro em [`art.h`](firmware/qmk/lunet/art.h), um caractere por pixel: dá para trocar pelo seu próprio bichinho.
+Com o teclado ligado, os passos 2, 3 e 5 somem: ele aparece sozinho, e cada mudança vale na hora.
 
 ```bash
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
@@ -184,16 +183,15 @@ Preços do varejo brasileiro em dezembro de 2026, convertidos com o dólar a R$ 
 |---|---:|---:|
 | Switches, 2 kits | 149,86 | 26,48 |
 | Keycaps XDA PBT | 61,76 | 10,91 |
-| Soquetes hotswap | 41,00 | 7,24 |
+| Soquetes hotswap | 42,00 | 7,42 |
 | RP2040-Zero | 34,44 | 6,08 |
-| Encoder e knob | 20,00 | 3,53 |
-| Display OLED 0,49" | 30,00 | 5,30 |
+| Encoder e knob de até 14 mm | 20,00 | 3,53 |
 | Conectores, semicondutores, proteção, cabo e parafusos | 66,00 | 11,66 |
 | Filamento do case (~122 g) | 13,00 | 2,30 |
 | Fretes nacionais | 40,00 | 7,07 |
 | 5 placas, com frete e impostos | 177 a 283 | 31 a 50 |
-| **Total, um teclado** | **633 a 739** | **112 a 131** |
-| **Por teclado, montando dois com o mesmo lote de placas** | **545 a 598** | **96 a 106** |
+| **Total, um teclado** | **604 a 710** | **107 a 125** |
+| **Por teclado, montando dois com o mesmo lote de placas** | **516 a 569** | **91 a 101** |
 
 Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para dois divide as placas ao meio e conta todo o resto, fretes incluídos, uma vez por teclado. Tudo isso é para montagem à mão: a montagem na fábrica é um pedido para cada metade, com placas e taxas próprias. A [lista de materiais](docs/bom.csv) separa o que foi pesquisado do que é estimativa.
 
@@ -202,8 +200,7 @@ Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para 
 ## Verificação
 
 - ERC, DRC e paridade entre esquemático e placa sem violações e sem conexões pendentes.
-- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.630 leituras, com todas as combinações de 1 a 4 contatos, sem tecla fantasma e sem interferência entre a varredura e o display.
-- O autodiagnóstico é conferido contra 33 defeitos de montagem simulados: cada um precisa apontar a peça certa.
+- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.483 situações, com todas as combinações de 1 a 4 contatos e a tecla Print Screen junto de cada outra, sem tecla fantasma.
 - `tools/check_fit.py` procura, em cada metade, pads nus sob corpos metálicos, solda sob os switches e postes do case encostando em solda, o que o DRC não enxerga numa placa compartilhada.
 - O GitHub repete essas verificações a cada mudança no hardware, e compila e testa o firmware a cada mudança nele.
 
@@ -219,7 +216,7 @@ Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para 
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | como relatar uma montagem ou mudar o projeto (em inglês) |
 | [`tools/`](tools) | scripts que geram tudo a partir de [`design.py`](tools/design.py) |
 
-A biblioteca [`lunet.pretty`](hardware/lib/lunet.pretty) pode ser usada em outros teclados: switches MX reversíveis com hotswap, Choc V1, gabaritos de keycap, encoder, display, RP2040-Zero e RJ45 reversível.
+A biblioteca [`lunet.pretty`](hardware/lib/lunet.pretty) pode ser usada em outros teclados: switches MX reversíveis com hotswap, Choc V1, gabaritos de keycap, encoder, RP2040-Zero e RJ45 reversível.
 
 ## Créditos e licença
 

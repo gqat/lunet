@@ -1,23 +1,22 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Self-test: the user presses every key once and turns the knob; what is missing points to the part to check.
-// Only the logic lives here. matrix.c feeds the raw contacts, lunet.c draws the result.
+// Only the logic lives here. matrix.c feeds the raw contacts, lunet.c types the result.
 #include "lunet.h"
 
 #define LEFT_ROWS 3
 #define KNOB_COL 7
 #define HINT_MS 4000  // without a new key for this long: show what is wrong
-#define PAGE_MS 2500  // time of each message
+#define DONE_MS 2500  // everything works: ends by itself
 #define HOLD_MS 2000  // holding one key ends the test
 #define IDLE_MS 60000 // nobody is there: ends by itself
 
-// Every contact of the board. Row 2 has no inner key; right column 7 is knob A, knob B and knob push
-static const matrix_row_t all[MATRIX_ROWS] = {0xFF, 0xFF, 0x7F, 0xFF, 0xFF, 0xFF};
+// Every contact of the board. Row 2, column 7 is SW24, on the right half; right column 7 is knob A, knob B and knob push
+static const matrix_row_t all[MATRIX_ROWS] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 
 static enum { OFF, RUNNING, LEAVING } state = OFF;
 static matrix_row_t seen[MATRIX_ROWS], opened[MATRIX_ROWS], prev[MATRIX_ROWS];
 static uint8_t      pair[2], pair_count, aliases[3]; // contacts that close together
 static uint32_t     last_new, last_press;
-static bool         powered; // the right half has power: the display answered
 static char         line[2][SELFTEST_COLUMNS + 1];
 
 static bool bit(const matrix_row_t *m, uint8_t row, uint8_t col) {
@@ -30,8 +29,7 @@ static uint8_t count(matrix_row_t v) {
     return n;
 }
 
-void lunet_selftest_start(bool display) {
-    powered = display;
+void lunet_selftest_start(void) {
     memset(seen, 0, sizeof(seen));
     memset(opened, 0, sizeof(opened));
     memset(prev, 0xFF, sizeof(prev)); // keys already down are not new
@@ -44,10 +42,6 @@ void lunet_selftest_start(bool display) {
 
 bool lunet_selftest_active(void) {
     return state == RUNNING;
-}
-
-bool lunet_selftest_seen(uint8_t row, uint8_t col) {
-    return bit(seen, row, col);
 }
 
 uint8_t lunet_selftest_missing(void) {
@@ -104,7 +98,7 @@ bool lunet_selftest_scan(const matrix_row_t now[MATRIX_ROWS]) {
     if (any_new) last_new = t;
 
     const bool held = down && timer_elapsed32(last_press) >= HOLD_MS;
-    const bool done = !lunet_selftest_missing() && !lunet_selftest_message(0) && timer_elapsed32(last_new) >= PAGE_MS;
+    const bool done = !lunet_selftest_missing() && !lunet_selftest_message(0) && timer_elapsed32(last_new) >= DONE_MS;
     if (held || done || (timer_elapsed32(last_press) >= IDLE_MS && timer_elapsed32(last_new) >= IDLE_MS)) state = LEAVING;
     return true;
 }
@@ -120,9 +114,17 @@ static void say_number(uint8_t i, uint8_t v) {
     say(i, v < 10 ? text + 1 : text);
 }
 
+static bool is_sw24(uint8_t row, uint8_t col) {
+    return row == LUNET_SW24_ROW && col == LUNET_SW24_COL;
+}
+
 // Name of a contact as printed on the board
 static void say_key(uint8_t i, uint8_t row, uint8_t col) {
     const uint8_t r = row % LEFT_ROWS;
+    if (is_sw24(row, col)) {
+        say(i, "SW24");
+        return;
+    }
     if (row >= LEFT_ROWS && col == KNOB_COL) {
         say(i, r == 2 ? "KNOB PUSH" : r ? "KNOB B" : "KNOB A");
         return;
@@ -141,12 +143,14 @@ static bool missing(uint8_t row, uint8_t col) {
 }
 
 static bool row_missing(uint8_t row) {
-    return !(seen[row] & all[row]) && missing(row, 0);
+    const matrix_row_t own = row == LUNET_SW24_ROW ? 0x7F : 0xFF; // SW24 is not on the left half
+    return !(seen[row] & all[row] & own) && missing(row, 0);
 }
 
 static bool col_missing(uint8_t first_row, uint8_t col) {
     uint8_t n = 0;
     for (uint8_t r = first_row; r < first_row + LEFT_ROWS; r++) {
+        if (is_sw24(r, col)) continue;
         if (bit(all, r, col) && !missing(r, col)) return false;
         n += missing(r, col);
     }
@@ -174,7 +178,7 @@ static bool describe(uint8_t index) {
             if (!closed(r, c) || !NEXT) continue;
             say_key(0, r, c);
             say(0, " ");
-            say(0, r < LEFT_ROWS ? "L" : "R");
+            say(0, r < LEFT_ROWS && !is_sw24(r, c) ? "L" : "R");
             say(1, "STUCK DOWN");
             return true;
         }
@@ -200,15 +204,16 @@ static bool describe(uint8_t index) {
         return true;
     }
 
-    // nothing from the right half: without a display the cable and its fuse come first
+    // nothing from the right half: the cable and its fuse come first
     const bool right_dead = row_missing(3) && row_missing(4) && row_missing(5);
     if (right_dead && NEXT) {
         say(0, "RIGHT HALF");
-        say(1, powered ? "U2 OR JP" : "CABLE F1");
+        say(1, "CABLE F1");
         return true;
     }
     for (uint8_t r = 0; r < MATRIX_ROWS; r++) {
-        if (!row_missing(r) || (right_dead && r >= LEFT_ROWS) || !NEXT) continue;
+        const bool tied = r == LUNET_SW24_SHARED_ROW && closed(LUNET_SW24_ROW, LUNET_SW24_COL); // SW24 stuck down hides it
+        if (!row_missing(r) || tied || (right_dead && r >= LEFT_ROWS) || !NEXT) continue;
         say(0, r < LEFT_ROWS ? "LEFT ROW" : "RIGHT ROW");
         say_number(0, r % LEFT_ROWS + 1);
         say(1, r < LEFT_ROWS ? "U1 GP" : "JP");
@@ -227,6 +232,12 @@ static bool describe(uint8_t index) {
     }
     for (uint8_t r = 0; r < MATRIX_ROWS; r++) {
         for (uint8_t c = 0; c < MATRIX_COLS; c++) {
+            if (is_sw24(r, c)) { // no diode of its own; without its row, the row is the problem
+                if (!missing(r, c) || row_missing(LUNET_SW24_SHARED_ROW) || !NEXT) continue;
+                say(0, "SW24 R");
+                say(1, "SOCKET");
+                return true;
+            }
             if (!missing(r, c) || row_missing(r) || col_missing(r / LEFT_ROWS * LEFT_ROWS, c) || !NEXT) continue;
             say_key(0, r, c);
             if (r < LEFT_ROWS || c != KNOB_COL) say(0, r < LEFT_ROWS ? " L" : " R");
@@ -247,24 +258,4 @@ bool lunet_selftest_message(uint8_t index) {
     // keys still to be pressed are only a problem after the user stops
     if (lunet_selftest_missing() && state == RUNNING && timer_elapsed32(last_new) < HINT_MS) return false;
     return describe(index);
-}
-
-void lunet_selftest_page(void) {
-    static uint8_t  page = 0;
-    static uint32_t turned;
-    if (timer_elapsed32(turned) >= PAGE_MS) {
-        turned = timer_read32();
-        page++;
-    }
-    if (lunet_selftest_message(page)) return;
-    page = 0;
-    if (lunet_selftest_message(0)) return;
-    line[0][0] = line[1][0] = 0;
-    if (lunet_selftest_missing()) {
-        say(0, "PRESS ALL");
-        say_number(1, lunet_selftest_missing());
-        say(1, " TO GO");
-    } else {
-        say(0, "ALL OK");
-    }
 }

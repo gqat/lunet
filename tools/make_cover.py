@@ -3,6 +3,9 @@ import math, sys, pathlib
 from PIL import Image, ImageDraw, ImageFilter
 R=pathlib.Path(__file__).resolve().parent.parent
 im=Image.open(R/"docs/img/src/capa-base.png").convert("RGB"); W,H=im.size; K=4
+# the inner key of the left half, mirrored, where the drawing had a display; the knob right below keeps its edge
+cap=im.crop((556,388,641,469)).transpose(Image.Transpose.FLIP_LEFT_RIGHT); keep=Image.new("L",cap.size,255); ImageDraw.Draw(keep).ellipse((18,75,88,145),fill=0)
+im.paste(cap,(W-641,388),keep)
 im.paste(im.getpixel((1148,130)),(1140,95,1156,110))          # stray dot from the original illustration
 m=Image.new("RGBA",(W*K,H*K),(0,0,0,0)); d=ImageDraw.Draw(m)
 GOLD,WHITE=(246,205,110),(226,232,250)

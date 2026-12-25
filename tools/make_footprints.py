@@ -75,6 +75,16 @@ def mx_single(u):
     f.text("${REFERENCE}",0,0,"F.Fab")
     f.model(M3+"SW_Cherry_MX_PCB.stp"); f.save()
 mx_single(1)
+def mx_back(u):
+    """the mirror of mx_single: switch on side B, socket on side F; shares the center and the pegs with SW22"""
+    s=f"{u:.2f}u"
+    f=FP(f"SW_MX_Hotswap_Back_{s}",f"Cherry MX {s} on side B with Kailh CPG151101S11 socket on side F","keyboard switch MX hotswap back")
+    f.npth(3.81,-2.54,3); f.npth(-2.54,-5.08,3)      # center and pegs: the holes of SW22
+    for n,x,y,w in (("1",6.91,-2.54,2.2),("2",-5.842,-5.08,2.55)): f.pad(n,"smd","roundrect",x,y,w,2.5,'"F.Cu" "F.Mask"',None," (roundrect_rratio 0.1)")   # pad 1 is shorter: pin B of the encoder is next to it
+    f.line(4.9,-6.2,4.9,-4.3,"F.SilkS"); f.rect(-4.6,-6.9,5.1,-1,"F.Fab",.1)
+    f.rect(-7,-7,7,7,"B.Fab",.1)      # no courtyard: on the other half the area belongs to SW22 and U1
+    f.text("${REFERENCE}",0,0,"B.Fab"); f.save()
+mx_back(1)
 for u in (1,1.25,1.5,2): mx(u); cap("MX_XDA",u,19.05,19.05,2.4)
 for u in (1,1.5): choc(u); cap("Choc_MBK",u,18,17,1.6)
 
@@ -102,11 +112,6 @@ f.rect(-5.85,-6.6,5.85,6,"F.Fab",.1);
 f.circle(0,0,3,"F.Fab",.1); 
 # no courtyard: shares the area with SW23 and U1, which only exist on the other half
 f.save(-9.3,9)
-f=FP("OLED_0.49in_64x32_I2C","0.49 in 64x32 I2C OLED module, 14.85 x 16.6 mm, 4 pins at 2.54 mm: GND VCC SCL SDA","OLED SSD1306 display")
-for i in range(4): f.pth(str(i+1),-3.81+2.54*i,0,1.5,.9,"rect" if i==0 else "circle")
-f.rect(-7.425,-1.5,7.425,15.1,"F.Fab",.1); f.rect(-5.6,4,5.6,9.6,"F.Fab",.1)
-# no courtyard: on the other half the area belongs to SW22 and U1
-f.save(-3,17)
 # key diode: 1N4148 through-hole (either side) OR 1N4148W SMD (side B), same spot; origin at the center, as the factory expects
 f=FP("D_DO-35_or_SOD-123_Reversible","One diode, two options: 1N4148 DO-35 (7.62 mm pitch, either face) or 1N4148W SOD-123 on the back","diode reversible DO-35 SOD-123")
 f.pth("1",-3.81,0,1.6,.8,"rect"); f.pth("2",3.81,0,1.6,.8)

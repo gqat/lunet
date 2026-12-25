@@ -11,7 +11,7 @@ body:
     attributes:
       label: Versions
       description: The revision printed on the PCB and the firmware release and variant.
-      placeholder: PCB rev 3.3, firmware 3.3.0 vial
+      placeholder: PCB rev 4.0, firmware 4.0.0 vial
     validations: {required: true}
   - type: input
     id: fab
@@ -24,10 +24,9 @@ body:
       label: What did you confirm?
       options:
         - label: 3V3 and GND are not shorted on either half
-        - label: All 44 keys respond
+        - label: All 45 keys respond
         - label: The encoder turns in the right direction, one step per click, and its button works
-        - label: The display works and its image is the right way up
-        - label: The knob does not cover the display
+        - label: The knob does not touch the Print Screen keycap
         - label: The self-test ends with ALL OK
         - label: The RP2040-Zero fits above the case floor and the USB cable plugs in fully
         - label: The case closes and the switch plate sits flat
@@ -36,7 +35,7 @@ body:
     id: parts
     attributes:
       label: Parts that fit, and parts that did not
-      description: Brand and link of the RJ45, encoder, display and cable (with its length).
+      description: Brand and link of the RJ45, encoder, knob and cable (with its length).
   - type: textarea
     id: notes
     attributes:

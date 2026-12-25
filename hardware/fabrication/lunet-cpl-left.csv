@@ -5,9 +5,9 @@ D23,146.0000mm,-78.4500mm,Bottom,90
 D25,143.4000mm,-111.4500mm,Bottom,0
 D26,148.2000mm,-114.4500mm,Bottom,90
 F1,156.2000mm,-116.0500mm,Bottom,180
-R1,159.4000mm,-62.6000mm,Bottom,0
-R2,159.4000mm,-59.0000mm,Bottom,0
-R3,159.4000mm,-55.4000mm,Bottom,0
+R1,163.1000mm,-73.2000mm,Bottom,90
+R2,163.1000mm,-77.1000mm,Bottom,90
+R3,163.1000mm,-81.0000mm,Bottom,90
 D1,40.9500mm,-74.5000mm,Bottom,0
 D2,60.0000mm,-74.5000mm,Bottom,0
 D3,79.0500mm,-65.5000mm,Bottom,0

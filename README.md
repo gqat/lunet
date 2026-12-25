@@ -1,8 +1,8 @@
-<p align="center"><img src="docs/img/capa.png" alt="Lunet, a 44-key split mechanical keyboard with an encoder" width="100%"></p>
+<p align="center"><img src="docs/img/capa.png" alt="Lunet, a 45-key split mechanical keyboard with an encoder" width="100%"></p>
 
-<p align="center"><b>A split keyboard with 44 keys, an encoder and a display, run by one microcontroller over one network cable.</b></p>
+<p align="center"><b>A keyboard cut in two: 45 keys, an encoder, one microcontroller and a network cable in between.</b></p>
 
-<p align="center">A self-test names the part to check. A resettable fuse and ESD protection guard the cable lines. There is a variant for Brazilian ABNT2.</p>
+<p align="center">No screen, no battery, no light show. Just a good keyboard, open and easy to remap, with a variant for Brazilian ABNT2.</p>
 
 <p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
@@ -14,32 +14,30 @@
 </p>
 
 > [!IMPORTANT]
-> **Rev 3.3 has not been fabricated yet.** The design passes ERC, DRC, and matrix simulation, but no physical prototype exists. The images are renders. Verify components against the PCB before ordering in quantity.
+> **Rev 4.0 has not been fabricated yet.** The design passes ERC, DRC, and matrix simulation, but no physical prototype exists. The images are renders. Verify components against the PCB before ordering in quantity.
 
 ## Why Lunet
 
-- **It tells you what is wrong.** Press every key once: the display names the part to check, or the keyboard types it.
+- **Only what gets used.** Letters where you expect them, volume on the encoder, and Print Screen on a key of its own. Whatever did not help with typing was left out.
 - **You solder as much as you want.** Order the SMD parts and every diode already fitted, or do it all by hand with ordinary diodes.
 - **One controller, one common cable.** One firmware to flash, a plug that locks, and a fuse and ESD protection on the cable.
-- **Try before you buy.** Print the [paper template](docs/layout-1-1.pdf) and put your hands on it.
+- **Try before you buy.** Print the [paper template](docs/layout-1-1.pdf), put your hands on it, and [move keys around in Vial](#try-it-without-the-keyboard). It costs nothing.
 - **Nothing hidden.** Every part has a [reason](docs/design-decisions.md), and every change is checked by tests that simulate both halves.
 
 ## Overview
 
 | | |
 |---|---|
-| **Keys** | 44: 3×6 plus 3 thumb keys per half, and 2 inner keys on the left |
+| **Keys** | 45: 3×6 plus 3 thumb keys per half, 2 inner keys on the left and 1 on the right, above the encoder |
 | **Encoder** | Push-button EC11 on the right: volume and mute by default, configurable per layer |
-| **Display** | 0.49" OLED (64×32) above the encoder: a cat that sleeps while you type and wakes up for Caps Lock and the layer keys. Configurable and optional |
 | **Switches** | MX, 19.05 mm pitch, hotswap |
 | **Controller** | 1 RP2040-Zero, left half only |
 | **Interconnect** | 8-wire straight-through network cable (RJ45) |
 | **PCB** | reversible, 2-layer, 134.1 × 100.2 mm |
-| **Self-test** | press every key once and the display names the part to check |
 | **Firmware** | QMK, with VIA support, and a variant for Brazilian ABNT2 |
 | **Case** | 3D-printed, fastened with 7 M2 screws per half; 4 of them also hold the switch plate |
 
-<p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet, a 44-key split mechanical keyboard with an encoder" width="100%"></p>
+<p align="center"><img src="docs/img/render-hero.jpg" alt="Lunet, a 45-key split mechanical keyboard with an encoder" width="100%"></p>
 
 <p align="center"><img src="docs/img/render-use.gif" alt="Keys being pressed and encoder turning" width="80%"></p>
 
@@ -57,9 +55,9 @@ Lunet grew out of comparing 14 split keyboards, with measurements taken from eac
 
 | | Corne v4.1 (Cherry) | Cheapino v2 | **Lunet** |
 |---|---|---|---|
-| Keys | 42, up to 46 | 36 | **44** |
+| Keys | 42, up to 46 | 36 | **45** |
 | Encoder | optional, up to 4 | 1 | **1** |
-| Display | optional OLED on each half | none on the PCB | **optional 0.49" OLED on the right** |
+| Display | optional OLED on each half | none on the PCB | **none** |
 | Column stagger, pinky to inner column (mm) | 7.2 / 2.4 / 0 / 2.4 / 4.8 | 16.4 / 6.4 / 0 / 6.4 / 8.9 | **15 / 6 / 0 / 6 / 9** |
 | Controllers | 2 RP2040, on the PCB | 1 RP2040-Zero | **1 RP2040-Zero** |
 | Interconnect | TRRS | RJ45 | **RJ45** |
@@ -67,14 +65,25 @@ Lunet grew out of comparing 14 split keyboards, with measurements taken from eac
 | Right-half scanning | its own controller | duplex matrix | **74HC138 decoder, one diode per key** |
 | Soldering | meant for factory assembly (JLCPCB files published); by hand only the optional encoders and display | by hand: diodes (SMD or through-hole), module, encoder, RJ45, jumpers, and switches or sockets | **your choice: every SMD part, key diodes included, at the factory (JLCPCB files published) or by hand; the module, encoder, RJ45, jumpers, and sockets or switches by hand** |
 | Protection on the cable lines | none (the ESD array is on USB) | none on the PCB | **resettable fuse and ESD arrays** |
-| Finding build faults | not covered by the build guide | press every key in Vial | **self-test names the part to check** |
 | Remapping without compiling | VIA and Vial | Vial | **VIA or Vial** |
 
 Competitor data comes from the Corne [repository](https://github.com/foostan/crkbd), [v4 build guide](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) and [firmware page](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md), and from the Cheapino [repository](https://github.com/tompi/cheapino) and [v2 build guide](https://tompi.github.io/cheapino/doc/buildguide_v2.html), read in December 2026. Display, protection and stagger were read from their KiCad board files.
 
 Choose another keyboard if you want a keyboard that needs no soldering, want a design already proven in use (Lunet has no prototype yet), want low profile (Corne has a [Choc version](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)), or need wireless (Lunet is wired only).
 
-**Why a 74HC138?** A network cable has 8 wires, and the right half needs 7 key columns, 3 rows, and the encoder. On Lunet, 3 wires select the column, 3 return the rows, and 2 power the decoder. The encoder occupies the eighth column with no additional wire. The display uses two of the select wires as SDA and SCL between matrix scans: the scan order changes one wire at a time and never forms an I2C command.
+**Why a network cable?** Because it does the job without a fuss. The alternatives got a fair hearing:
+
+| Cable | For | Against |
+|---|---|---|
+| **Network (RJ45)** | 8 wires, locks in place, cheap, easy to solder. One decoder on the right half is enough | a big connector, and it looks like Ethernet without being it |
+| **Headphone (TRRS)** | small, and common on split keyboards | 4 wires, so the right half needs more electronics. The contacts touch while the plug goes in: doing it with the keyboard powered can [damage something](https://docs.splitkb.com/hc/en-us/articles/360013290200) |
+| **USB-C** | small, good-looking, and everybody has a cable | also needs more electronics on the right, has pins 0.5 mm apart, and invites you to plug the wrong half into a charger |
+
+On a board that only ever came assembled from a factory, USB-C would be a fine choice. For soldering at home, the network cable wins. Unplug the USB before connecting or removing it, to be safe.
+
+**Why a 74HC138?** A network cable has 8 wires, and the right half needs 7 key columns, 3 rows, and the encoder. On Lunet, 3 wires select the column, 3 return the rows, and 2 power the decoder. The encoder occupies the eighth column with no additional wire.
+
+The key above the encoder did not need a wire either: it ties a whole row to GND, and the firmware recognizes the pattern. The price is small: while it is held, the bottom row of the right half and the encoder button stay as they were.
 
 <p align="center"><img src="docs/img/render-explode.gif" alt="Exploded view: keycaps, switches, switch plate, PCB, and bottom case" width="80%"></p>
 
@@ -98,7 +107,7 @@ Hold for 200 ms, or hold and tap a key on the other hand. For a key on the same 
 |---|---|---|
 | Space | NAV | arrows, Home/End, page up/down, media, mouse, copy and paste |
 | Enter | NUM | numbers on the right, symbols on the left |
-| Win | FUN | F1 to F12, display, self-test, encoder type, and bootloader |
+| Win | FUN | F1 to F12, key test, encoder type, and bootloader |
 
 Download the `.uf2` file from the [latest release](https://github.com/gqat/lunet/releases/latest). To flash, hold **BOOT** while plugging in USB and copy the file onto the `RPI-RP2` drive.
 
@@ -123,29 +132,19 @@ EC11 encoders come in two types. If the volume only changes every second click, 
 
 To remap any key or the encoder without recompiling, use the `vial` variant with Vial. With the other two, open [VIA](https://usevia.app), and load [`lunet-via.json`](firmware/lunet-via.json) in the *Design* tab.
 
-<p align="center"><img src="docs/img/vial.png" alt="How the keyboard appears in Vial (drawn from the definition in the firmware)" width="90%"><br><sub>How the keyboard appears in Vial (drawn from the definition in the firmware)</sub></p>
+### Try it without the keyboard
 
-**Display**
+<p align="center"><img src="docs/img/vial.png" alt="Lunet open in Vial: the keys on top, the functions below" width="90%"></p>
 
-<p align="center"><img src="docs/img/display.gif" alt="Display animations: sleeping cat, Caps Lock, NAV layer, and F5" width="100%"></p>
+This is Lunet in Vial, and you can open the same thing with no keyboard at all:
 
-A cat sleeps on the display while you type. It wakes up when you:
+1. Install [Vial](https://get.vial.today) and download [`vial.json`](firmware/qmk/lunet/keymaps/vial/vial.json) and [`lunet.vil`](firmware/lunet.vil).
+2. In **File → Load dummy JSON...**, open `vial.json`. The keyboard appears, under the generic name *[Dummy Keyboard]*.
+3. In **File → Load saved layout...**, open `lunet.vil`. The default keys appear.
+4. Click a key, then pick its new function below. The numbers at the top are the layers.
+5. Happy with it? **File → Save current layout...** keeps everything in a file, ready for the real keyboard.
 
-- **turn on Caps Lock:** it meows and the Caps Lock arrow jumps;
-- **hold a layer key** (Space, Enter, or Win): each layer has its own animation;
-- **press F1 to F12:** the key you pressed pops up.
-
-To change what shows at rest, hold **Win** and press **G**: cat, moon, or display off. The *Display* menu in VIA also sets the brightness. The choice is saved on the keyboard. The display turns off after 5 minutes without typing (`LUNET_DISPLAY_TIMEOUT` in `config.h`).
-
-**Self-test**
-
-<p align="center"><img src="docs/img/selftest.png" alt="Self-test on the display: map of the contacts while testing, and the part to check" width="70%"></p>
-
-The first time the keyboard is powered with a display, it shows a map of all contacts. Press every key once and turn the knob: each contact fills in. When you stop, the display names what is missing and the part to check, such as `SW5 L / CHECK D5`, `RIGHT ROW2 / JP2`, or `SHORT LEFT / SW2 SW3`. It is a strong hint, not a certainty: a cold joint anywhere on that path gives the same symptom.
-
-The test ends by itself when everything works. To leave earlier, hold any key for 2 seconds. To run it again, hold **Win** and press **B**. Without a display, open a text editor first: the keyboard types the result.
-
-The drawings are plain text in [`art.h`](firmware/qmk/lunet/art.h), one character per pixel, so you can swap in your own pet.
+With the keyboard plugged in, steps 2, 3 and 5 go away: it shows up by itself, and every change applies at once.
 
 ```bash
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
@@ -184,16 +183,15 @@ Brazilian retail prices in December 2026, converted at USD 1 = R$ 5.66. One keyb
 |---|---:|---:|
 | Switches, 2 kits | 149.86 | 26.48 |
 | XDA PBT keycaps | 61.76 | 10.91 |
-| Hotswap sockets | 41.00 | 7.24 |
+| Hotswap sockets | 42.00 | 7.42 |
 | RP2040-Zero | 34.44 | 6.08 |
-| Encoder and knob | 20.00 | 3.53 |
-| 0.49" OLED display | 30.00 | 5.30 |
+| Encoder and knob, 14 mm at most | 20.00 | 3.53 |
 | Connectors, semiconductors, protection, cable, and screws | 66.00 | 11.66 |
 | Case filament (~122 g) | 13.00 | 2.30 |
 | Domestic shipping | 40.00 | 7.07 |
 | 5 PCBs, including shipping and taxes | 177 to 283 | 31 to 50 |
-| **Total, one keyboard** | **633 to 739** | **112 to 131** |
-| **Per keyboard, building two from the same PCB batch** | **545 to 598** | **96 to 106** |
+| **Total, one keyboard** | **604 to 710** | **107 to 125** |
+| **Per keyboard, building two from the same batch of boards** | **516 to 569** | **91 to 101** |
 
 A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare. The two-keyboard figure splits the PCB cost in half and counts everything else, shipping included, once per keyboard. All of this is for soldering by hand: factory assembly is a separate order for each half, with its own boards and fees. The [bill of materials](docs/bom.csv) separates researched prices from estimates.
 
@@ -202,8 +200,7 @@ A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare.
 ## Verification
 
 - ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
-- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,630 scans covering all combinations of 1 to 4 contacts, with zero ghosting and no interference between the scan and the display.
-- The self-test is checked against 33 simulated build faults: each one must name the right part.
+- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,483 situations covering all combinations of 1 to 4 contacts, plus Print Screen with every other key, with zero ghosting.
 - `tools/check_fit.py` checks each half for bare pads under metal bodies, solder under the switches, and case standoffs touching solder, which DRC cannot see on a shared PCB.
 - GitHub repeats these checks on every change to the hardware, and compiles and tests the firmware on every change to it.
 
@@ -219,7 +216,7 @@ A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare.
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | how to report a build or change the project |
 | [`tools/`](tools) | scripts that generate everything from [`design.py`](tools/design.py) |
 
-The [`lunet.pretty`](hardware/lib/lunet.pretty) library can be reused in other keyboards: reversible hotswap MX switches, Choc V1, keycap templates, encoder, display, RP2040-Zero, and reversible RJ45.
+The [`lunet.pretty`](hardware/lib/lunet.pretty) library can be reused in other keyboards: reversible hotswap MX switches, Choc V1, keycap templates, encoder, RP2040-Zero, and reversible RJ45.
 
 ## Credits and license
 
