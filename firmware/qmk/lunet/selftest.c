@@ -132,6 +132,7 @@ static void say_key(uint8_t i, uint8_t row, uint8_t col) {
 }
 
 static bool closed(uint8_t row, uint8_t col) { // never opened since the start
+    if (row >= LEFT_ROWS && row < LEFT_ROWS + 2 && col == KNOB_COL) return false; // a 30-click knob may rest closed
     return bit(all, row, col) && !bit(opened, row, col);
 }
 

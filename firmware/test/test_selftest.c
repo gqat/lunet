@@ -44,6 +44,8 @@ int main(void){
     reset(); bridge[0]=3*8+0; bridge[1]=4*8+0; run(); expect("SHORT RGHT","SW1 SW7");
     reset(); stuck[1]=1<<3; run(); expect("SW10 L","STUCK DOWN");
     reset(); stuck[0]=0xFF; run(); expect("LEFT ROW1","GND SHORT");
+    // 30-click encoder resting with both phases closed and not turned yet: still to be tested, not stuck
+    reset(); stuck[3]=stuck[4]=1<<7; lunet_selftest_start(true); scan(-1,true); now+=5000; for(int i=0;lunet_selftest_message(i);i++)assert(strcmp(lunet_selftest_line(1),"STUCK DOWN"));
     // two faults at once: both are shown
     reset(); dead[0]=1; dead[5]=1<<2; run(); now+=5000; assert(lunet_selftest_message(0)&&!strcmp(lunet_selftest_line(0),"SW1 L")); assert(lunet_selftest_message(1)&&!strcmp(lunet_selftest_line(0),"SW15 R")); assert(!lunet_selftest_message(2));
     // the right half dead does not hide a fault of the left half

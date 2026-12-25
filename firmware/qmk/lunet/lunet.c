@@ -96,7 +96,12 @@ void housekeeping_task_kb(void) {
     if (timer_elapsed32(checked) >= 250) {
         checked         = timer_read32();
         const bool here = lunet_display_present();
-        if (here && (!present || lunet_display_lost())) oled_init(OLED_ROTATION_0);
+        if (here && (!present || lunet_display_lost())) {
+            oled_init(OLED_ROTATION_0);
+            // oled_init() leaves the display at full brightness but QMK still remembers the old value and would not
+            // send it again: tell it, so that the next drawing sends the saved brightness
+            oled_set_brightness(OLED_BRIGHTNESS);
+        }
         present = here;
         if (timer_elapsed32(first_on) >= FIRST_TEST_MS) test_pending = false;
         if (here && test_pending) {

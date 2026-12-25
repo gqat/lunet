@@ -1,4 +1,5 @@
 // Runs the real matrix.c against the circuit extracted from the netlist (hw.h).
+#undef NDEBUG
 #include <stdio.h>
 #include <assert.h>
 #include "quantum.h"
@@ -71,7 +72,7 @@ int main(void){
         assert(oled_send_data(px,32)&&nrx==34&&rx[1]==0x40&&!memcmp(rx+2,px,32)); check(); *sw(i%45)=0;}
     assert(lunet_display_present()); check(); present=0; assert(!lunet_display_present()); check(); assert(!oled_send_cmd(cmd,4)); check();   // no display: clean failure, the keyboard keeps working
     // Without the right half only the internal pull-up (80k max) and up to 3 m of cable (320 pF) are left: 24 us to reach 2 V
-    rise=24; assert(!lunet_display_present()); check(); present=1; assert(lunet_display_present()); check();
-    long t0=t_us; assert(oled_send_data(px,32)); long frame=t_us-t0; assert(frame<34*30); check();  // frames stay fast
+    rise=24; assert(!lunet_display_present()); check(); assert(!oled_send_cmd(cmd,3)&&lunet_display_lost()); /* bytes ending in 0 */ check(); present=1; assert(lunet_display_present()); check();
+    long t0=t_us; assert(oled_send_data(px,32)); long frame=t_us-t0; assert(frame<34*33); check();  // frames stay fast
     t0=t_us; lunet_display_present(); long probe=t_us-t0; assert(probe<200); check();                        // and so does the check
     printf("frame of 32 bytes: %ld us; presence check: %ld us\n",frame,probe); printf("OK: %d scans; every combination of 1 to 4 out of 45 contacts, no ghosting; encoder exact; no display interference\n",n);return 0;}

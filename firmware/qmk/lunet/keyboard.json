@@ -6,7 +6,7 @@
     "usb": {
         "vid": "0xFEED",
         "pid": "0x4C55",
-        "device_version": "3.2.0"
+        "device_version": "3.2.1"
     },
     "processor": "RP2040",
     "bootloader": "rp2040",
@@ -37,6 +37,7 @@
     "rgblight": {
         "led_count": 1,
         "max_brightness": 60,
+        "sleep": true,
         "default": {
             "val": 20
         }

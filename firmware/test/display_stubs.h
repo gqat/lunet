@@ -8,6 +8,7 @@
 #define ARRAY_SIZE(a) (sizeof(a)/sizeof(*(a)))
 #define OLED_FONT_H "glcdfont.c"
 #define OLED_FONT_WIDTH 6
+#define OLED_BRIGHTNESS 255
 enum {QK_BOOT=0x7C00,KC_A=4,KC_F1=0x3A,KC_F12=0x45};
 typedef enum {OLED_ROTATION_0,OLED_ROTATION_180=2} oled_rotation_t;
 typedef struct {bool caps_lock;} led_t; typedef struct {struct {bool pressed;} event;} keyrecord_t;

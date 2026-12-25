@@ -5,9 +5,10 @@
 #include <assert.h>
 #include "lunet.h"
 #include "via.h"
+static uint8_t fb[256],bright=255,panel=255; static bool on;   // bright: what QMK believes; panel: what the display got
 static bool plugged,lost; static int resets,inits; static char typed[600];   // lost: the display missed a message since its last setup
-bool lunet_display_present(void){return plugged;} bool lunet_display_lost(void){return lost;} void housekeeping_task_user(void){} void reset_keyboard(void){resets++;} void send_string(const char*s){strcat(typed,s);} bool oled_init(oled_rotation_t r){(void)r;inits++;lost=!plugged;return plugged;}
-static uint8_t fb[256],bright; static bool on; static uint32_t eeprom,now,last_key; static bool caps_; static const char *dir;
+bool lunet_display_present(void){return plugged;} bool lunet_display_lost(void){return lost;} void housekeeping_task_user(void){} void reset_keyboard(void){resets++;} void send_string(const char*s){strcat(typed,s);} bool oled_init(oled_rotation_t r){(void)r;inits++;panel=255;lost=!plugged;return plugged;}
+ static uint32_t eeprom,now,last_key; static bool caps_; static const char *dir;
 uint32_t layer_state;
 uint8_t get_highest_layer(uint32_t s){uint8_t n=0; while(s>>=1)n++; return n;}
 uint32_t timer_read32(void){return now;} uint32_t timer_elapsed32(uint32_t t){return now-t;} uint32_t last_input_activity_elapsed(void){return now-last_key;}
@@ -15,7 +16,7 @@ led_t host_keyboard_led_state(void){led_t l={caps_};return l;}
 uint32_t eeconfig_read_kb(void){return eeprom;} void eeconfig_update_kb(uint32_t v){eeprom=v;}
 void keyboard_post_init_user(void){} bool process_record_user(uint16_t k,keyrecord_t*r){(void)k;(void)r;return true;}
 bool oled_task_user(void){return true;} oled_rotation_t oled_init_user(oled_rotation_t r){return r;}
-bool oled_on(void){return on=1;} bool oled_off(void){on=0;return 1;} uint8_t oled_set_brightness(uint8_t b){return bright=b;}
+bool oled_on(void){return on=1;} bool oled_off(void){on=0;return 1;} uint8_t oled_set_brightness(uint8_t b){if(b!=bright)panel=b; return bright=b;}
 void oled_write_raw(const char*d,uint16_t n){assert(n==256&&on); memcpy(fb,d,n);}
 static int px(int x,int y){return fb[x+y/8*64]>>y%8&1;}
 static void show(void){for(int y=0;y<32;y+=2){for(int x=0;x<64;x++)fputs(px(x,y)?px(x,y+1)?"#":"'":px(x,y+1)?".":" ",stdout);puts("|");}}
@@ -55,6 +56,8 @@ int main(int n,char**a){ dir=n>1?a[1]:0; static uint8_t cat[256],nav[256],first[
     inits=0; plugged=1; now+=300; housekeeping_task_kb(); inits=0; now+=300; housekeeping_task_kb(); assert(!inits); plugged=0; now+=300; housekeeping_task_kb(); plugged=1; now+=300; housekeeping_task_kb(); now+=300; housekeeping_task_kb(); assert(inits==1);
     // display that did not answer the setup at power on, being slower than the keyboard: set up once it answers, once
     lost=1; inits=0; now+=300; housekeeping_task_kb(); now+=300; housekeeping_task_kb(); assert(inits==1&&!lost);
+    // a display set up again starts at full brightness, and QMK does not know it: the saved one must be sent again
+    via(id_custom_set_value,2,40); last_key=now; oled_task_kb(); assert(panel==40); lost=1; now+=300; housekeeping_task_kb(); oled_task_kb(); assert(panel==40);
     // encoder type
     via(id_custom_set_value,3,1); assert(lunet_encoder_30()); via(id_custom_set_value,3,7); assert(lunet_encoder_30()); via(id_custom_set_value,3,0); assert(!lunet_encoder_30());
     // self-test: a display that answers a moment after the first power-on still shows it; a later one does not start it

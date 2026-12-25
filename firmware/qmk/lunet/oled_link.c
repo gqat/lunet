@@ -9,7 +9,7 @@
 // Without the right half nothing answers and a released SDA that was low rises only through the internal pull-up
 // (80 kohm at most) and the cable (3 m of network cable, pins and ESD diodes: about 320 pF): RC = 26 us, and 2 V
 // (logic high) is reached after 0.93 RC = 24 us. Waiting 100 us (about 4 RC) keeps a missing display from reading
-// as an ACK. Only the presence check waits this long; with the display there, its ACK is a strong low.
+// as an ACK. Only the address byte waits this long; once the display answered it, its next ACKs are a strong low.
 #define PRESENCE_US 100
 
 static void sda(bool v) {
@@ -62,7 +62,7 @@ bool lunet_display_lost(void) {
 
 static bool i2c_send(const uint8_t *prefix, const uint8_t *data, uint16_t size) {
     i2c_begin();
-    bool ok = i2c_byte(OLED_DISPLAY_ADDRESS << 1, T_US);
+    bool ok = i2c_byte(OLED_DISPLAY_ADDRESS << 1, PRESENCE_US); // a missing display must not pass for a present one
     if (ok && prefix) ok = i2c_byte(*prefix, T_US);
     while (ok && size--) {
         ok = i2c_byte(*data++, T_US);
