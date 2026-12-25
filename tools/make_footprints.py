@@ -80,7 +80,7 @@ def mx_back(u):
     s=f"{u:.2f}u"
     f=FP(f"SW_MX_Hotswap_Back_{s}",f"Cherry MX {s} on side B with Kailh CPG151101S11 socket on side F","keyboard switch MX hotswap back")
     f.npth(3.81,-2.54,3); f.npth(-2.54,-5.08,3)      # center and pegs: the holes of SW22
-    for n,x,y,w in (("1",6.91,-2.54,2.2),("2",-5.842,-5.08,2.55)): f.pad(n,"smd","roundrect",x,y,w,2.5,'"F.Cu" "F.Mask"',None," (roundrect_rratio 0.1)")   # pad 1 is shorter: pin B of the encoder is next to it
+    for n,x,y,w in (("1",6.705,-2.54,1.79),("2",-5.842,-5.08,2.55)): f.pad(n,"smd","roundrect",x,y,w,2.5,'"F.Cu" "F.Mask"',None," (roundrect_rratio 0.1)")   # pad 1 is shorter: pin B of the encoder is next to it
     f.line(4.9,-6.2,4.9,-4.3,"F.SilkS"); f.rect(-4.6,-6.9,5.1,-1,"F.Fab",.1)
     f.rect(-7,-7,7,7,"B.Fab",.1)      # no courtyard: on the other half the area belongs to SW22 and U1
     f.text("${REFERENCE}",0,0,"B.Fab"); f.save()

@@ -69,7 +69,7 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 
 其他项目的数据来自 Corne 的[仓库](https://github.com/foostan/crkbd)、[v4 组装指南](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md)和[固件页面](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md)，以及 Cheapino 的[仓库](https://github.com/tompi/cheapino)和 [v2 组装指南](https://tompi.github.io/cheapino/doc/buildguide_v2.html)（2026 年 12 月查阅）。显示屏、保护器件和列错位读自各项目的 KiCad PCB 文件。
 
-以下情况请选别的键盘：不想焊贴片元件；想要经过实际使用验证的设计（Lunet 还没有原型）；想要矮轴（Corne 有 [Choc 版本](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)）；或需要无线（Lunet 仅支持有线）。
+以下情况请选别的键盘：不想焊接；想要经过实际使用验证的设计（Lunet 还没有原型）；想要矮轴（Corne 有 [Choc 版本](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)）；或需要无线（Lunet 仅支持有线）。
 
 **为什么用网线？** 因为它不折腾就能把事办好。其他方案也认真比较过：
 
@@ -83,7 +83,7 @@ Lunet 诞生于对 14 款分体键盘的横向对比，尺寸取自各项目公�
 
 **为什么使用 74HC138？** 一根网线有 8 根芯线，而右手侧需要 7 列按键、3 行以及旋钮编码器。Lunet 用 3 根线选择列、3 根线回传行信号、2 根线给译码器供电；旋钮编码器直接占用第 8 列，无需额外芯线。
 
-旋钮上方的按键也没有占用芯线：它把整整一行接到 GND，由固件识别这个特征。代价很小：按住它时，右手最下面一行和旋钮按键保持原来的状态。
+旋钮上方的按键也没有占用芯线：它把整整一行接到 GND，由固件识别这个特征。代价很小：按住它时，右手最下面一行、内侧拇指键和旋钮按键保持原来的状态。
 
 <p align="center"><img src="docs/img/render-explode.gif" alt="爆炸图：键帽、轴体、定位板、PCB 与底壳" width="80%"></p>
 
@@ -144,7 +144,7 @@ EC11 有两种类型。如果音量每两格才变化一次，请在 VIA 的 *En
 4. 点一个按键，再在下方选择新功能。上方的数字是各层。
 5. 满意了？**File → Save current layout...** 会把一切存成文件，以后可以载入真正的键盘。
 
-插上键盘后，第 2、3、5 步都不需要：它会自动出现，每次修改立即生效。
+插上刷了 `vial` 固件的 Lunet 后，第 2、3、5 步都不需要：它会自动出现，每次修改立即生效。
 
 ```bash
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
@@ -200,7 +200,7 @@ qmk compile -kb lunet -km default
 ## 验证
 
 - ERC、DRC 以及原理图与 PCB 一致性检查均无报错、无悬空未连网络。
-- 测试程序直接解析 KiCad 网表，对左右两半、互联线缆和译码器进行仿真，并运行实际的 `matrix.c`：共 195,483 种情况，覆盖 1 至 4 个触点的全部组合，以及 Print Screen 与其他每个按键的组合，无鬼键。
+- 测试程序直接解析 KiCad 网表，对左右两半、互联线缆和译码器进行仿真，并运行实际的 `matrix.c`：共 195,488 种情况，覆盖 1 至 4 个触点的全部组合，以及 Print Screen 与其他每个按键的组合，无鬼键。
 - `tools/check_fit.py` 检查每一半是否有裸露焊盘位于金属外壳下方，焊点位于轴体下方，或外壳螺柱碰到焊点；共用 PCB 时 DRC 无法发现这些问题。
 - 每次修改硬件，GitHub 都会重复上述检查；每次修改固件，都会重新编译并测试。
 

@@ -76,16 +76,17 @@ bool matrix_scan_custom(matrix_row_t current_matrix[]) {
         gpio_write_pin_high(col_pins[c]);
     }
 
-    // SW24 may close or open halfway through a scan: that row only counts when two scans agree
-    static matrix_row_t row_raw = 0, row_ok = 0;
+    // SW24 may close or open halfway through a scan: that row only counts when two scans agree.
+    // While it is down the row says nothing about its own keys, which stay as they were just before.
+    static matrix_row_t row_raw = 0, row_ok = 0, row_keys = 0;
     if (next[LUNET_SW24_SHARED_ROW] == row_raw) row_ok = row_raw;
-    row_raw                     = next[LUNET_SW24_SHARED_ROW];
-    next[LUNET_SW24_SHARED_ROW] = row_ok;
+    row_raw = next[LUNET_SW24_SHARED_ROW];
     if (row_ok == 0xFF) {
-        // The row says nothing about its own keys while SW24 is down: they stay as the debounced matrix has them
-        next[LUNET_SW24_SHARED_ROW] = matrix_get_row(LUNET_SW24_SHARED_ROW);
         next[LUNET_SW24_ROW] |= (matrix_row_t)1 << LUNET_SW24_COL;
+    } else {
+        row_keys = row_ok;
     }
+    next[LUNET_SW24_SHARED_ROW] = row_keys;
 
     if (lunet_selftest_scan(next)) memset(next, 0, sizeof(next));
 

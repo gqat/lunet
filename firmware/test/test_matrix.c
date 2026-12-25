@@ -11,7 +11,6 @@ bool lunet_encoder_30(void){return half_clicks;} bool lunet_selftest_scan(const 
 void matrix_init_custom(void); bool matrix_scan_custom(matrix_row_t m[]);
 static bool out[32],lvl[32],pull[32]; static bool lk[23],rk[24],tie; static int cw,ccw; // tie: SW24, the row TIE to GND
 static matrix_row_t m[6], e[6]; static int n;
-matrix_row_t matrix_get_row(uint8_t r){return m[r];}
 void gpio_write_pin(pin_t p,bool v){lvl[p]=v;} void gpio_set_pin_output(pin_t p){out[p]=1;}
 void gpio_set_pin_input_high(pin_t p){pull[p]=1;out[p]=0;}
 static int tie_at=-1,waits; void wait_us(int us){assert(us>=10); if(waits++==tie_at)tie=!tie;} // SW24 can change halfway through a scan
@@ -61,5 +60,8 @@ int main(void){
     for(int k=0;k<8;k++)for(int d=0;d<2;d++){                                                // closing and opening in the middle of a scan
         waits=0;tie_at=k;matrix_scan_custom(m);tie_at=-1;assert(m[5]==held);check();assert(m[5]==held);}
     *sw(37)=0;check();
+    // a key released, or pressed, right before SW24 keeps its new state (the debounced matrix would still have the old one)
+    *sw(37)=1;check();*sw(37)=0;matrix_scan_custom(m);matrix_scan_custom(m);tie=1;check();assert(!m[5]);tie=0;check();
+    *sw(37)=1;matrix_scan_custom(m);matrix_scan_custom(m);tie=1;check();assert(m[5]==held);*sw(37)=0;tie=0;check();assert(!m[5]);
     for(int t=0;t<2;t++){int c0=cw;tie=!t;for(int i=0;i<10;i++){phase(1,0);phase(1,1);phase(0,1);phase(0,0);}assert(cw==c0+10);} // the knob turns with it down
     printf("OK: %d checks; every combination of 1 to 4 out of 45 contacts, no ghosting; SW24 with every key; encoder exact\n",n);return 0;}

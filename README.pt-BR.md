@@ -69,9 +69,9 @@ O Lunet nasceu da comparação de 14 teclados split, com medidas tiradas dos arq
 
 Os dados dos outros vêm do [repositório](https://github.com/foostan/crkbd), do [guia do v4](https://github.com/foostan/crkbd/blob/main/docs/corne-cherry/v4/buildguide_en.md) e da [página de firmware](https://github.com/foostan/crkbd/blob/main/docs/firmware/rev4/firmware_en.md) do Corne, e do [repositório](https://github.com/tompi/cheapino) e do [guia do v2](https://tompi.github.io/cheapino/doc/buildguide_v2.html) do Cheapino, lidos em dezembro de 2026. Display, proteção e stagger foram lidos nos arquivos de placa do KiCad de cada um.
 
-Escolha outro teclado se você não quer soldar SMD, quer um projeto já provado em uso (o Lunet ainda não tem protótipo), quer perfil baixo (o Corne tem uma [versão Choc](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)) ou precisa de teclado sem fio (o Lunet é só com fio).
+Escolha outro teclado se você não quer soldar, quer um projeto já provado em uso (o Lunet ainda não tem protótipo), quer perfil baixo (o Corne tem uma [versão Choc](https://github.com/foostan/crkbd/blob/main/docs/corne-chocolate/v4/buildguide_en.md)) ou precisa de teclado sem fio (o Lunet é só com fio).
 
-**Por que um cabo de rede?** Porque ele resolve sem fazer cena. As alternativas foram levadas a sério:
+**Por que um cabo de rede?** Porque ele resolve sem complicação. As alternativas foram levadas a sério:
 
 | Cabo | A favor | Contra |
 |---|---|---|
@@ -83,7 +83,7 @@ Se a placa saísse só montada de fábrica, USB-C seria uma boa escolha. Para so
 
 **Por que um 74HC138?** Um cabo de rede tem 8 fios, e a metade direita precisa de 7 colunas de teclas, 3 linhas e o encoder. No Lunet, 3 fios escolhem a coluna, 3 trazem as linhas e 2 alimentam o decodificador. O encoder ocupa a oitava coluna, sem fio adicional.
 
-A tecla acima do encoder também não gastou fio: ela liga uma linha inteira ao GND, e o firmware reconhece o padrão. O preço é pequeno: enquanto ela está apertada, as teclas da fileira de baixo da direita e o botão do encoder ficam como estavam.
+A tecla acima do encoder também não gastou fio: ela liga uma linha inteira ao GND, e o firmware reconhece o padrão. O preço é pequeno: enquanto ela está apertada, as teclas da fileira de baixo da direita, o polegar interno (AltGr) e o botão do encoder ficam como estavam.
 
 <p align="center"><img src="docs/img/render-explode.gif" alt="Vista explodida: teclas, switches, placa superior, PCB e base" width="80%"></p>
 
@@ -144,7 +144,7 @@ Este é o Lunet no Vial, e dá para abrir igual aí, sem teclado nenhum:
 4. Clique numa tecla e escolha a nova função embaixo. Os números no alto são as camadas.
 5. Gostou? **File → Save current layout...** guarda tudo num arquivo, pronto para carregar no teclado de verdade.
 
-Com o teclado ligado, os passos 2, 3 e 5 somem: ele aparece sozinho, e cada mudança vale na hora.
+Com um Lunet de verdade e o firmware `vial`, os passos 2, 3 e 5 somem: ele aparece sozinho, e cada mudança vale na hora.
 
 ```bash
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
@@ -200,7 +200,7 @@ Cada teclado usa 2 das 5 placas: o lote atende a dois e sobra uma. O valor para 
 ## Verificação
 
 - ERC, DRC e paridade entre esquemático e placa sem violações e sem conexões pendentes.
-- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.483 situações, com todas as combinações de 1 a 4 contatos e a tecla Print Screen junto de cada outra, sem tecla fantasma.
+- O teste lê o netlist do KiCad, simula as duas metades, o cabo e o decodificador e executa o `matrix.c` real: 195.488 situações, com todas as combinações de 1 a 4 contatos e a tecla Print Screen junto de cada outra, sem tecla fantasma.
 - `tools/check_fit.py` procura, em cada metade, pads nus sob corpos metálicos, solda sob os switches e postes do case encostando em solda, o que o DRC não enxerga numa placa compartilhada.
 - O GitHub repete essas verificações a cada mudança no hardware, e compila e testa o firmware a cada mudança nele.
 

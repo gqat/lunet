@@ -6,7 +6,7 @@
   (attr through_hole)
   (pad "" np_thru_hole circle (at 3.81 -2.54) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask") (uuid "e6aa59b2-9847-5b35-95c4-8ad3a327cfa6"))
   (pad "" np_thru_hole circle (at -2.54 -5.08) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask") (uuid "f083092d-6262-5505-84ce-23ca480e9272"))
-  (pad "1" smd roundrect (at 6.91 -2.54) (size 2.2 2.5) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.1) (uuid "462ca445-9578-5df2-944b-fd69ca1132d7"))
+  (pad "1" smd roundrect (at 6.705 -2.54) (size 1.79 2.5) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.1) (uuid "462ca445-9578-5df2-944b-fd69ca1132d7"))
   (pad "2" smd roundrect (at -5.842 -5.08) (size 2.55 2.5) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.1) (uuid "4f7379e2-eab3-5ba3-908f-cb1ae0a69f07"))
   (fp_line (start 4.9 -6.2) (end 4.9 -4.3) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "996ea61d-2ff0-5dde-82f8-383a6afc7716"))
   (fp_rect (start -4.6 -6.9) (end 5.1 -1) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "dd38c861-79ce-5071-b279-1ce20467bb78"))

@@ -6,7 +6,7 @@ A part stays only if it does something the keyboard would miss, at a fair price 
 
 | Part | Decision | Why | What it costs |
 |---|---|---|---|
-| Key above the encoder (SW24) | **added in 4.0** | The empty space there now holds Print Screen. All eight wires and all 24 contacts of the right half were taken, so the key ties a whole row to GND and the firmware recognizes the pattern: no wire, diode or chip | while it is held, the bottom row of the right half and the encoder button stay as they were. All eight contacts of that row at once would read as this key. The knob can be 14 mm wide at most |
+| Key above the encoder (SW24) | **added in 4.0** | The empty space there now holds Print Screen. All eight wires and all 24 contacts of the right half were taken, so the key ties a whole row to GND and the firmware recognizes the pattern: no wire, diode or chip | while it is held, the bottom row of the right half, its inner thumb key and the encoder button stay as they were. All eight contacts of that row at once would read as this key. The knob can be 14 mm wide at most |
 | Encoder | **keep** | Volume, scroll, tabs and screen brightness without a layer. It uses the free eighth column of the decoder | insulating tape under its body |
 | Two inner keys, left only | **keep, may be left empty** | They use the same free column. On the right, that space is Print Screen and the encoder | they sit over the controller, which has to go underneath, and the socket of SW22 needs 0.6 mm filed off the pin header. Moving the controller does not solve it: 0.7 mm to the left puts the pins of the other side under the switch |
 | One controller and an RJ45 cable | **keep** | Half the controllers, one firmware to flash. The plug locks, is easy to solder, and does not short its contacts while going in, as TRRS does. See the comparison below | it looks like Ethernet and is not. The board says so on both faces |
@@ -28,7 +28,7 @@ Reviewed again for 4.0, with USB-C and headphone (TRRS) cables as the alternativ
 
 | | RJ45 | TRRS | USB-C |
 |---|---|---|---|
-| Wires for signals and power | 8 | 4 | 4 to 6, depending on the cable |
+| Wires for signals and power | 8 | 4 | 4 on many cables, more on full-featured ones |
 | Electronics on the right half | 74HC138 | I2C expander | I2C expander, plus a regulator if it carries 5 V |
 | Connecting it while powered | not recommended | can short 3.3 V to GND | not recommended |
 | Soldering | eight pins at 2.54 mm | four or five large pins | pads at 0.5 mm |
