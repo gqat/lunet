@@ -7,7 +7,7 @@ No screen, no battery, no lights.
 ![Both halves of the Lunet on a grey surface, joined by a yellow network cable](img/hero.jpg)
 
 > [!IMPORTANT]
-> Nobody has built one yet. Rev 4.1 passes the electrical, mechanical and firmware checks; the pictures are renders of the CAD files. Order boards now and you're first. [Tell us how it went](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
+> Nobody has built one yet. Rev 4.1 passes the electrical, mechanical and firmware checks; the pictures are renders of the CAD files. Order boards now and you're building the first ones. [Tell us how it went](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
 
 [build](assembly.md) · [gerbers](../hardware/fabrication/lunet-gerbers.zip) · [parts](bom.csv) · [firmware](https://github.com/gqat/lunet/releases/latest) · [case](../case/stl) · [schematic](schematic.pdf) · [board in the browser](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
 
@@ -15,15 +15,15 @@ No screen, no battery, no lights.
 
 ![Top view. Each half is 140 mm wide and 107 mm deep. From the outer column to the inner index column, the keys sit 15, 15, 6, 0, 6 and 9 mm below the middle finger. Key pitch 19.05 mm](img/layout.jpg)
 
-140 × 107 mm per half: three rows of six, three thumb keys. On the inside, two more keys on the left; Print Screen and the knob on the right. Columns follow the fingers, with the middle one 15 mm above the pinky.
+140 × 107 mm per half: three rows of six, three thumb keys. On the inside, two more keys on the left; Print Screen and the knob on the right. Columns follow the fingers, the middle finger's 15 mm above the pinky's.
 
-Try it on paper first: print the [template](layout-1-1.pdf) at 100%.
+Before buying anything, print the [template](layout-1-1.pdf) at 100% and put your hands on it.
 
 | | |
 |---|---|
 | Switches | MX, hotswap, 19.05 mm apart |
 | Knob | EC11 with a button. Volume and mute by default. 14 mm wide at most |
-| Case | 3D-printed, 7 M2 screws per half. Optional 10° wedges, and a recess for a 56 mm MagSafe-type ring (phone stands) |
+| Case | 3D-printed, 7 M2 screws per half. Optional 10° wedges tilt the halves outwards. A recess takes a 56 mm MagSafe-type ring, for magnetic phone stands |
 | Connection | network cable between halves, USB-C to the computer |
 | Firmware | QMK, with VIA or Vial |
 | Cost | about US$ 107 to 125 for one, hand-soldered, switches and keycaps included, at Brazilian retail in December 2026 ([breakdown](assembly.md#estimated-cost)) |
@@ -38,7 +38,7 @@ There used to be a display above the knob. You stop looking at those, so a key g
 
 Flip it and it's the other half. Five boards, the usual minimum, make two keyboards and a spare.
 
-All surface-mount parts, key diodes included, sit on one face: a factory can fit them, or you can, with leaded key diodes if you like. The [JLCPCB files](../hardware/fabrication) are ready but haven't been through a real order. The halves carry different parts, so that's two orders.
+All surface-mount parts, key diodes included, sit on one face: so a factory can fit them. Or solder by hand; key diodes can be the leaded kind. The [JLCPCB files](../hardware/fabrication) are ready but haven't been through a real order. The halves carry different parts, so factory assembly takes two orders.
 
 ## Keymap
 
@@ -57,11 +57,11 @@ Both expect a US layout on the computer. More in the [firmware manual](firmware.
 
 ![The left half taken apart: keycaps, switches, switch plate, board, controller and case](img/exploded.jpg)
 
-1. Print the paper template. Check your hands agree.
+1. Print the paper template. Check it fits your hands.
 2. Order the boards and the [parts](bom.csv).
 3. Print the [case](../case/stl).
 4. Follow the [build guide](assembly.md). Order matters: the controller goes under the two inner keys.
-5. Flash the firmware and join the halves with a straight-through network cable, the ordinary kind.
+5. Flash the firmware and join the halves with a straight-through network cable, the common kind: same colour order in both plugs.
 
 > [!CAUTION]
 > It's an Ethernet connector, but it isn't Ethernet. Never plug a half into a router, a switch or a wall socket.

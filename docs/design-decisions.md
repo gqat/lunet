@@ -2,25 +2,25 @@
 
 Why each part is there. Reviewed for rev 4.1, before any prototype, so "expected" means nobody has measured it.
 
-A part stays if the keyboard would miss it, and it's worth the money, the solder joints and the ways to fail.
+A part stays only if the keyboard would miss it, at a fair price in money, solder joints and ways to fail.
 
 | Part | Decision | Why | What it costs |
 |---|---|---|---|
-| Key above the encoder (SW24) | **added in 4.0** | Print Screen fills the gap. All eight wires and 24 contacts on the right were taken, so it shorts a whole row to GND and the firmware spots it: no wire, diode or chip | while it is held, the bottom row of the right half, its inner thumb key and the encoder button stay as they were. All eight contacts of that row at once would read as this key. The knob can be 14 mm wide at most |
-| Encoder | **keep** | Volume, scroll, tabs and screen brightness without a layer. It uses the free eighth column of the decoder | insulating tape under its body |
+| Key above the encoder (SW24) | **added in 4.0** | Print Screen fills the gap. All eight wires and 24 contacts on the right were taken, so it ties a whole row to GND and the firmware spots it: no wire, diode or chip | while it is held, the bottom row of the right half, its inner thumb key and the encoder button stay as they were. All eight contacts of that row at once would read as this key. The knob can be 14 mm wide at most |
+| Encoder | **keep** | Volume straight away; scroll, tabs and screen brightness on the layers. It uses the free eighth column of the decoder | insulating tape under its body |
 | Two inner keys, left only | **keep, may be left empty** | They use the same free column. On the right, that space is Print Screen and the encoder | they sit over the controller, which has to go underneath, and the socket of SW22 needs 0.6 mm filed off the pin header. Moving the controller does not solve it: 0.7 mm to the left puts the pins of the other side under the switch |
-| One controller and an RJ45 cable | **keep** | Half the controllers, one thing to flash. The plug locks, solders easily, and doesn't short on the way in like TRRS. Table below | it looks like Ethernet and is not. The board says so on both faces |
+| One controller and an RJ45 cable | **keep** | Half the controllers, one firmware to flash. The plug locks, solders easily and, unlike TRRS, doesn't short on the way in. Table below | it looks like Ethernet and is not. The board says so on both faces |
 | 74HC138 decoder | **keep** | Eight columns through three wires, with one diode per key and no ghosting | one SOIC-16 to solder |
 | Key diodes | **changed in 3.3** | Each position takes a diode with leads or an SMD one. Before, a factory could not fit them, and SMD only would have taken the easy part from hand builders | the board was routed again |
 | Fuse F1 | **keep** | A crushed or wrong cable does not pull down the 3.3 V of the controller | expected drop below 0.2 V |
 | ESD parts D25, D26 | **keep, optional by hand** | The cable is touched by hands. The factory fits them for cents. Since 3.3 they protect the power wire too | the smallest joints on the board; the keyboard works without them |
 | C1 on both halves | **changed in 3.3** | The ESD parts send a discharge into the 3.3 V, and the left half had no capacitor near them | one 100 nF capacitor |
 | Pull-ups R1 to R3 | **keep** | On the left they pull up the rows that come back through the cable. On the right they keep the decoder inputs at a known level when the cable is out | the right half would work without them, but leaving them out would make the halves differ for no gain |
-| Hotswap sockets | **keep** | Changing switches without desoldering | required on two keys, optional on the others |
+| Hotswap sockets | **keep** | Changing switches without desoldering | required on SW22 to SW24, optional on the rest |
 | Seven screws, four clamps | **keep** | The three middle screws keep the board from bending under the keys (expected) | they go in before the switches |
 | Wedges and magnetic ring recess | **keep, optional** | Tilt for the price of filament | none if not used |
 | LED on the controller | **removed in 3.3** | It faces the bottom of the case | none |
-| Self-test | **keep** | 200 solder joints, something will fail. It says where to look | firmware only |
+| Self-test | **keep** | With 200 solder joints, something will fail. It says where to look | firmware only |
 
 ## Which cable between the halves
 
@@ -35,9 +35,9 @@ Checked again for 4.0, against USB-C and headphone (TRRS) cables.
 | Wrong thing to plug it into | network port; passive PoE can destroy the controller | headphone output | charger or computer |
 | Size and looks | the worst | good | the best |
 
-RJ45 stays: it's solderable by hand, and the matrix needs no protocol. Sold assembled, it'd be USB-C.
+RJ45 stays: it's solderable by hand, and the matrix needs no protocol. Sold assembled, USB-C would win.
 
-## Passed on
+## Ruled out
 
 - **A display.** It was on the board up to 3.3. You stop looking after a few weeks, it was about 5% of the price, and it sat where the best key goes.
 - **Resistors in series with the cable lines**, against reflections and against someone plugging the keyboard into a network port. The outputs already run at the lowest drive (2 mA) with slow edges, and no resistor saves the controller from passive PoE. Twelve parts for little.

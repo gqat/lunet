@@ -1,6 +1,6 @@
 # Assembly
 
-One PCB, **used twice**. Left half: `F` faces up (jumpers say *RIGHT ONLY*). Right half: flip it, `B` faces up (74HC138, RP2040-Zero outline).
+Same PCB for **both halves**. Left half: `F` faces up (jumpers say *RIGHT ONLY*). Right half: flip it, `B` faces up (74HC138, RP2040-Zero outline).
 
 ![The two faces of the same board: left half and right half](img/boards.jpg)
 
@@ -21,7 +21,7 @@ One PCB, **used twice**. Left half: `F` faces up (jumpers say *RIGHT ONLY*). Rig
 | U2 (74HC138D), C2 (10 µF) | **no** | yes |
 | JP1 to JP3 | **open** | **bridged with solder** |
 
-Don't skip F1: the cable gets its power through it. D25 and D26 guard the cable against static; it works without them.
+Don't skip F1: the cable gets its power through it. D25 and D26 guard the cable lines against static; the keyboard works without them.
 
 ## Before buying
 
@@ -41,7 +41,7 @@ Don't skip F1: the cable gets its power through it. D25 and D26 guard the cable 
 2. **Right half:** bridge JP1, JP2, and JP3 with a solder blob.
 3. **Hotswap sockets** on the bottom face, inside the white silkscreen outline. SW22, SW23, and SW24 have no full outline: there the socket sits over the two 3 mm holes and leaves the 4 mm center hole free. SW22, SW23, and SW24 require sockets; on all other keys they are optional and the switch can be soldered directly.
 4. **Diodes D1 to D21.** Each position takes one diode, of either type: a 1N4148 with leads, on the top face, or a 1N4148W (SMD) on the `B` side. The cathode band faces the white bar, toward the **square** pad.
-5. **Solder J1 (RJ45)** on the top face on both halves, with the opening facing outward, and run the [multimeter test](#multimeter-test). Now, because the controller will hide the pads.
+5. **Solder J1 (RJ45)** on the top face on both halves, with the opening facing outward, and run the [multimeter test](#multimeter-test). Do it now: later the controller hides the pads.
 6. **Left half, RP2040-Zero:** mounts **underneath** the PCB, below SW22 and SW23, with the USB port toward the top edge and the **component side (USB connector, BOOT and RESET buttons) facing away from the PCB**, toward the case floor. The flat side of the module faces the PCB. Looking at the underside of the board with the top edge away from you, the module's 5V pin is at the top left and GP0 at the top right.
    1. Solder the SW22 and SW23 hotswap sockets first and test them: with a switch plugged in, the multimeter beeps between its two contacts only while you press it. The controller covers both for good.
    2. Solder two 1x9 pin headers (sides) and two single pins cut from a header (GP9 and GP13, on the edge opposite the USB port; the three holes between them stay empty) to the module. **The short side of each pin (3 mm) goes into the module.** The long side goes through the PCB and is trimmed. The other way round, the pins stick out below the module beyond the 7.6 mm of room in the case. The plastic body of the header sits between module and PCB and acts as the spacer. **Never seat the module flush against the PCB:** even with the spacer, only about 0.7 mm is left to the sockets. **File the plastic next to pins GP2 to GP6 by 0.6 mm, on the side that faces the middle of the module:** the SW22 socket needs that space (0.55 mm by the drawings). Before soldering, the header must sit flat on the PCB. Not needed if SW22 stays empty and has no socket.
@@ -80,7 +80,7 @@ Use a **straight-through** cable (both ends wired in the same color order). A cr
 
 1. Flash the firmware: hold **BOOT** while plugging in USB, then copy the `.uf2` file onto the `RPI-RP2` drive. The BOOT button is reachable through the slot under the left case.
 2. Unplug USB, connect the two halves, and plug USB back in. Always connect the network cable with USB unplugged.
-3. **Test the keys.** Open a text editor and press **Win + B**. Press every key once, turn the knob both ways, and hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`. Good clue, not gospel.
+3. **Test the keys.** Open a text editor and hold the **Win** thumb key (left half, innermost) and press **B**. Press every key once, turn the knob both ways, and hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`, or `ALL OK`. It's a hint, not a verdict.
 
 ## Troubleshooting
 
@@ -115,4 +115,4 @@ Brazilian retail prices in December 2026, converted at USD 1 = R$ 5.66. One keyb
 | **Total, one keyboard** | **604 to 710** | **107 to 125** |
 | **Per keyboard, building two from the same batch of boards** | **516 to 569** | **91 to 101** |
 
-Five boards cover two keyboards and a spare. The two-keyboard figure halves the PCB cost and counts everything else, shipping included, per keyboard. Hand-soldered: factory assembly is one more order per half, with its own boards and fees. The [bill of materials](bom.csv) marks which prices are researched and which are guesses.
+Five boards cover two keyboards and a spare. The two-keyboard figure halves the PCB cost and counts everything else, shipping included, per keyboard. These prices are for hand soldering. Factory assembly is a separate order for each half, with its own boards and fees. The [bill of materials](bom.csv) marks which prices are researched and which are estimates.

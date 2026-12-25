@@ -6,12 +6,14 @@ Grab a `.uf2` from the [latest release](https://github.com/gqat/lunet/releases/l
 
 | Variant | For |
 |---|---|
-| `default` | US layout, editable in [VIA](https://usevia.app) |
-| `vial` | US layout, editable in [Vial](https://get.vial.today), no extra file |
+| `default` | editable in [VIA](https://usevia.app) |
+| `vial` | editable in [Vial](https://get.vial.today), no extra file |
 
-Bootloader from the keyboard: hold **Win + Q** for 2 seconds. A tap does nothing.
+Both expect the computer to be set to a US layout.
 
-No recompiling to remap. With `vial`, just open Vial. With `default`, open [VIA](https://usevia.app) and load [`lunet-via.json`](../firmware/lunet-via.json) in the *Design* tab.
+Bootloader from the keyboard: hold the **Win** thumb key (left half, innermost) and **Q** for 2 seconds. A tap does nothing.
+
+No recompiling to remap a key or the encoder. With `vial`, just open Vial. With `default`, open [VIA](https://usevia.app) and load [`lunet-via.json`](../firmware/lunet-via.json) in the *Design* tab.
 
 ## Changing keys in Vial
 
@@ -23,7 +25,7 @@ No keyboard needed to plan a keymap:
 2. In **File → Load dummy JSON...**, open `vial.json`. The keyboard appears, under the generic name *[Dummy Keyboard]*.
 3. In **File → Load saved layout...**, open `lunet.vil`. The default keys appear.
 4. Click a key, then pick its new function below. The numbers at the top are the layers.
-5. **File → Save current layout...** keeps it for the real thing.
+5. **File → Save current layout...** saves it to a file for the real keyboard.
 
 With a real Lunet on `vial`, skip 2, 3 and 5: it just shows up, and changes apply at once.
 
@@ -46,7 +48,7 @@ The outer column carries Tab, Ctrl, and Shift on the left, and `[`, `'`, and Shi
 |---|---|---|---|---|
 | Hold | Win | Alt | Ctrl | Shift |
 
-A hold counts after 200 ms, or once you tap a key with the other hand (same hand: wait the 200 ms). Mid-typing, Win, Alt, and Ctrl come out as letters, so pause about 120 ms first. Shift doesn't care.
+A hold counts after 200 ms, or once you tap a key with the other hand (same hand: wait the 200 ms). Mid-typing, Win, Alt, and Ctrl come out as letters, so pause about 120 ms after the last letter before holding them. Shift needs no pause.
 
 **Layers.** Hold a thumb key:
 
@@ -67,15 +69,15 @@ A hold counts after 200 ms, or once you tap a key with the other hand (same hand
 | NUM | switch tab | mute |
 | FUN | screen brightness | mute |
 
-EC11s come in two kinds. Volume only moving every second click? Pick *30 (15 pulses)* in the *Encoder* menu in VIA, hold **Win** and press **T**, or set `LUNET_ENCODER_30` to `1` in `config.h`.
+EC11s come in two kinds. Volume only moving every second click? Do one of these: pick *30 (15 pulses)* in VIA's *Encoder* menu, press **Win + T** (it toggles), or set `LUNET_ENCODER_30` to `1` in `config.h`.
 
 ## Testing the keys
 
-Open a text editor, hold **Win** and press **B**. Press every key once, Print Screen included, and turn the knob both ways. Then hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`. Good clue, not gospel: a cold joint anywhere on the path looks the same.
+Open a text editor, hold **Win** and press **B**. Press every key once, Print Screen included, and turn the knob both ways. Then hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`. Nothing missing? It types `ALL OK` by itself. Good clue, not gospel: a cold joint anywhere on the path looks the same.
 
 ## Print Screen
 
-The key above the knob has no wire. It shorts a whole row to GND and the firmware spots the pattern. While it's held, the right half's bottom row, inner thumb key and knob button stay as they were.
+The key above the knob has no wire of its own. It ties a whole row to GND and the firmware spots the pattern. While it's held, the right half's bottom row, inner thumb key and knob button stay as they were.
 
 ## Build it yourself
 
@@ -83,3 +85,5 @@ The key above the knob has no wire. It shorts a whole row to GND and the firmwar
 cp -r firmware/qmk/lunet ~/qmk_firmware/keyboards/
 qmk compile -kb lunet -km default
 ```
+
+`-km vial` needs the [vial-qmk](https://github.com/vial-kb/vial-qmk) fork.
