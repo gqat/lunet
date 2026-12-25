@@ -107,12 +107,18 @@ for i in range(4): f.pth(str(i+1),-3.81+2.54*i,0,1.5,.9,"rect" if i==0 else "cir
 f.rect(-7.425,-1.5,7.425,15.1,"F.Fab",.1); f.rect(-5.6,4,5.6,9.6,"F.Fab",.1)
 # sem courtyard: na outra metade a area e de SW22 e U1
 f.save(-3,17)
-f=FP("D_DO-35_P7.62mm_Reversible","1N4148 DO-35 7.62 mm pitch, polarity on both faces","diode reversible")
-f.pth("1",0,0,1.6,.8,"rect"); f.pth("2",7.62,0,1.6,.8)
-for L in "FB":
-    f.rect(1.7,-1,5.9,1,f"{L}.SilkS"); f.rect(1.9,-.9,2.5,.9,f"{L}.SilkS",.3); f.rect(-1,-1.15,8.6,1.15,f"{L}.CrtYd",.05)
-f.rect(1.8,-.95,5.8,.95,"F.Fab",.1)
-f.model("${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-35_SOD27_P7.62mm_Horizontal.step"); f.save(-2,2)
+# diodo de tecla: 1N4148 de furo (qualquer face) OU 1N4148W SMD (face B), no mesmo lugar; origem no centro, como a fabrica espera
+f=FP("D_DO-35_or_SOD-123_Reversible","One diode, two options: 1N4148 DO-35 (7.62 mm pitch, either face) or 1N4148W SOD-123 on the back","diode reversible DO-35 SOD-123")
+f.pth("1",-3.81,0,1.6,.8,"rect"); f.pth("2",3.81,0,1.6,.8)
+for n,s in (("1",-1),("2",1)):
+    f.pad(n,"smd","rect",1.65*s,0,.9,1.2,'"B.Cu" "B.Mask" "B.Paste"')
+    f.pad(n,"smd","rect",2.6*s,0,1.6,.5,'"B.Cu"')         # liga o pad SMD ao furo, coberto pela mascara
+for L in "FB": f.rect(-4.8,-1.15,4.8,1.15,f"{L}.CrtYd",.05)
+f.rect(-2.1,-1,2.1,1,"F.SilkS"); f.rect(-1.9,-.9,-1.3,.9,"F.SilkS",.3)
+for y in (-1,1): f.line(-2.1,y,2.1,y,"B.SilkS")
+f.line(-2.56,-.85,-2.56,.85,"B.SilkS",.3)                  # catodo na face B: entre o furo e o pad SMD
+f.rect(-2,-.95,2,.95,"F.Fab",.1); f.rect(-1.4,-.9,1.4,.9,"B.Fab",.1)
+f.model("${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-35_SOD27_P7.62mm_Horizontal.step",(-3.81,0,0)); f.save(-2,2)
 
 # RJ45: 9 furos servem o conector na frente (pino n = furo n) e no verso (pino n = furo 10-n)
 f=FP("RJ45_8P8C_Reversible","Horizontal THT 8P8C RJ45, mountable on either face; shared holes; slots fit shielded and unshielded parts","RJ45 8P8C reversible")

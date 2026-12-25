@@ -16,7 +16,7 @@ for q in k["layouts"]["LAYOUT"]["layout"]:      # KLE: y acumula por linha, x vo
     if dy: o["y"]=dy
     n=f"{r},{c}"+("\n"*9+"e0" if (r,c)==(5,7) else "")          # e0: encoder; a posicao e o botao
     rows.append([o,n] if o else [n]); cy=q["y"]+1
-d={"name":"Lunet","vendorId":k["usb"]["vid"],"productId":k["usb"]["pid"],"matrix":k["matrix_size"],"menus":["qmk_rgblight",DISPLAY,ENCODER],"customKeycodes":[{"name":"Display\nnext","title":"Next display animation","shortName":"Disp"},{"name":"Self\ntest","title":"Press every key and see what to check","shortName":"Test"}],"layouts":{"keymap":rows}}
+d={"name":"Lunet","vendorId":k["usb"]["vid"],"productId":k["usb"]["pid"],"matrix":k["matrix_size"],"menus":[DISPLAY,ENCODER],"customKeycodes":[{"name":"Display\nnext","title":"Next display animation","shortName":"Disp"},{"name":"Self\ntest","title":"Press every key and see what to check","shortName":"Test"}],"layouts":{"keymap":rows}}
 (ROOT/"firmware/lunet-via.json").write_text(json.dumps(d,indent=1),encoding="utf8",newline="\n")
 # confere: 45 posicoes unicas e posicoes reconstruidas
 y=0; seen={}

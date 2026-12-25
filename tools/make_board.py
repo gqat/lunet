@@ -15,13 +15,13 @@ SYS=pathlib.Path(os.environ.get("KICAD10_FOOTPRINT_DIR","C:/Program Files/KiCad/
 pos={}; LATE=[]
 for i,(ref,r,c,x,y,a) in enumerate(KEYS):
     pos[ref]=(x,y,a,"F")
-    dx,dy=rot(3.81,DIODE_DY,a); pos[f"D{i+1}"]=(x+dx,y+dy,a+180,"F")
+    dx,dy=rot(0,DIODE_DY,a); pos[f"D{i+1}"]=(x+dx,y+dy,a+180,"F")
 for ref,r,c,x,y,a in EXTRA: pos[ref]=(x,y,a,"F")
 pos["ENC1"]=(*ENC,180,"B"); pos["DS1"]=(*OLED,180,"B"); pos["U1"]=(*MCU,180,"B"); pos["J1"]=(*RJ,90,"F")
 pos["U2"]=(96.2,SVC,90,"B"); pos["C1"]=(102.9,SVC,90,"B")
 pos["C2"]=(102.9,SVC+5.2,90,"B"); pos["F1"]=(96.2,SVC+6.2,0,"B"); pos["D25"]=(83.4,SVC+1.6,90,"B"); pos["D26"]=(88.2,SVC+4.6,0,"B")
 for i in range(3): pos[f"R{i+1}"]=(99.4,ZY+3.6-3.6*i,180,"B")   # sob o modulo na esquerda, sob o display elevado na direita
-for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(91.9+4.75*i,SVC-2,0,"F")
+for i in range(3): pos[f"JP{i+1}"]=(92.7+2.7*i,SVC+2.2,90,"F"); pos[f"D{22+i}"]=(86.0,23.7+4.75*i,90,"B")   # toda peca SMD fica na face B
 for i,h in enumerate(HOLES): pos[f"H{i+1}"]=(*h,0,"F")
 for c in all_(get(net,"components"),"comp"):
     ref=get(c,"ref")[1]; lib,fpn=get(c,"footprint")[1].split(":")
@@ -81,10 +81,11 @@ def brand(l):
 for l in (FS,BS): brand(l)
 # nome de cada peca SMD na face em que ela entra
 for i in range(3):
-    txt(f"D{22+i}",(91.9,96.65,102.9)[i],SVC-4.15,FS,.8); txt(f"JP{i+1}",92.7+2.7*i,SVC+4.5,FS,.8)
+    txt(f"D{22+i}",88.1,23.7+4.75*i,BS,.8,90); txt(f"JP{i+1}",92.7+2.7*i,SVC+4.5,FS,.8)
     txt(f"R{i+1}",96.2 if i==2 else 99.4,5.5 if i==2 else ZY+1.9-3.6*i,BS,.8)
 for t,x,y in (("U2",96.2,SVC),("C1",102.9,SVC-2.8),("C2",102.9,SVC+8),("F1",99.2,SVC+6.2),("D25",83.4,SVC+4.9),("D26",88.2,SVC+7.2)): txt(t,x,y,BS,.8)
-for l in (FS,BS): txt("NOT ETHERNET",91.6,36.1,l,.9)
+txt("ENC1: TAPE",94.5,34.95,BS,.8)
+for l in (FS,BS): txt("NOT ETHERNET",92.4,36.1,l,.9)
 # orientacao do RP2040-Zero na face B (componentes voltados para fora; GND tambem marca o pino 1 do display)
 for t,x,y in (("5V",101.0,-.26),("GND",100.3,2.28),("3V3",100.4,3.95),("GP0",84.5,-.26),("USB",95.25,-.95),("PARTS",98.1,14.6),("FACE OUT",98.1,16.0)): txt(t,x,y,BS,.8)
 txt("RIGHT",102.1,SVC+1.6,FS,.8); txt("ONLY",102.1,SVC+2.9,FS,.8)

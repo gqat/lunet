@@ -3,7 +3,7 @@ import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "lunet"            # nome dos arquivos e da serigrafia
 TITLE = "LUNET"
-REV = "3.2"
+REV = "3.3"
 AUTHOR = "GABRIEL PEREIRA"
 HW = ROOT / "hardware"
 LIB = NAME                  # biblioteca de footprints/simbolos do projeto
@@ -41,9 +41,9 @@ SVC = ZY+U+31.8             # faixa dos componentes SMD
 BADGE = (44.4, 56.25)        # marca: vao entre a coluna do indicador e o polegar
 HOLES = [(-9.525, 24.5), (-9.525, 43.5), (30.0, 28.6), (47.625, 9.5), (47.625, 28.6), (61.3, 66.6), (87.0, 58.8)]
 LEFT = {"SW22", "SW23", "U1"}                   # pecas exclusivas da metade esquerda
-RIGHT = {"ENC1", "DS1", "U2", "C1", "C2", "D24"} # pecas exclusivas da metade direita
-# codigos da LCSC para a montagem de fabrica, conferidos em 2026-12-25 (encapsulamento e valor)
-LCSC = {"100nF": "C49678", "10uF": "C15850", "10k": "C17414", "1N4148W": "C81598", "200mA": "C883104",
+RIGHT = {"ENC1", "DS1", "U2", "C2", "D24"}       # pecas exclusivas da metade direita
+# codigos da LCSC para a montagem de fabrica, conferidos em 2026-12-25 (encapsulamento e valor); D1 a D21 vao na versao SMD
+LCSC = {"1N4148": "C81598", "100nF": "C49678", "10uF": "C15850", "10k": "C17414", "1N4148W": "C81598", "200mA": "C883104",
         "SRV05-4": "C558418", "74HC138D": "C5602"}
 POST_BASE_R = 2.5           # raio da base do poste do case (ancoragem da rosca M2)
 POST_TOP_R = 1.75           # raio do topo do poste, encostado na placa (livra solda e SMD)

@@ -69,7 +69,7 @@ def sym(lid,ref,val,x,y,rotd=0,fp="",rp=(2.5,-1.5),vp=(2.5,1.5),bom=True,hideval
     return out
 def pwr(n,x,y,rotd=0):
     NP[0]+=1; sym(f"power:{n}",f"#PWR{NP[0]:02d}",n,x,y,rotd,vp=(0,-3.8 if n!="GND" else 4.2),rp=(0,0))
-DFP=f"{LIB}:D_DO-35_P7.62mm_Reversible"
+DFP=f"{LIB}:D_DO-35_or_SOD-123_Reversible"
 # --- matriz
 X0,Y0=30.48,40.64; DX,DY=25.4,22.86
 text("3x7 MATRIX PER HALF (column 6 = thumbs) - active-low columns, pulled-up rows",X0-10.16,Y0-12.7)
@@ -160,7 +160,7 @@ sx,sy=370.84,50.8
 text("LINK PROTECTION - both halves",sx-25.4,ry-17.78)
 q=sym("Device:Polyfuse","F1","200mA",sx,sy,90,"Fuse:Fuse_0805_2012Metric_Pad1.15x1.40mm_HandSolder",rp=(-1.3,-3),vp=(-3,3.5))
 l,r=sorted((q["1"],q["2"])); stub(l,"VLINK",-1); wire(r,(r[0]+5.08,r[1])); pwr("+3V3",r[0]+5.08,r[1])
-for i,nets_ in enumerate((("L2","L3","L4",None),("L6","L7","L8",None))):
+for i,nets_ in enumerate((("L2","L3","L4","VLINK"),("L6","L7","L8",None))):
     y=sy+30.48+i*38.1
     q=sym("Power_Protection:SRV05-4",f"D{25+i}","SRV05-4",sx,y,0,"Package_TO_SOT_SMD:SOT-23-6_Handsoldering",rp=(3,-12),vp=(3,12))
     pwr("GND",*q["2"]); pwr("+3V3",*q["5"])
