@@ -123,6 +123,8 @@ EC11 有两种类型。如果音量每两格才变化一次，请在 VIA 的 *En
 
 如需免编译修改任意键位或旋钮功能，请使用 `vial` 版本配合 Vial；另外两个版本请打开 [VIA](https://usevia.app)，并在 *Design* 选项卡中加载 [`lunet-via.json`](firmware/lunet-via.json)。
 
+<p align="center"><img src="docs/img/vial.png" alt="键盘在 Vial 中的显示效果（根据固件内的定义绘制）" width="90%"><br><sub>键盘在 Vial 中的显示效果（根据固件内的定义绘制）</sub></p>
+
 **显示屏**
 
 <p align="center"><img src="docs/img/display.gif" alt="显示屏动画：睡觉的小猫、Caps Lock、NAV 层与 F5" width="100%"></p>

@@ -6,13 +6,21 @@ The first two numbers follow the PCB revision printed on the board; the third ch
 
 New PCB, routed again. Do not mix its files with those of 3.2. The case is the same.
 
+### Added
+
+- `vial` firmware variant: remap in Vial, without loading a file.
+- **Win + T** chooses the encoder type (20 or 30 clicks) without an app.
+- [Why each part is on the board](docs/design-decisions.md), and what was rejected.
+
 ### Changed
 
 - Each key diode position takes either a 1N4148 with leads or an SMD 1N4148W. A factory can now fit every diode, and hand builders keep the easy part.
 - All SMD parts are on one face, so factory assembly needs only one side.
 - The fused power wire of the cable now has ESD protection too, on a channel of D25 that was unused.
 - C1 is fitted on both halves, next to the ESD parts.
-- Firmware variants went from three to two: `default` (US) and `abnt2`, both editable in VIA. `default` is what `via` was.
+- The `via` firmware variant is gone: `default` (US) is now editable in VIA too, like `abnt2`.
+- VIA shows the thumb keys at their real angle.
+- All comments in the scripts are in English.
 
 ### Fixed
 

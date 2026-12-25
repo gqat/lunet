@@ -16,7 +16,7 @@ The files in `hardware/` are generated. Change the source and run the script, ot
 | Gerbers, factory BOM and placement files, schematic PDF | nothing: they come from the board | `tools/export_fab.sh` |
 | Case | `case/make_case.py` | `python case/make_case.py` (needs `cadquery` and `shapely`) |
 | Key map | `firmware/qmk/lunet/layers.h` | QMK, see below |
-| VIA definition | `firmware/qmk/lunet/keyboard.json` or `tools/make_via.py` | `python tools/make_via.py` |
+| VIA and Vial definitions | `firmware/qmk/lunet/keyboard.json` or `tools/make_via.py` | `python tools/make_via.py` |
 | Display drawings | `firmware/qmk/lunet/art.h`, one character per pixel | the display test |
 
 The scripts expect KiCad 10 in its default Windows folder. Elsewhere, set `KICAD_BIN` (folder of `kicad-cli`), `KICAD_PY` (the Python that has `pcbnew`) and `PY`:

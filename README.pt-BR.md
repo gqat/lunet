@@ -123,6 +123,8 @@ Existem dois tipos de EC11. Se o volume só mudar a cada dois cliques, escolha *
 
 Para mudar qualquer tecla ou o encoder sem recompilar, use a variante `vial` com o Vial. Nas outras duas, abra o [VIA](https://usevia.app) e carregue [`lunet-via.json`](firmware/lunet-via.json) na aba *Design*.
 
+<p align="center"><img src="docs/img/vial.png" alt="Como o teclado aparece no Vial (desenho feito a partir da definição que vai no firmware)" width="90%"><br><sub>Como o teclado aparece no Vial (desenho feito a partir da definição que vai no firmware)</sub></p>
+
 **Display**
 
 <p align="center"><img src="docs/img/display.gif" alt="Animações do display: gatinho dormindo, Caps Lock, camada NAV e F5" width="100%"></p>

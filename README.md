@@ -123,6 +123,8 @@ EC11 encoders come in two types. If the volume only changes every second click, 
 
 To remap any key or the encoder without recompiling, use the `vial` variant with Vial. With the other two, open [VIA](https://usevia.app), and load [`lunet-via.json`](firmware/lunet-via.json) in the *Design* tab.
 
+<p align="center"><img src="docs/img/vial.png" alt="How the keyboard appears in Vial (drawn from the definition in the firmware)" width="90%"><br><sub>How the keyboard appears in Vial (drawn from the definition in the firmware)</sub></p>
+
 **Display**
 
 <p align="center"><img src="docs/img/display.gif" alt="Display animations: sleeping cat, Caps Lock, NAV layer, and F5" width="100%"></p>
