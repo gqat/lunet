@@ -78,6 +78,11 @@
    "name": "Self\ntest",
    "title": "Press every key and see what to check",
    "shortName": "Test"
+  },
+  {
+   "name": "Knob\ntype",
+   "title": "Encoder with 20 or 30 clicks per turn",
+   "shortName": "Knob"
   }
  ],
  "layouts": {

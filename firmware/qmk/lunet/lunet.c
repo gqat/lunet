@@ -126,6 +126,12 @@ bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
                 config_save();
             }
             return false;
+        case LN_KNOB:
+            if (record->event.pressed) {
+                config.encoder_30 = !config.encoder_30;
+                config_save();
+            }
+            return false;
         case LN_TEST:
             if (record->event.pressed) selftest_begin();
             return false;

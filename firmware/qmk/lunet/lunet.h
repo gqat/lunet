@@ -10,6 +10,7 @@
 enum lunet_keycodes {
     DISP_NXT = QK_KB_0, // next display option; the choice is saved
     LN_TEST,            // self-test: press every key, see what is missing
+    LN_KNOB,            // encoder type: 20 or 30 clicks per turn; the choice is saved
 };
 
 // Order used by VIA (firmware/lunet-via.json)

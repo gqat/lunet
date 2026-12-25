@@ -6,7 +6,7 @@ NUM=[["","!","@","#","$","%","","{","[","(","−","=","","}","]",")","_","\\",",
 # segurar na fileira de descanso (home row mods) e camada FUN (segurar Win), de firmware/qmk/lunet/layers.h; mesma ordem de KM
 HOLD=[{"A":"Win","S":"Alt","D":"Ctrl","F":"Shift"},{"J":"Shift","K":"Ctrl","L":"Alt",";":"Win"}]
 TAPHOLD={"Space":"NAV","Enter":"NUM","Win":"FUN"}
-FUN=[{"Q":"Boot","G":"Display","B":"Test"},{"Y":"F12","U":"F7","I":"F8","O":"F9","H":"F11","J":"F4","K":"F5","L":"F6","N":"F10","M":"F1",",":"F2",".":"F3"}]
+FUN=[{"Q":"Boot","T":"Knob","G":"Display","B":"Test"},{"Y":"F12","U":"F7","I":"F8","O":"F9","H":"F11","J":"F4","K":"F5","L":"F6","N":"F10","M":"F1",",":"F2",".":"F3"}]
 INK,DIM,BLUE,AMB,GRN,VIO,BG="#efe6cf","#9aa1b3","#8fb4ff","#e8b36a","#8fd6a0","#d6a8ff","#0e0f13"
 W,H,s=1370,595,4.45
 def key(x,y,a,t,nav="",num="",fill="#262a34",fg=INK,hold="",fun="",layer=""):

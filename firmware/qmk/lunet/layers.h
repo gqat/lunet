@@ -56,7 +56,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                    KC_COMM, KC_0,    KC_DOT,           _______, _______, _______
     ),
     [FUN] = LAYOUT(
-        XXXXXXX, QK_BOOT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,          KC_F12,  KC_F7,   KC_F8,   KC_F9,   XXXXXXX, XXXXXXX,
+        XXXXXXX, QK_BOOT, XXXXXXX, XXXXXXX, XXXXXXX, LN_KNOB, _______,          KC_F12,  KC_F7,   KC_F8,   KC_F9,   XXXXXXX, XXXXXXX,
         _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, DISP_NXT, _______, _______, KC_F11,  KC_F4,   KC_F5,   KC_F6,   XXXXXXX, XXXXXXX,
         _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, LN_TEST,                   KC_F10,  KC_F1,   KC_F2,   KC_F3,   XXXXXXX, _______,
                                    _______, _______, _______,          _______, _______, _______

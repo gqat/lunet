@@ -27,12 +27,15 @@ jobs:
     container: ghcr.io/qmk/qmk_cli
     strategy:
       matrix:
-        keymap: [default, abnt2]
+        include:
+          - {keymap: default, repo: qmk/qmk_firmware}
+          - {keymap: abnt2, repo: qmk/qmk_firmware}
+          - {keymap: vial, repo: vial-kb/vial-qmk, ref: dd43959ae5c08d8a28d38a1acf7b04e86b14a344} # the Vial fork has no releases
     steps:
       - uses: actions/checkout@v4
         with: {path: lunet}
       - uses: actions/checkout@v4
-        with: {repository: qmk/qmk_firmware, ref: "${{ env.QMK_REF }}", path: qmk, submodules: recursive}
+        with: {repository: "${{ matrix.repo }}", ref: "${{ matrix.ref || env.QMK_REF }}", path: qmk, submodules: recursive}
       - run: |
           git config --global --add safe.directory '*'
           cp -r lunet/firmware/qmk/lunet qmk/keyboards/lunet

@@ -60,6 +60,7 @@ int main(int n,char**a){ dir=n>1?a[1]:0; static uint8_t cat[256],nav[256],first[
     via(id_custom_set_value,2,40); last_key=now; oled_task_kb(); assert(panel==40); lost=1; now+=300; housekeeping_task_kb(); oled_task_kb(); assert(panel==40);
     // encoder type
     via(id_custom_set_value,3,1); assert(lunet_encoder_30()); via(id_custom_set_value,3,7); assert(lunet_encoder_30()); via(id_custom_set_value,3,0); assert(!lunet_encoder_30());
+    { keyrecord_t k={{1}}; assert(!process_record_kb(LN_KNOB,&k)&&lunet_encoder_30()); k.event.pressed=0; process_record_kb(LN_KNOB,&k); keyboard_post_init_kb(); assert(lunet_encoder_30()); assert(!key(LN_KNOB)&&!lunet_encoder_30()); } // from the keyboard, saved
     // self-test: a display that answers a moment after the first power-on still shows it; a later one does not start it
     { matrix_row_t z[6]={0}; eeprom=0; plugged=0; keyboard_post_init_kb(); now+=300; housekeeping_task_kb(); assert(!lunet_selftest_active());
       plugged=1; now+=300; housekeeping_task_kb(); assert(lunet_selftest_active()); now+=61000; lunet_selftest_scan(z); housekeeping_task_kb(); assert(eeprom&&!typed[0]);
