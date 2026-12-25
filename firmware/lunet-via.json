@@ -7,7 +7,6 @@
   "cols": 8
  },
  "menus": [
-  "qmk_rgblight",
   {
    "label": "Display",
    "content": [

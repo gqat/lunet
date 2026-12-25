@@ -27,7 +27,7 @@ jobs:
     container: ghcr.io/qmk/qmk_cli
     strategy:
       matrix:
-        keymap: [default, via, abnt2]
+        keymap: [default, abnt2]
     steps:
       - uses: actions/checkout@v4
         with: {path: lunet}

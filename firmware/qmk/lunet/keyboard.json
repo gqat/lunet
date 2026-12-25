@@ -6,7 +6,7 @@
     "usb": {
         "vid": "0xFEED",
         "pid": "0x4C55",
-        "device_version": "3.2.1"
+        "device_version": "3.3.0"
     },
     "processor": "RP2040",
     "bootloader": "rp2040",
@@ -15,7 +15,6 @@
         "extrakey": true,
         "mousekey": true,
         "nkro": true,
-        "rgblight": true,
         "encoder": true,
         "oled": true
     },
@@ -29,18 +28,6 @@
     "matrix_size": {
         "rows": 6,
         "cols": 8
-    },
-    "ws2812": {
-        "pin": "GP16",
-        "driver": "vendor"
-    },
-    "rgblight": {
-        "led_count": 1,
-        "max_brightness": 60,
-        "sleep": true,
-        "default": {
-            "val": 20
-        }
     },
     "layouts": {
         "LAYOUT": {
