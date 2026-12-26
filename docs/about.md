@@ -1,13 +1,11 @@
 # About Lunet
 
-45 keys and a knob, in two halves. One RP2040-Zero on the left runs both, over a network cable.
+A split keyboard with 45 keys and a knob. One RP2040-Zero on the left half runs both halves over a network cable.
 
 No screen, no battery, no lights.
 
-![Both halves of the Lunet on a grey surface, joined by a yellow network cable](img/hero.jpg)
-
 > [!IMPORTANT]
-> Nobody has built one yet. Rev 4.1 passes the electrical, mechanical and firmware checks; the pictures are renders of the CAD files. Order boards now and you're building the first ones. [Tell us how it went](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
+> No Lunet has been built yet. Revision 4.1 passes the electrical, mechanical and firmware checks, and the pictures are renders of the CAD files. Boards ordered now will be the first ones built. [Send a build report](https://github.com/gqat/lunet/issues/new?template=build-report.yml).
 
 [build](assembly.md) · [gerbers](../hardware/fabrication/lunet-gerbers.zip) · [parts](bom.csv) · [firmware](https://github.com/gqat/lunet/releases/latest) · [case](../case/stl) · [schematic](schematic.pdf) · [board in the browser](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Fgqat%2Flunet%2Fblob%2Fmain%2Fhardware%2Flunet.kicad_pcb)
 
@@ -15,9 +13,9 @@ No screen, no battery, no lights.
 
 ![Top view. Each half is 140 mm wide and 107 mm deep. From the outer column to the inner index column, the keys sit 15, 15, 6, 0, 6 and 9 mm below the middle finger. Key pitch 19.05 mm](img/layout.jpg)
 
-140 × 107 mm per half: three rows of six, three thumb keys. On the inside, two more keys on the left; Print Screen and the knob on the right. Columns follow the fingers, the middle finger's 15 mm above the pinky's.
+Each half measures 140 × 107 mm, with three rows of six keys and three thumb keys. The inner side holds two more keys on the left, and Print Screen and the knob on the right. The columns follow the fingers: the middle finger's column sits 15 mm above the pinky's.
 
-Before buying anything, print the [template](layout-1-1.pdf) at 100% and put your hands on it.
+To try the layout before buying parts, print the [template](layout-1-1.pdf) at 100% and rest your hands on it.
 
 | | |
 |---|---|
@@ -30,21 +28,21 @@ Before buying anything, print the [template](layout-1-1.pdf) at 100% and put you
 
 ![Print Screen, the knob and the cable on the right half](img/corner.jpg)
 
-There used to be a display above the knob. You stop looking at those, so a key got the spot.
+Earlier revisions had a display above the knob. Print Screen replaced it in 4.0.
 
 ## One board, both halves
 
 ![The two faces of the same board: left half and right half](img/boards.jpg)
 
-Flip it and it's the other half. Five boards, the usual minimum, make two keyboards and a spare.
+Turned over, the board for one half serves the other. Five boards, the usual minimum order, make two keyboards and one spare.
 
-All surface-mount parts, key diodes included, sit on one face: so a factory can fit them. Or solder by hand; key diodes can be the leaded kind. The [JLCPCB files](../hardware/fabrication) are ready but haven't been through a real order. The halves carry different parts, so factory assembly takes two orders.
+All surface-mount parts, key diodes included, sit on one face: so a factory can fit them. They can also be soldered by hand, and the key diodes can be leaded. The [JLCPCB files](../hardware/fabrication) are ready but have not been used in an order yet. The halves carry different parts, so factory assembly takes two orders.
 
 ## Keymap
 
 ![Base layer. The small word on a key is what it does while held](img/keymap.svg)
 
-Tap `A`, get A. Hold it, get Win. The thumbs open three layers: arrows and mouse, numbers and symbols, F keys.
+A tap on `A` types the letter; holding it gives Win. The thumb keys open three layers: arrows and mouse, numbers and symbols, and F keys.
 
 | Download | Change keys with |
 |---|---|
@@ -57,14 +55,14 @@ Both expect a US layout on the computer. More in the [firmware manual](firmware.
 
 ![The left half taken apart: keycaps, switches, switch plate, board, controller and case](img/exploded.jpg)
 
-1. Print the paper template. Check it fits your hands.
+1. Print the paper template and check that the layout fits your hands.
 2. Order the boards and the [parts](bom.csv).
 3. Print the [case](../case/stl).
-4. Follow the [build guide](assembly.md). Order matters: the controller goes under the two inner keys.
-5. Flash the firmware and join the halves with a straight-through network cable, the common kind: same colour order in both plugs.
+4. Follow the [build guide](assembly.md). The order matters: the controller goes under the two inner keys.
+5. Flash the firmware and join the halves with a straight-through network cable (the same color order in both plugs). Connect it with USB unplugged.
 
 > [!CAUTION]
-> It's an Ethernet connector, but it isn't Ethernet. Never plug a half into a router, a switch or a wall socket.
+> The connector is the one used for Ethernet, but this is not Ethernet. Never plug a half into a router, a switch or a wall socket.
 
 ## In this repository
 

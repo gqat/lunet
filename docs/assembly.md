@@ -1,6 +1,11 @@
 # Assembly
 
-Same PCB for **both halves**. Left half: `F` faces up (jumpers say *RIGHT ONLY*). Right half: flip it, `B` faces up (74HC138, RP2040-Zero outline).
+Same PCB for **both halves**. Left half: `F` faces up (jumpers say *RIGHT ONLY*). Right half: turned over, `B` faces up (74HC138, RP2040-Zero outline).
+
+No Lunet has been built yet. Revision 4.1 passes the electrical, mechanical and firmware checks.
+
+> [!CAUTION]
+> The halves use an Ethernet connector, but this is not Ethernet. Never plug a half into a router, a switch or a wall socket: passive PoE can destroy the controller.
 
 ![The two faces of the same board: left half and right half](img/boards.jpg)
 
@@ -21,29 +26,29 @@ Same PCB for **both halves**. Left half: `F` faces up (jumpers say *RIGHT ONLY*)
 | U2 (74HC138D), C2 (10 µF) | **no** | yes |
 | JP1 to JP3 | **open** | **bridged with solder** |
 
-Don't skip F1: the cable gets its power through it. D25 and D26 guard the cable lines against static; the keyboard works without them.
+F1 is required: the cable is powered through it. D25 and D26 guard the cable lines against static; the keyboard works without them.
 
 ## Before buying
 
 - **Tools:** soldering iron with a fine tip, solder, flux, tweezers, flush cutters, a small flat file, multimeter, Kapton tape, and a PH0 screwdriver whose shaft is at most 3 mm wide.
 - **USB fit:** print `lunet_test_usb.stl` (2 g) and try your cable before printing the whole case.
 - **Size:** print [`layout-1-1.pdf`](layout-1-1.pdf) at 100% scale and check the 100 mm ruler.
-- **RJ45:** 8P8C, 90°, THT, Amphenol 54602 / Ninigi GE footprint: two rows of 4 pins at 2.54 mm pitch and two 3.2 mm locating pegs spaced 11.43 mm apart. No LEDs, they don't fit. Plain unshielded plastic is best.
+- **RJ45:** 8P8C, 90°, THT, Amphenol 54602 / Ninigi GE footprint: two rows of 4 pins at 2.54 mm pitch and two 3.2 mm locating pegs spaced 11.43 mm apart. Models with LEDs do not fit. Prefer the unshielded plastic version.
 - **Switches:** 5-pin.
 - **RP2040-Zero:** without pre-soldered headers.
 - **Encoder:** push-button EC11, 5-pin, 15 mm shaft. Both 20 clicks/20 pulses and 30 clicks/15 pulses work; the second needs a setting (see the [firmware manual](firmware.md#encoder)).
-- **Knob:** 14 mm in diameter at most, for a 6 mm shaft. Any wider and it rubs the Print Screen keycap.
+- **Knob:** 14 mm in diameter at most, for a 6 mm shaft. A wider one rubs against the Print Screen keycap.
 
 ## Step by step
 
 1. **SMD.** All on the `B` side. On both halves: D22, D23, R1 to R3, C1, F1, D25, and D26. On the right only: D24, U2, and C2. Names are on the PCB. **Check the direction:** the band (cathode) of D22 to D24 goes to the closed end of the white outline, and pin 1 of U2, D25, and D26 to the mark. D25 or D26 the wrong way round shorts 3V3 to GND.
-   **To have them soldered at the factory:** [`hardware/fabrication/`](../hardware/fabrication) has a parts list (`lunet-bom-*.csv`) and a placement file (`lunet-cpl-*.csv`) for each half, in JLCPCB's column format. Parts are picked (LCSC codes) and all on face `B` (*Bottom*), key diodes D1 to D21 included, so skip step 4. One order per half. Nobody has ordered with these files yet: check every position and rotation in the preview, above all U2, D25, and D26.
+   **To have them soldered at the factory:** [`hardware/fabrication/`](../hardware/fabrication) has a parts list (`lunet-bom-*.csv`) and a placement file (`lunet-cpl-*.csv`) for each half, in JLCPCB's column format. Parts are picked (LCSC codes) and all on face `B` (*Bottom*), key diodes D1 to D21 included, so skip step 4. One order per half. These files have not been used in an order yet: check every position and rotation in the preview, above all U2, D25, and D26.
 2. **Right half:** bridge JP1, JP2, and JP3 with a solder blob.
 3. **Hotswap sockets** on the bottom face, inside the white silkscreen outline. SW22, SW23, and SW24 have no full outline: there the socket sits over the two 3 mm holes and leaves the 4 mm center hole free. SW22, SW23, and SW24 require sockets; on all other keys they are optional and the switch can be soldered directly.
 4. **Diodes D1 to D21.** Each position takes one diode, of either type: a 1N4148 with leads, on the top face, or a 1N4148W (SMD) on the `B` side. The cathode band faces the white bar, toward the **square** pad.
 5. **Solder J1 (RJ45)** on the top face on both halves, with the opening facing outward, and run the [multimeter test](#multimeter-test). Do it now: later the controller hides the pads.
 6. **Left half, RP2040-Zero:** mounts **underneath** the PCB, below SW22 and SW23, with the USB port toward the top edge and the **component side (USB connector, BOOT and RESET buttons) facing away from the PCB**, toward the case floor. The flat side of the module faces the PCB. Looking at the underside of the board with the top edge away from you, the module's 5V pin is at the top left and GP0 at the top right.
-   1. Solder the SW22 and SW23 hotswap sockets first and test them: with a switch plugged in, the multimeter beeps between its two contacts only while you press it. The controller covers both for good.
+   1. Solder the SW22 and SW23 hotswap sockets first and test them: with a switch plugged in, the multimeter beeps between its two contacts only while you press it. Once installed, the controller covers both.
    2. Solder two 1x9 pin headers (sides) and two single pins cut from a header (GP9 and GP13, on the edge opposite the USB port; the three holes between them stay empty) to the module. **The short side of each pin (3 mm) goes into the module.** The long side goes through the PCB and is trimmed. The other way round, the pins stick out below the module beyond the 7.6 mm of room in the case. The plastic body of the header sits between module and PCB and acts as the spacer. **Never seat the module flush against the PCB:** even with the spacer, only about 0.7 mm is left to the sockets. **File the plastic next to pins GP2 to GP6 by 0.6 mm, on the side that faces the middle of the module:** the SW22 socket needs that space (0.55 mm by the drawings). Before soldering, the header must sit flat on the PCB. Not needed if SW22 stays empty and has no socket.
    3. **Check before soldering to the PCB:** the module's 5V pin is over the **square** pad, GP0 is over the pad marked **GP0**, and you can see the BOOT and RESET buttons. The PCB is marked `5V`, `GND`, `3V3`, `GP0`, `USB`, and `PARTS FACE OUT`.
    4. Solder, then trim flush the pins protruding through the top face, where the switches sit.
@@ -51,9 +56,9 @@ Don't skip F1: the cable gets its power through it. D25 and D26 guard the cable 
 8. **Switches and three screws, before the case.** Three M2 x 8 screws go through the plate holes near the middle and index columns, and their heads rest on the PCB, under the plate. With the neighboring switches in place, a 3.8 to 4 mm head no longer passes: two switch bodies (15.6 mm) leave only 3.45 mm between them. So follow this order:
    1. Put the switch plate over the PCB and press in SW1, SW6, SW13, and SW18, at the corners. This holds the plate in position.
    2. Drop the three M2 x 8 screws into their holes.
-   3. Press in the rest. Hold each hotswap socket from below with a finger: pressing without support can tear the socket off. Without sockets, solder the switches now. Do not rest the board on the screw tips.
+   3. Press in the remaining switches. Hold each hotswap socket from below with a finger: pressing without support can tear the socket off. Without sockets, solder the switches now. Do not rest the board on the screw tips.
 9. **Case:** lower the set into the bottom case, guiding the three screw tips into the standoffs. Tighten the M2 x 8 screws with a screwdriver whose tip and shaft are at most 3 mm wide (a PH0, for example). In the other four holes (two by the pinky, one between the first two thumb keys, one beside the RJ45), insert a `lunet_clamp` with the flange up and an M2 x 12 screw: it keeps the plate from lifting.
-10. **Keycaps and knob.** On the left half, SW1 to SW21 sit rotated 180° relative to the right half. That's normal.
+10. **Keycaps and knob.** On the left half, SW1 to SW21 sit rotated 180° relative to the right half. This is expected.
 
 ## 3D-printed case
 
@@ -80,7 +85,7 @@ Use a **straight-through** cable (both ends wired in the same color order). A cr
 
 1. Flash the firmware: hold **BOOT** while plugging in USB, then copy the `.uf2` file onto the `RPI-RP2` drive. The BOOT button is reachable through the slot under the left case.
 2. Unplug USB, connect the two halves, and plug USB back in. Always connect the network cable with USB unplugged.
-3. **Test the keys.** Open a text editor and hold the **Win** thumb key (left half, innermost) and press **B**. Press every key once, turn the knob both ways, and hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`, or `ALL OK`. It's a hint, not a verdict.
+3. **Test the keys.** Open a text editor and hold the **Win** thumb key (left half, innermost) and press **B**. Press every key once, turn the knob both ways, and hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`, or `ALL OK`. Treat it as an indication, not a certainty.
 
 ## Troubleshooting
 

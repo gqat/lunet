@@ -1,15 +1,15 @@
 # Design decisions
 
-Why each part is there. Reviewed for rev 4.1, before any prototype, so "expected" means nobody has measured it.
+Why each part is there. Reviewed for rev 4.1, before any prototype, so "expected" marks what has not been measured.
 
 A part stays only if the keyboard would miss it, at a fair price in money, solder joints and ways to fail.
 
 | Part | Decision | Why | What it costs |
 |---|---|---|---|
-| Key above the encoder (SW24) | **added in 4.0** | Print Screen fills the gap. All eight wires and 24 contacts on the right were taken, so it ties a whole row to GND and the firmware spots it: no wire, diode or chip | while it is held, the bottom row of the right half, its inner thumb key and the encoder button stay as they were. All eight contacts of that row at once would read as this key. The knob can be 14 mm wide at most |
+| Key above the encoder (SW24) | **added in 4.0** | Print Screen fills the gap. All eight wires and 24 contacts on the right were taken, so it ties a whole row to GND and the firmware recognizes it: no wire, diode or chip | while it is held, the bottom row of the right half, its inner thumb key and the encoder button stay as they were. All eight contacts of that row at once would read as this key. The knob can be 14 mm wide at most |
 | Encoder | **keep** | Volume straight away; scroll, tabs and screen brightness on the layers. It uses the free eighth column of the decoder | insulating tape under its body |
 | Two inner keys, left only | **keep, may be left empty** | They use the same free column. On the right, that space is Print Screen and the encoder | they sit over the controller, which has to go underneath, and the socket of SW22 needs 0.6 mm filed off the pin header. Moving the controller does not solve it: 0.7 mm to the left puts the pins of the other side under the switch |
-| One controller and an RJ45 cable | **keep** | Half the controllers, one firmware to flash. The plug locks, solders easily and, unlike TRRS, doesn't short on the way in. Table below | it looks like Ethernet and is not. The board says so on both faces |
+| One controller and an RJ45 cable | **keep** | Half the controllers, one firmware to flash. The plug locks, solders easily and, unlike TRRS, does not short its contacts while going in. See the table below | it looks like Ethernet and is not. The board says so on both faces |
 | 74HC138 decoder | **keep** | Eight columns through three wires, with one diode per key and no ghosting | one SOIC-16 to solder |
 | Key diodes | **changed in 3.3** | Each position takes a diode with leads or an SMD one. Before, a factory could not fit them, and SMD only would have taken the easy part from hand builders | the board was routed again |
 | Fuse F1 | **keep** | A crushed or wrong cable does not pull down the 3.3 V of the controller | expected drop below 0.2 V |
@@ -20,7 +20,7 @@ A part stays only if the keyboard would miss it, at a fair price in money, solde
 | Seven screws, four clamps | **keep** | The three middle screws keep the board from bending under the keys (expected) | they go in before the switches |
 | Wedges and magnetic ring recess | **keep, optional** | Tilt for the price of filament | none if not used |
 | LED on the controller | **removed in 3.3** | It faces the bottom of the case | none |
-| Self-test | **keep** | With 200 solder joints, something will fail. It says where to look | firmware only |
+| Self-test | **keep** | With 200 solder joints, a fault is likely. The test says where to look | firmware only |
 
 ## Which cable between the halves
 
@@ -35,13 +35,13 @@ Checked again for 4.0, against USB-C and headphone (TRRS) cables.
 | Wrong thing to plug it into | network port; passive PoE can destroy the controller | headphone output | charger or computer |
 | Size and looks | the worst | good | the best |
 
-RJ45 stays: it's solderable by hand, and the matrix needs no protocol. Sold assembled, USB-C would win.
+RJ45 stays: it can be soldered by hand, and the matrix needs no protocol. For a keyboard sold assembled, USB-C would be the first choice.
 
 ## Ruled out
 
-- **A display.** It was on the board up to 3.3. You stop looking after a few weeks, it was about 5% of the price, and it sat where the best key goes.
+- **A display.** It was on the board up to 3.3. It added about 5% to the price and took the best position for a key.
 - **Resistors in series with the cable lines**, against reflections and against someone plugging the keyboard into a network port. The outputs already run at the lowest drive (2 mA) with slow edges, and no resistor saves the controller from passive PoE. Twelve parts for little.
 - **A controller on each half.** Two boards to buy and to flash, and a synchronization protocol, to remove one chip and three solder jumpers.
-- **Wireless.** It needs another controller, a battery and other firmware on each half. That's a different keyboard.
-- **Low-profile Choc switches.** Another plate, case and key spacing. The footprints are in the library if you want to try.
+- **Wireless.** It needs another controller, a battery and other firmware on each half. That is a different keyboard.
+- **Low-profile Choc switches.** Another plate, case and key spacing. The footprint library already includes them.
 - **Zero-ohm resistors instead of JP1 to JP3.** Three drops of solder are quicker than three parts, and the self-test names a jumper that was forgotten.

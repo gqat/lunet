@@ -2,7 +2,7 @@
 
 ## Install and remap
 
-Grab a `.uf2` from the [latest release](https://github.com/gqat/lunet/releases/latest). Hold **BOOT**, plug in USB, drop the file on the `RPI-RP2` drive.
+Download a `.uf2` from the [latest release](https://github.com/gqat/lunet/releases/latest). Hold **BOOT**, plug in USB, and copy the file to the `RPI-RP2` drive.
 
 | Variant | For |
 |---|---|
@@ -13,11 +13,11 @@ Both expect the computer to be set to a US layout.
 
 Bootloader from the keyboard: hold the **Win** thumb key (left half, innermost) and **Q** for 2 seconds. A tap does nothing.
 
-No recompiling to remap a key or the encoder. With `vial`, just open Vial. With `default`, open [VIA](https://usevia.app) and load [`lunet-via.json`](../firmware/lunet-via.json) in the *Design* tab.
+No recompiling to remap a key or the encoder. With `vial`, open Vial. With `default`, open [VIA](https://usevia.app) and load [`lunet-via.json`](../firmware/lunet-via.json) in the *Design* tab.
 
 ## Changing keys in Vial
 
-No keyboard needed to plan a keymap:
+A keymap can be planned without the keyboard:
 
 ![Lunet open in Vial: the keys on top, the functions below](img/vial.png)
 
@@ -27,7 +27,7 @@ No keyboard needed to plan a keymap:
 4. Click a key, then pick its new function below. The numbers at the top are the layers.
 5. **File → Save current layout...** saves it to a file for the real keyboard.
 
-With a real Lunet on `vial`, skip 2, 3 and 5: it just shows up, and changes apply at once.
+With a real Lunet on `vial`, skip 2, 3 and 5: it appears by itself, and changes apply at once.
 
 ## Keys and layers
 
@@ -69,15 +69,15 @@ A hold counts after 200 ms, or once you tap a key with the other hand (same hand
 | NUM | switch tab | mute |
 | FUN | screen brightness | mute |
 
-EC11s come in two kinds. Volume only moving every second click? Do one of these: pick *30 (15 pulses)* in VIA's *Encoder* menu, press **Win + T** (it toggles), or set `LUNET_ENCODER_30` to `1` in `config.h`.
+EC11 encoders come in two types. If the volume changes only every second click, do one of these: pick *30 (15 pulses)* in VIA's *Encoder* menu, press **Win + T** (it toggles), or set `LUNET_ENCODER_30` to `1` in `config.h`.
 
 ## Testing the keys
 
-Open a text editor, hold **Win** and press **B**. Press every key once, Print Screen included, and turn the knob both ways. Then hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`. Nothing missing? It types `ALL OK` by itself. Good clue, not gospel: a cold joint anywhere on the path looks the same.
+Open a text editor, hold **Win** and press **B**. Press every key once, Print Screen included, and turn the knob both ways. Then hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`. If nothing is missing, it types `ALL OK`. The result is an indication, not a certainty: a cold joint anywhere on the path gives the same symptom.
 
 ## Print Screen
 
-The key above the knob has no wire of its own. It ties a whole row to GND and the firmware spots the pattern. While it's held, the right half's bottom row, inner thumb key and knob button stay as they were.
+The key above the knob has no wire of its own. It ties a whole row to GND and the firmware recognizes the pattern. While it is held, the right half's bottom row, inner thumb key and knob button stay as they were.
 
 ## Build it yourself
 

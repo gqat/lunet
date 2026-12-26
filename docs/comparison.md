@@ -1,6 +1,6 @@
 # Comparison and origins
 
-Lunet came out of looking at 14 split keyboards, measured from their published files, or from [Split Keyboard Compare](https://github.com/jhelvy/splitKbCompare) if there were no files. Who gets the credit:
+Lunet started from a comparison of 14 split keyboards, measured from their published files or, where there were none, from [Split Keyboard Compare](https://github.com/jhelvy/splitKbCompare). The main decisions and their references:
 
 | Decision | Reference |
 |---|---|
@@ -29,7 +29,7 @@ Competitor data comes from the Corne [repository](https://github.com/foostan/crk
 
 **Why a 74HC138?** A network cable has 8 wires; the right half has 7 key columns, 3 rows and an encoder. Three wires pick the column, three bring back the rows, two power the decoder. The encoder takes the eighth column, no extra wire.
 
-The key above the encoder needs no wire either: it ties a whole row to GND and the firmware spots it. The catch: while it's held, the right half's bottom row, inner thumb key and encoder button stay as they were.
+The key above the encoder needs no wire either: it ties a whole row to GND and the firmware spots it. The limitation: while it is held, the right half's bottom row, inner thumb key and encoder button stay as they were.
 
 ## Tests
 

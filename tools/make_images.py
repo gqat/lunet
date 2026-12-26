@@ -10,7 +10,7 @@ NAV=[["","Vol−","Vol+","Mute","Prev","Next","","Win","Alt","Ctrl","Shift","Cap
 NUM=[["","!","@","#","$","%","","{","[","(","−","=","","}","]",")","_","\\",",","0","."],["","*","9","8","7","^","","+","6","5","4","&","","/","3","2","1","|","","",""]]
 # hold on the home row (home row mods) and the FUN layer (hold Win), from firmware/qmk/lunet/layers.h; same order as KM
 HOLD={"A":"Win","S":"Alt","D":"Ctrl","F":"Shift","J":"Shift","K":"Ctrl","L":"Alt",";":"Win","Space":"NAV","Enter":"NUM","Win":"FUN"}
-_FUN=[{"Q":"Boot","T":"Knob","B":"Test"},{"Y":"F12","U":"F7","I":"F8","O":"F9","H":"F11","J":"F4","K":"F5","L":"F6","N":"F10","M":"F1",",":"F2",".":"F3"}]
+_FUN=[{"Q":"Boot","T":"Knob","B":"Test","A":"Win","S":"Alt","D":"Ctrl","F":"Shift"},{"Y":"F12","U":"F7","I":"F8","O":"F9","H":"F11","J":"F4","K":"F5","L":"F6","N":"F10","M":"F1",",":"F2",".":"F3"}]
 FUN=[[_FUN[h].get(k,"") for k in KM[h]] for h in (0,1)]
 PAPER,INK,LIGHT,MOD,GREY,CABLE,LEAD="#eceeec","#24272a","#ffffff","#4a5054","#5f6669","#e3b51e","#9a7400"
 def font(name):

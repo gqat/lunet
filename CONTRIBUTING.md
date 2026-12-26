@@ -2,11 +2,11 @@
 
 Issues and pull requests welcome, in English.
 
-**Best thing you can send: a [build report](https://github.com/gqat/lunet/issues/new?template=build-report.yml).** No Lunet is confirmed working yet. What fit, what you measured, what confused you: all worth more than code.
+**The most useful contribution is a [build report](https://github.com/gqat/lunet/issues/new?template=build-report.yml).** No Lunet is confirmed working yet. Which parts fit, what you measured and what was unclear matter more than code.
 
 ## Where to change what
 
-`hardware/` is generated. Edit the source and run the script, or the next run eats your change.
+`hardware/` is generated. Edit the source and run the script, or the next run overwrites your change.
 
 | To change | Edit | Then run |
 |---|---|---|
