@@ -4,6 +4,10 @@ The first two numbers follow the PCB revision printed on the board; the third ch
 
 ## Unreleased
 
+### Fixed
+
+- The paper template labels the right thumb key Alt, not AltGr.
+
 ### Removed
 
 - The `abnt2` firmware variant. Use `default` or `vial`, with the computer set to a US layout.
