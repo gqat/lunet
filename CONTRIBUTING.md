@@ -15,7 +15,7 @@ Issues and pull requests welcome, in English.
 | Footprints | `tools/make_footprints.py` | `tools/build.sh` |
 | Gerbers, factory BOM and placement files, schematic PDF | nothing: they come from the board | `tools/export_fab.sh` |
 | Case | `case/make_case.py` | `python case/make_case.py` (needs `cadquery` and `shapely`) |
-| Key map | `firmware/qmk/lunet/layers.h` | `python tools/make_vil.py`, then [compile with QMK](docs/firmware.md#build-it-yourself) |
+| Key map | `firmware/qmk/lunet/layers.h` | `python tools/make_vil.py`. The drawings keep their own labels: edit and run `tools/make_images.py` and `tools/make_layout_pdf.py`. Then [compile with QMK](docs/firmware.md#build-it-yourself) |
 | VIA and Vial definitions | `firmware/qmk/lunet/keyboard.json` or `tools/make_via.py` | `python tools/make_via.py`, then `python tools/make_vil.py` |
 
 The scripts expect KiCad 10 in its default Windows folder. Elsewhere, set `KICAD_BIN` (folder of `kicad-cli`), `KICAD_PY` (the Python that has `pcbnew`) and `PY`:

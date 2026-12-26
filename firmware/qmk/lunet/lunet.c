@@ -84,8 +84,8 @@ bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
 }
 
 #ifdef VIA_ENABLE
-// A saved keymap is kept for as long as the build date is the same, and all variants of a release share it: without this,
-// flashing another variant would leave the keymap of the previous one. Lunet has no layout options, so they hold the variant.
+// A saved keymap is kept for as long as the build date is the same. Lunet has no layout options: a value other than the
+// default was written by the removed abnt2 variant, so the keymap it saved is dropped.
 void via_init_kb(void) {
     if (via_get_layout_options() != VIA_EEPROM_LAYOUT_OPTIONS_DEFAULT) via_eeprom_set_valid(false);
 }

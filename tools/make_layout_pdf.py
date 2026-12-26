@@ -9,7 +9,7 @@ def circle(x,y,r): poly([(x+r*math.cos(i*math.pi/24),y+r*math.sin(i*math.pi/24))
 L=["Tab",*"QWERT","Ctrl",*"ASDFG","Shift",*"ZXCVB"]; R=["[",*"POIUY","'",*";LKJH","Shift",*"/.,MN"]
 for side,ox in ((0,40.5),(1,W-40.5)):
     sg=1 if side==0 else -1; oy=H-42
-    ks=[(k,(L if side==0 else R)[i] if i<NG else ("Del","Space","Win")[i-NG] if side==0 else ("Bksp","Enter","AltGr")[i-NG]) for i,k in enumerate(KEYS)]
+    ks=[(k,(L if side==0 else R)[i] if i<NG else ("Del","Space","Win")[i-NG] if side==0 else ("Bksp","Enter","Alt")[i-NG]) for i,k in enumerate(KEYS)]
     if side==0: ks+=[(EXTRA[0],"Play"),(EXTRA[1],"Esc")]
     else: ks+=[(("SW24",0,7,*PRT,0),"PrtSc")]
     for (ref,r,c,x,y,a),t in ks:
