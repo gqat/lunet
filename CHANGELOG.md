@@ -2,6 +2,17 @@
 
 The first two numbers follow the PCB revision printed on the board; the third changes with the firmware, files or documentation only.
 
+## Unreleased
+
+### Removed
+
+- The `abnt2` firmware variant. Use `default` or `vial`, with the computer set to a US layout.
+- The Portuguese and Chinese translations of the README and manuals. Documentation is in English only.
+
+### Changed
+
+- Shorter README: the layout, the keymap and the build overview are now in [docs/about.md](docs/about.md).
+
 ## 4.1.0
 
 New PCB, routed again, and new case parts. Do not mix its files with those of 4.0. A 4.0 board needs the 4.0 firmware.

@@ -16,7 +16,7 @@ def srgb(h): return tuple((lambda c:c/12.92 if c<=.04045 else ((c+.055)/1.055)**
 # light keys and dark modifiers on a grey bench; the cable is the only strong color
 M=dict(case=mat("case",srgb("24272A"),.55),plate=mat("plate",srgb("24272A"),.55),cap=mat("cap",srgb("DDDEDA"),.62),mod=mat("mod",srgb("33373A"),.62),
  knob=mat("knob",srgb("33373A"),.5),mark=mat("mark",srgb("DDDEDA"),.6),pcb=mat("pcb",srgb("0D0F14"),.55),stem=mat("stem",srgb("C9CCC8"),.45),metal=mat("metal",srgb("AEB3BF"),.28,1),
- dark=mat("dark",srgb("17191B"),.45),cable=mat("cable",srgb("E3B51E"),.5),chip=mat("chip",srgb("20304F"),.4),floor=mat("floor",srgb("C8CCCA"),.75),ink=mat("ink",srgb("DDDEDA"),.6))
+ dark=mat("dark",srgb("17191B"),.45),cable=mat("cable",srgb("E3B51E"),.5),floor=mat("floor",srgb("C8CCCA"),.75),ink=mat("ink",srgb("DDDEDA"),.6))
 def obj(n,me,m,par=None):
     o=bpy.data.objects.new(n,me); me.materials.append(m); C.objects.link(o); o.parent=par; return o
 def smooth(o,ang=35):
@@ -101,19 +101,85 @@ def parts(root,up):
     e=bpy.data.objects.new("parts",None); C.objects.link(e); e.parent=root; e.scale=(1000,)*3; e.location=(-OX,OY,ZP+up)
     for o in set(bpy.data.objects)-n-{e}:
         if o.parent is None: o.parent=e
+def poly(n,pts,z0,z1,m,par,bev=0):
+    """prism from a list of (x, y) points"""
+    b=bmesh.new(); f=b.faces.new([b.verts.new((x,y,z0)) for x,y in pts]); g=bmesh.ops.extrude_face_region(b,geom=[f])
+    bmesh.ops.translate(b,vec=(0,0,z1-z0),verts=[v for v in g["geom"] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(b,faces=b.faces)
+    me=bpy.data.meshes.new(n); b.to_mesh(me); o=obj(n,me,m,par)
+    if bev: v=o.modifiers.new("b",'BEVEL'); v.width=bev; v.segments=3
+    return o
+def arc(cx,cy,r,a0,a1,n=14): return [(cx+r*math.cos(math.radians(a0+(a1-a0)*i/n)),cy+r*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
+def stadium(w,h): r=h/2; return arc(w/2-r,0,r,-90,90,20)+arc(-w/2+r,0,r,90,270,20)
 def mcu(root,ex):
-    """RP2040-Zero with the pin headers; in the exploded view it goes down, moves to the side and turns to show the components"""
+    """Waveshare RP2040-Zero on pin headers; in the exploded view it goes down, moves to the side and turns to show the components.
+    (u, v, h): seen from the component side, right, towards the USB port and above the board; in the model that is (-u, v, -.5-h)"""
     e=bpy.data.objects.new("mcu",None); C.objects.link(e); e.parent=root
     q=min(1,max(0,(ex-.45)/.55)); q=q*q*(3-2*q)
     e.location=(MCU[0]+40*q,-MCU[1]-52*q,ZP-3+ex*22); e.rotation_euler=(math.radians(-32)*q,math.pi*q,0)
-    def b(x,y,z,w,h,d,m,r=.1): o=rbox("m",w,h,d,r,M[m],e,2); o.location=(x,y,z); return o
-    b(0,0,0,18,23.5,1,"chip",.3); b(0,9.4,-2.1,8.9,7.3,3.2,"metal",1.2)            # board and USB-C
-    b(0,-.5,.95,7,7,.9,"dark"); b(0,-.5,-.8,3,2,.6,"dark"); b(0,-3.7,-.95,1.6,1.8,.9,"mark")
-    for x in (-4.5,4.5): b(x,-4.25,-1.1,3,4.6,1.2,"metal"); b(x,-4.25,-1.9,1.6,1.6,.7,"dark")   # BOOT and RESET (official STEP)
+    blue=mat("mcu_mask",srgb("1A4C9C"),.38,0,.3); silk=mat("mcu_silk",srgb("E8E9E4"),.6); white=mat("mcu_white",srgb("EDEBE2"),.45)
+    hole=mat("mcu_hole",srgb("08090B"),.8); solder=mat("mcu_solder",srgb("C4C7CC"),.3,1); mark=mat("mcu_mark",srgb("8A8D90"),.6); W,T,R=9,11.75,.5
+    def flat(n,pts,h0,h1,m,bev=0): return poly(n,[(-u,v) for u,v in pts],-.5-h0,-.5-h1,m,e,bev)
+    def box(u,v,h,w,d,t,m,r=.08): o=rbox("m",w,d,t,min(r,w*.45,d*.45,t*.45),m,e,3); o.location=(-u,v,-.5-h-t/2); return o
+    def disc(u,v,h,r,t,m,sy=1,bev=.03): o=cyl("d",r,t,m,e,min(bev,t*.45),48); o.location=(-u,v,-.5-h-t/2); o.scale.y=sy; return o
+    def label(t,u,v,size=1.3,turn=0,align='CENTER',h=.04,m=silk,squeeze=1):
+        c=bpy.data.curves.new(t,'FONT'); c.body=t; c.size=size; c.align_x=align; c.align_y='CENTER'; c.offset=size*.018
+        o=bpy.data.objects.new(t,c); c.materials.append(m); C.objects.link(o); o.parent=e; o.location=(-u,v,-.5-h); o.scale.x=squeeze; o.rotation_euler=(0,math.pi,math.radians(-turn))
+    ys=[(i-4)*2.54 for i in range(9)]; xs=[(i-2)*2.54 for i in range(5)]
+    # board with plated half holes on three edges
+    out=arc(-W+.4,-T+.4,.4,180,270,4)
+    for x in xs: out+=arc(x,-T,R,180,0)
+    out+=arc(W-.4,-T+.4,.4,270,360,4)
+    for y in ys: out+=arc(W,y,R,270,90)
+    out+=arc(W-.4,T-.4,.4,0,90,4)+arc(-W+.4,T-.4,.4,90,180,4)
+    for y in reversed(ys): out+=arc(-W,y,R,90,-90)
+    bd=flat("board",out,0,-1,blue); gold=M["gold"]
+    def pad(cx,cy,ang,edge):
+        """pad from the hole to the board edge, drawn pointing right and turned by ang"""
+        L=edge; p=arc(0,0,.8,90,270)+[(L,-.8)]+arc(L,0,R,270,90)+[(L,.8)]; c,s_=math.cos(math.radians(ang)),math.sin(math.radians(ang))
+        for h0,h1 in ((0,.05),(-1,-1.05)): flat("pad",[(cx+x*c-y*s_,cy+x*s_+y*c) for x,y in p],h0,h1,gold)
+        wall=[(cx+x*c-y*s_,cy+x*s_+y*c) for x,y in arc(L,0,R,270,90)+arc(L,0,R-.09,90,270)]; flat("wall",wall,.02,-1.02,gold)
+        disc(cx,cy,.04,.46,.02,hole)
+    for y in ys: pad(W-1.38,y,0,1.38); pad(-W+1.38,y,180,1.38)
+    for x in xs: pad(x,-T+1.59,270,1.59)
+    for y,l,r in zip(reversed(ys),("5V","GND","3V3","29","28","27","26","15","14"),"012345678"): dy=.3 if r=="8" else 0; label(l,-6.72,y+dy,1.05,align='LEFT',squeeze=.78); label(r,6.72,y+dy,1.05,align='RIGHT',squeeze=.78)
+    for x,l in zip(xs,("13","12","11","10","9")): label(l,x,-8.55,1.1)
+    label("RP2040-Zero",0,1.15,1.55); label("BOOT",-4.3,-1.25,1.15); label("RESET",4.3,-1.25,1.15); label("Waveshare",5.15,4.6,1.05,90)
+    # USB-C: hollow shell with its tongue and contacts
+    def shell(n,w,h,v0,v1,m,bev=.05):
+        o=poly(n,stadium(w,h),0,v1-v0,m,e,bev); o.location=(0,v0,-.5-.05-3.26/2); o.rotation_euler.x=-math.pi/2; return o
+    usb=shell("usb",8.94,3.26,5.5,12.7,mat("mcu_steel",srgb("D6D5D0"),.24,1)); cut=shell("cut",8.34,2.66,7.2,13.5,hole,0); cut.hide_render=True; cut.hide_viewport=True
+    bo=usb.modifiers.new("hollow",'BOOLEAN'); bo.operation='DIFFERENCE'; bo.object=cut; bo.solver='EXACT'; usb.modifiers.move(len(usb.modifiers)-1,0)
+    shell("back",8.34,2.66,7.1,7.3,hole,0); box(0,9.6,1.33,6.7,4.6,.7,M["dark"],.25)
+    for i in range(10): box((i-4.5)*.5,10,2.03,.24,3.4,.03,gold)
+    for i in range(12): box((i-5.5)*.5,5.05,0,.27,1,.22,solder)
+    for x in (-4.6,4.6):
+        for y in (7,10.6): box(x,y,0,.7,1.5,.5,solder,.22)
+    for i in range(8):                                                   # test pads under the port
+        u=(i-3.5)*.92; flat("tp",[(u+x,3+y) for y,x in stadium(1.35,.66)],0,.04,solder); disc(u,3,.04,.17,.02,hole,2.2)
+    # flash, status LED, passives
+    box(0,-1.15,0,3.3,2.2,.55,M["dark"],.1); label("P25Q16",0,-.85,.62,h=.57,m=mark); label("2023",0,-1.6,.62,h=.57,m=mark); disc(-1.3,-.45,.55,.16,.02,mark)
+    for x in (-1.2,-.4,.4,1.2):
+        for y in (-2.4,.1): box(x,y,0,.35,.5,.18,solder)
+    box(0,-4.4,0,1.9,1.9,.6,white,.15); box(0,-4.4,.6,1.35,1.35,.12,M["clear"],.05); box(.2,-4.6,.72,.35,.35,.03,gold)
+    for x,y in ((-1.8,-3.6),(-1.8,-5.2),(1.8,-3.6),(1.8,-5.2),(0,-6.4),(-1.3,-6.4),(1.3,-6.4)):
+        box(x,y,0,.95,.5,.4,M["dark"] if y==-6.4 else mat("mcu_cap",srgb("9A7B5A"),.6),.06)
+        for k in (-.42,.42): box(x+k,y,0,.22,.54,.43,solder,.05)
+    # BOOT and RESET
+    for x in (-4.25,4.25):
+        for dx in (-1.4,1.4):
+            for dy in (-1.75,1.75): box(x+dx,-5.2+dy,0,.55,.55,.18,solder)
+        box(x,-5.2,0,2.8,4.3,1.1,white,.25); box(x,-5.2,1.1,2.6,4.1,.3,solder,.1); disc(x,-5.2,1.4,1.05,.6,white,1.3,.25)
+    # other face, against the plate: the microcontroller and its crystal
+    box(0,-.6,-1.9,7,7,.9,M["dark"],.15); box(0,-7,-1.75,3.2,2.5,.75,M["metal"],.25)
+    for i in range(14):
+        k=(i-6.5)*.45
+        for x,y,w,d in ((k,-4.25,.22,.5),(k,3.05,.22,.5),(-3.65,-.6+k,.5,.22),(3.65,-.6+k,.5,.22)): box(x,y,-1.12,w,d,.12,solder,.03)
+    # pin headers on the sides plus the two single pins
+    def pin(u,v): box(u,v,-5.3,.64,.64,5.8,gold,.1); disc(u,v,.05,.56,.22,solder,1,.2)
+    def b(u,v,w,d): box(u,v,-3.5,w,d,2.5,M["dark"],.12)
     for x in (-7.62,7.62):
-        b(x,0,1.75,2.5,22.8,2.5,"dark")
-        for i in range(9): y=(i-4)*2.54; b(x,y,-.55,1.7,1.7,.12,"gold",.03); b(x,y,1.6,.64,.64,6.4,"gold",.08)
-    for x in (-5.08,5.08): b(x,-10.16,1.75,2.5,2.5,2.5,"dark"); b(x,-10.16,1.6,.64,.64,6.4,"gold",.08)
+        for y in ys: b(x,y,2.5,2.42); pin(x,y)
+    for x in (-5.08,5.08): b(x,-10.16,2.5,2.5); pin(x,-10.16)
 def half(left,ex=0,press=None,turn=0):
     """ex: 0 montado, 1 explodido"""
     side="left" if left else "right"; sg=1 if left else -1

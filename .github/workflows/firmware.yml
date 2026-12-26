@@ -25,7 +25,6 @@ jobs:
       matrix:
         include:
           - {keymap: default, repo: qmk/qmk_firmware}
-          - {keymap: abnt2, repo: qmk/qmk_firmware}
           - {keymap: vial, repo: vial-kb/vial-qmk, ref: dd43959ae5c08d8a28d38a1acf7b04e86b14a344} # the Vial fork has no releases
     steps:
       - uses: actions/checkout@v4

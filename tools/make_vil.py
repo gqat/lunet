@@ -6,8 +6,7 @@ Q = ROOT/"firmware/qmk/lunet"
 src = re.sub(r"//.*", "", (Q/"layers.h").read_text(encoding="utf8"))
 kb = json.loads((Q/"keyboard.json").read_text(encoding="utf8"))
 rows, cols = kb["matrix_size"]["rows"], kb["matrix_size"]["cols"]
-us = src.split("#else")[1].split("#endif")[0]
-defs = dict(re.findall(r"#\s*define (\w+)\s+(\S.*)", us)) | dict(re.findall(r"#define ((?:SPC|ENT|WIN)_\w+)\s+(.*)", src))
+defs = dict(re.findall(r"#define ((?:SPC|ENT|WIN)_\w+)\s+(.*)", src))
 LAYERS = re.search(r"enum layers \{([^}]*)\}", src)[1].replace(" ", "").split(",")
 custom = [k["shortName"] for k in json.loads((Q/"keymaps/vial/vial.json").read_text(encoding="utf8")).get("customKeycodes", [])]
 USER = {"Test": "LN_TEST", "Knob": "LN_KNOB"}

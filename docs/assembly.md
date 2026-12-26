@@ -1,6 +1,11 @@
 # Assembly
 
-Both halves use the **same PCB**. On the left half, the top face is `F` (jumpers labeled *RIGHT ONLY*). On the right half, flip the board over: the top face is `B` (74HC138 and the RP2040-Zero outline).
+Same PCB for **both halves**. Left half: `F` faces up (jumpers say *RIGHT ONLY*). Right half: turned over, `B` faces up (74HC138, RP2040-Zero outline).
+
+No Lunet has been built yet. Revision 4.1 passes the electrical, mechanical and firmware checks.
+
+> [!CAUTION]
+> The halves use an Ethernet connector, but this is not Ethernet. Never plug a half into a router, a switch or a wall socket: passive PoE can destroy the controller.
 
 ![The two faces of the same board: left half and right half](img/boards.jpg)
 
@@ -21,23 +26,23 @@ Both halves use the **same PCB**. On the left half, the top face is `F` (jumpers
 | U2 (74HC138D), C2 (10 µF) | **no** | yes |
 | JP1 to JP3 | **open** | **bridged with solder** |
 
-F1 is required: the cable is powered through it. D25 and D26 protect the cable lines against static discharge; the keyboard works without them.
+F1 is required: the cable is powered through it. D25 and D26 guard the cable lines against static; the keyboard works without them.
 
-## Before ordering parts
+## Before buying
 
 - **Tools:** soldering iron with a fine tip, solder, flux, tweezers, flush cutters, a small flat file, multimeter, Kapton tape, and a PH0 screwdriver whose shaft is at most 3 mm wide.
-- **USB fit:** print `lunet_test_usb.stl` (2 g) and try your cable in it before printing the whole case.
-- **Test the size on paper:** print [`layout-1-1.pdf`](layout-1-1.pdf) at 100% scale and check the 100 mm ruler.
+- **USB fit:** print `lunet_test_usb.stl` (2 g) and try your cable before printing the whole case.
+- **Size:** print [`layout-1-1.pdf`](layout-1-1.pdf) at 100% scale and check the 100 mm ruler.
 - **RJ45:** 8P8C, 90°, THT, Amphenol 54602 / Ninigi GE footprint: two rows of 4 pins at 2.54 mm pitch and two 3.2 mm locating pegs spaced 11.43 mm apart. Models with LEDs do not fit. Prefer the unshielded plastic version.
 - **Switches:** 5-pin.
-- **RP2040-Zero:** version without pre-soldered headers.
-- **Encoder:** push-button EC11, 5-pin, 15 mm shaft. Both 20 clicks/20 pulses and 30 clicks/15 pulses work; the second needs a setting (see the README).
+- **RP2040-Zero:** without pre-soldered headers.
+- **Encoder:** push-button EC11, 5-pin, 15 mm shaft. Both 20 clicks/20 pulses and 30 clicks/15 pulses work; the second needs a setting (see the [firmware manual](firmware.md#encoder)).
 - **Knob:** 14 mm in diameter at most, for a 6 mm shaft. A wider one rubs against the Print Screen keycap.
 
 ## Step by step
 
-1. **SMD.** All on the `B` side. On both halves: D22, D23, R1 to R3, C1, F1, D25, and D26. On the right only: D24, U2, and C2. Every part has its name on the PCB. **Check the direction:** the band (cathode) of D22 to D24 goes to the closed end of the white outline, and pin 1 of U2, D25, and D26 to the mark. D25 or D26 the wrong way round shorts 3V3 to GND.
-   **To have them soldered at the factory:** [`hardware/fabrication/`](../hardware/fabrication) has a parts list (`lunet-bom-*.csv`) and a placement file (`lunet-cpl-*.csv`) for each half, in JLCPCB's column format. The parts are already chosen (LCSC codes) and all sit on one face, `B` (*Bottom*), which includes the key diodes D1 to D21: skip step 4. Each half is a separate order. The files have not been used in an order yet, so check the position and rotation of every part in the preview, above all U2, D25, and D26.
+1. **SMD.** All on the `B` side. On both halves: D22, D23, R1 to R3, C1, F1, D25, and D26. On the right only: D24, U2, and C2. Names are on the PCB. **Check the direction:** the band (cathode) of D22 to D24 goes to the closed end of the white outline, and pin 1 of U2, D25, and D26 to the mark. D25 or D26 the wrong way round shorts 3V3 to GND.
+   **To have them soldered at the factory:** [`hardware/fabrication/`](../hardware/fabrication) has a parts list (`lunet-bom-*.csv`) and a placement file (`lunet-cpl-*.csv`) for each half, in JLCPCB's column format. Parts are picked (LCSC codes) and all on face `B` (*Bottom*), key diodes D1 to D21 included, so skip step 4. One order per half. These files have not been used in an order yet: check every position and rotation in the preview, above all U2, D25, and D26.
 2. **Right half:** bridge JP1, JP2, and JP3 with a solder blob.
 3. **Hotswap sockets** on the bottom face, inside the white silkscreen outline. SW22, SW23, and SW24 have no full outline: there the socket sits over the two 3 mm holes and leaves the 4 mm center hole free. SW22, SW23, and SW24 require sockets; on all other keys they are optional and the switch can be soldered directly.
 4. **Diodes D1 to D21.** Each position takes one diode, of either type: a 1N4148 with leads, on the top face, or a 1N4148W (SMD) on the `B` side. The cathode band faces the white bar, toward the **square** pad.
@@ -53,7 +58,7 @@ F1 is required: the cable is powered through it. D25 and D26 protect the cable l
    2. Drop the three M2 x 8 screws into their holes.
    3. Press in the remaining switches. Hold each hotswap socket from below with a finger: pressing without support can tear the socket off. Without sockets, solder the switches now. Do not rest the board on the screw tips.
 9. **Case:** lower the set into the bottom case, guiding the three screw tips into the standoffs. Tighten the M2 x 8 screws with a screwdriver whose tip and shaft are at most 3 mm wide (a PH0, for example). In the other four holes (two by the pinky, one between the first two thumb keys, one beside the RJ45), insert a `lunet_clamp` with the flange up and an M2 x 12 screw: it keeps the plate from lifting.
-10. **Keycaps and knob.** On the left half, SW1 to SW21 sit rotated 180° relative to the right half. This is normal.
+10. **Keycaps and knob.** On the left half, SW1 to SW21 sit rotated 180° relative to the right half. This is expected.
 
 ## 3D-printed case
 
@@ -80,7 +85,7 @@ Use a **straight-through** cable (both ends wired in the same color order). A cr
 
 1. Flash the firmware: hold **BOOT** while plugging in USB, then copy the `.uf2` file onto the `RPI-RP2` drive. The BOOT button is reachable through the slot under the left case.
 2. Unplug USB, connect the two halves, and plug USB back in. Always connect the network cable with USB unplugged.
-3. **Test the keys.** Open a text editor and press **Win + B**. Press every key once, turn the knob both ways, and hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`. It is a good clue, not a certainty.
+3. **Test the keys.** Open a text editor and hold the **Win** thumb key (left half, innermost) and press **B**. Press every key once, turn the knob both ways, and hold any key for 2 seconds: the keyboard types what is missing and the part to check, such as `SW5 L - CHECK D5`, or `ALL OK`. Treat it as an indication, not a certainty.
 
 ## Troubleshooting
 
@@ -115,4 +120,4 @@ Brazilian retail prices in December 2026, converted at USD 1 = R$ 5.66. One keyb
 | **Total, one keyboard** | **604 to 710** | **107 to 125** |
 | **Per keyboard, building two from the same batch of boards** | **516 to 569** | **91 to 101** |
 
-A keyboard uses 2 of the 5 boards, so the batch covers two and leaves one spare. The two-keyboard figure splits the PCB cost in half and counts everything else, shipping included, once per keyboard. All of this is for soldering by hand: factory assembly is a separate order for each half, with its own boards and fees. The [bill of materials](bom.csv) separates researched prices from estimates.
+Five boards cover two keyboards and a spare. The two-keyboard figure halves the PCB cost and counts everything else, shipping included, per keyboard. These prices are for hand soldering. Factory assembly is a separate order for each half, with its own boards and fees. The [bill of materials](bom.csv) marks which prices are researched and which are estimates.
