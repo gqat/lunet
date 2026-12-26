@@ -36,7 +36,7 @@ Earlier revisions had a display above the knob. Print Screen replaced it in 4.0.
 
 Turned over, the board for one half serves the other. Five boards, the usual minimum order, make two keyboards and one spare.
 
-All surface-mount parts, key diodes included, sit on one face: so a factory can fit them. They can also be soldered by hand, and the key diodes can be leaded. The [JLCPCB files](../hardware/fabrication) are ready but have not been used in an order yet. The halves carry different parts, so factory assembly takes two orders.
+All surface-mount parts, key diodes included, sit on one face, so a factory can fit them. They can also be soldered by hand, and the key diodes can be leaded. The [JLCPCB files](../hardware/fabrication) are ready but have not been used in an order yet. The halves carry different parts, so factory assembly takes two orders.
 
 ## Keymap
 
@@ -80,4 +80,4 @@ Both expect a US layout on the computer. More in the [firmware manual](firmware.
 
 Designed by Gabriel Pereira. Outline and inner keys from foostan's [Corne](https://github.com/foostan/crkbd). Single controller, network cable and shared connector holes from tompi's [Cheapino](https://github.com/tompi/cheapino). Switch model in the renders from [kiswitch](https://github.com/kiswitch/kiswitch), CC BY-SA 4.0.
 
-Hardware: [CERN-OHL-P v2](../LICENSE). Firmware: [GPL-2.0-or-later](../firmware/LICENSE).
+Hardware and documentation: [CERN-OHL-P v2](../LICENSE). Firmware: [GPL-2.0-or-later](../firmware/LICENSE).

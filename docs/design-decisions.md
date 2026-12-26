@@ -45,3 +45,11 @@ RJ45 stays: it can be soldered by hand, and the matrix needs no protocol. For a 
 - **Wireless.** It needs another controller, a battery and other firmware on each half. That is a different keyboard.
 - **Low-profile Choc switches.** Another plate, case and key spacing. The footprint library already includes them.
 - **Zero-ohm resistors instead of JP1 to JP3.** Three drops of solder are quicker than three parts, and the self-test names a jumper that was forgotten.
+
+## Tests
+
+- ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
+- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,488 situations covering all combinations of 1 to 4 contacts, plus Print Screen with every other key, with zero ghosting.
+- The self-test is checked against more than 30 simulated build faults: each one must name the right part.
+- `tools/check_fit.py` checks each half for bare pads under metal bodies, solder under the switches, and case standoffs touching solder, which DRC cannot see on a shared PCB.
+- GitHub runs the board checks on every hardware change, and compiles and tests the firmware on every firmware change.

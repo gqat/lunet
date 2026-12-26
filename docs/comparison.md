@@ -30,11 +30,3 @@ Competitor data comes from the Corne [repository](https://github.com/foostan/crk
 **Why a 74HC138?** A network cable has 8 wires; the right half has 7 key columns, 3 rows and an encoder. Three wires pick the column, three bring back the rows, two power the decoder. The encoder takes the eighth column, no extra wire.
 
 The key above the encoder needs no wire either: it ties a whole row to GND and the firmware spots it. The limitation: while it is held, the right half's bottom row, inner thumb key and encoder button stay as they were.
-
-## Tests
-
-- ERC, DRC, and schematic-to-PCB parity pass with zero violations and zero unconnected nets.
-- The test parses the KiCad netlist, simulates both halves, the cable, and the decoder, and runs the actual `matrix.c`: 195,488 situations covering all combinations of 1 to 4 contacts, plus Print Screen with every other key, with zero ghosting.
-- The self-test is checked against more than 30 simulated build faults: each one must name the right part.
-- `tools/check_fit.py` checks each half for bare pads under metal bodies, solder under the switches, and case standoffs touching solder, which DRC cannot see on a shared PCB.
-- GitHub runs the board checks on every hardware change, and compiles and tests the firmware on every firmware change.

@@ -6,8 +6,11 @@ A split keyboard with 45 keys and a knob. One RP2040-Zero on the left half runs 
 
 The same circuit board serves either half. It takes MX switches, a 3D-printed case and QMK firmware, with VIA or Vial.
 
+The [overview](docs/about.md) has the layout, the keymap and what a build takes.
+
 **build**
 [assembly](docs/assembly.md) ·
+[gerbers](hardware/fabrication/lunet-gerbers.zip) ·
 [parts](docs/bom.csv) ·
 [paper template](docs/layout-1-1.pdf) ·
 [case](case/stl)
@@ -17,7 +20,6 @@ The same circuit board serves either half. It takes MX switches, a 3D-printed ca
 [download](https://github.com/gqat/lunet/releases/latest)
 
 **design**
-[overview](docs/about.md) ·
 [decisions](docs/design-decisions.md) ·
 [comparison](docs/comparison.md) ·
 [schematic](docs/schematic.pdf)
